@@ -126,6 +126,13 @@ set smartindent
 set ignorecase
 set smartcase
 
+" fold by syntax (za toggle, zR open all, zM close all)
+" SimpylFold still overrides this for Python
+set foldmethod=syntax
+
+" yanks (and deletes) go to the OS clipboard; "0p pastes last yank only
+set clipboard=unnamed
+
 set hidden
 
 "----------------------------------------------------------------------------------------------------------------------"
