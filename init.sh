@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Bootstrap a fresh Mac to today's package set, then sync dotfiles.
 # Idempotent: safe to re-run. Restore order is: Homebrew -> formulae ->
-# casks -> pipx tools -> dotfiles + vim plugins -> iTerm2 key map.
+# casks -> pipx tools -> dotfiles + vim plugins -> iTerm2 key map -> power settings.
 #
 # Regenerate the formula list with:  brew leaves --installed-on-request
 # (these are the packages installed on request, not pulled in as deps).
@@ -55,5 +55,10 @@ vim -es -u "$HOME/.vimrc" -c 'PlugInstall --sync' -c 'qa!' </dev/null || true
 # Ctrl+Enter / Shift+Enter -> distinct escape sequences (for Claude Code).
 # Safe here: iTerm2 was just installed and isn't running yet.
 "$REPO/iterm2/apply-keymap.sh"
+
+# --- Power (on AC) ----------------------------------------------------------
+# Never sleep while plugged in; display off after 15 min.
+sudo pmset -c sleep 0
+sudo pmset -c displaysleep 15
 
 echo "Done. Open a new shell (or 'source ~/.bashrc') to pick up PATH changes."
