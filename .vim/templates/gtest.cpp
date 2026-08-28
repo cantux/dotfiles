@@ -1,6 +1,8 @@
 // Google Test skeleton -- call a function and check its result.
 //
-// Build (gtest from `dnf install gtest-devel`; -lgtest_main gives you main()):
+// Build (gtest: `brew install googletest` / `dnf install gtest-devel`;
+// -lgtest_main gives you main(); on mac also pass
+// -I/opt/homebrew/include -L/opt/homebrew/lib):
 //   g++ -std=c++20 -Wall -Wextra -g THIS_FILE.cpp \
 //       -lgtest -lgtest_main -pthread -o test && ./test
 

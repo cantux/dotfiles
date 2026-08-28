@@ -48,11 +48,8 @@ Plug 'google/vim-maktaba'
 Plug 'google/vim-codefmt'
 Plug 'google/vim-glaive'
 
-" OSC52 yank -> system clipboard. This vim build has -clipboard so registers
-" can't reach the OS clipboard directly; OSC52 hands yanked text to the
-" terminal instead, which works locally (kitty) AND over SSH, and tmux
-" forwards it (.tmux.conf: set-clipboard on) -- same mechanism as tmux
-" copy-mode yank. Branch pinned (see YCM note above).
+" OSC52 yank -> system clipboard; used on linux (see the clipboard block under
+" Autocommands). Branch pinned (see YCM note above).
 Plug 'ojroques/vim-oscyank', { 'branch': 'main' }
 
 call plug#end()
@@ -212,11 +209,11 @@ noremap <C-Left>  <C-W>h
 noremap <C-Right> <C-W>l
 
 " Insert-mode word editing
-" keep <Esc> snappy since the Alt/Meta sequence starts with ESC
+" keep <Esc> snappy since the Option/Alt (Meta) sequence starts with ESC
 set ttimeout ttimeoutlen=30
-" Alt+Backspace: delete the word before the cursor.
-" Needs the terminal to send Alt as Meta (ESC prefix) -- the default in
-" xterm/gnome-terminal and forwarded by tmux; it then sends ESC + DEL. Map both
+" Option (mac) / Alt (linux) + Backspace: delete the word before the cursor.
+" The terminal must send it as Meta (ESC prefix): iTerm2 'Option as Meta',
+" xterm/kitty default; tmux forwards it. It then sends ESC + DEL. Map both
 " the <M-BS> notation and the raw ESC+DEL bytes so it works either way.
 inoremap <M-BS> <C-w>
 execute "inoremap \<Esc>\<Char-0x7f> \<C-w>"
@@ -252,18 +249,22 @@ augroup vimrc_autocmds
   autocmd BufWritePre * if &expandtab && index(['make','go'], &filetype) < 0 | retab | endif
 augroup END
 
-" Mirror every plain yank (y into the unnamed register) to the system
-" clipboard via OSC52. Deletes/changes intentionally excluded so d/c don't
-" clobber the clipboard. Guard keeps first launch (plugin not yet installed)
-" quiet. Explicit registers ("ay etc.) stay vim-local.
-let g:oscyank_silent = 1        " no 'N chars copied' echo on every yank
-augroup osc52_yank
-  autocmd!
-  autocmd TextYankPost *
-        \ if exists(':OSCYankRegister') && v:event.operator is# 'y' && v:event.regname is# ''
-        \ |   execute 'OSCYankRegister "'
-        \ | endif
-augroup END
+" Yank -> system clipboard.
+if !has('mac')
+  " Linux vim is built -clipboard, so mirror every plain yank (y into the
+  " unnamed register) via OSC52: the terminal sets the local clipboard, works
+  " over SSH, and tmux forwards it (.tmux.conf: set-clipboard on). Deletes and
+  " changes are excluded so d/c don't clobber the clipboard. Guard keeps first
+  " launch (plugin not yet installed) quiet. Explicit registers stay vim-local.
+  let g:oscyank_silent = 1        " no 'N chars copied' echo on every yank
+  augroup osc52_yank
+    autocmd!
+    autocmd TextYankPost *
+          \ if exists(':OSCYankRegister') && v:event.operator is# 'y' && v:event.regname is# ''
+          \ |   execute 'OSCYankRegister "'
+          \ | endif
+  augroup END
+endif
 
 
 "----------------------------------------------------------------------------------------------------------------------"
@@ -273,8 +274,11 @@ augroup END
 let g:miniBufExplModSelTarget = 1
 let g:miniBufExplBuffersNeeded = 1
 
+" Universal Ctags for Tagbar + EasyTags (Apple's /usr/bin/ctags is a stub)
+let s:ctags = has('mac') ? '/opt/homebrew/bin/ctags' : '/usr/bin/ctags'
+
 " TagBar
-let tagbar_ctags_bin='/usr/bin/ctags'
+let tagbar_ctags_bin = s:ctags
 " autocmd vimenter * TagbarOpen
 autocmd VimEnter * nested :TagbarOpen
 
@@ -290,7 +294,7 @@ augroup END
 set tags=tags,./tags
 
 " External source trees (glibc, kernel) for tag + cscope navigation.
-" Build indexes with: (kernel) make ARCH=x86_64 tags cscope ; (glibc) ctags -R . && cscope -Rbq
+" Build indexes with: (kernel) make ARCH=x86_64 tags cscope (gmake on mac) ; (glibc) ctags -R . && cscope -Rbq
 set tags+=~/src/glibc/tags,~/src/linux/tags
 if has('cscope')
   set cscopetag           " :tag and <C-]> also consult cscope
@@ -304,7 +308,7 @@ if has('cscope')
   nnoremap <leader>fd :cs find d <C-r><C-w><CR>   " functions this one calls
 endif
 " EasyTags
-let g:easytags_cmd = '/usr/bin/ctags'
+let g:easytags_cmd = s:ctags
 let g:easytags_auto_update = 0
 let g:easytags_always_enabled = 0
 let g:easytags_auto_highlight = 0
