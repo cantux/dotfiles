@@ -20,7 +20,11 @@ Plug 'xolox/vim-misc'
 
 Plug 'fholgado/minibufexpl.vim'
 
-Plug 'ycm-core/YouCompleteMe', { 'commit':'d98f896' }
+" Pinned to 'master' explicitly: without a branch key, vim-plug clones
+" whatever GitHub's default branch happens to be at install time. That's how
+" this silently landed on 'legacy-vim' (frozen since 2020) for 5+ years with
+" nobody noticing until Python 3.12 broke its vendored deps.
+Plug 'ycm-core/YouCompleteMe', { 'branch': 'master', 'do': './install.py --clangd-completer' }
 
 Plug 'scrooloose/nerdtree'
 Plug 'Xuyuanp/nerdtree-git-plugin'
@@ -33,10 +37,64 @@ Plug 'tmhedberg/SimpylFold'
 Plug 'romainl/vim-dichromatic'
 Plug 'morhetz/gruvbox'
 
-Plug 'kien/ctrlp.vim' 
+Plug 'kien/ctrlp.vim'
 Plug 'mbbill/undotree'
 
+" Async lint engine (cpplint + cppcheck for C/C++; clang-tidy comes via clangd)
+Plug 'dense-analysis/ale'
+
+" Google formatter stack (vim-codefmt wraps clang-format, gofmt, etc.)
+Plug 'google/vim-maktaba'
+Plug 'google/vim-codefmt'
+Plug 'google/vim-glaive'
+
+" OSC52 yank -> system clipboard. This vim build has -clipboard so registers
+" can't reach the OS clipboard directly; OSC52 hands yanked text to the
+" terminal instead, which works locally (kitty) AND over SSH, and tmux
+" forwards it (.tmux.conf: set-clipboard on) -- same mechanism as tmux
+" copy-mode yank. Branch pinned (see YCM note above).
+Plug 'ojroques/vim-oscyank', { 'branch': 'main' }
+
 call plug#end()
+
+" Init glaive and set clang-format to Google style (2-space indent, 80-col wrap)
+" Guard: skip until plugins are installed (avoids errors on first launch)
+if exists('*glaive#Install')
+  call glaive#Install()
+  Glaive codefmt clang_format_style=Google
+endif
+
+" Auto-format C/C++ on save so clang-format runs before cpplint lints. Without
+" this, edits get saved (and linted) but never formatted, so cpplint warns about
+" layout clang-format would have fixed. Guard keeps first launch quiet.
+augroup autoformat_settings
+  autocmd!
+  autocmd FileType c,cpp,proto,objc,objcpp
+        \ if exists(':AutoFormatBuffer') | AutoFormatBuffer clang-format | endif
+augroup END
+
+" ALE — async C/C++ linting. clang-tidy + compiler diagnostics already come
+" from clangd (via YCM, see g:ycm_clangd_args below), so ALE only adds the
+" linters clangd lacks: cpplint (Google style) + cppcheck. Let YCM own
+" completion/LSP and the location list; ALE shows signs only.
+let g:ale_disable_lsp = 1
+let g:ale_completion_enabled = 0
+let g:ale_set_loclist = 0
+let g:ale_set_signs = 1
+let g:ale_sign_column_always = 1
+let g:ale_lint_on_text_changed = 'never'
+let g:ale_lint_on_insert_leave = 1
+let g:ale_lint_on_save = 1
+let g:ale_linters = {'cpp': ['cpplint', 'cppcheck'], 'c': ['cppcheck']}
+" clang-format owns layout, so drop cpplint's whitespace checks. Stops the two
+" tools from disagreeing (e.g. "two spaces before comment"); cpplint still flags
+" naming, include order, and the rest clang-format can't.
+let g:ale_cpp_cpplint_options = '--filter=-legal/copyright,-build/include_subdir,-whitespace'
+let g:ale_cpp_cppcheck_options = '--enable=warning,style,performance,portability --std=c++20 --inline-suppr'
+let g:ale_c_cppcheck_options = '--enable=warning,style,performance,portability --inline-suppr'
+" jump ALE results with ]a / [a  (]d / [d stay YCM's, see below)
+nnoremap ]a :ALENextWrap<CR>
+nnoremap [a :ALEPreviousWrap<CR>
 
 
 "----------------------------------------------------------------------------------------------------------------------"
@@ -62,9 +120,18 @@ set undofile
 " insert space characters whenever the tab key is pressed
 set expandtab
 " set number of spaces that <Tab> uses while editing
-set tabstop=4
+set tabstop=2
+" backspace over an indent removes 2 spaces as one unit
+set softtabstop=2
 " set number of space characters inserted for indentation
-set shiftwidth=4
+set shiftwidth=2
+
+" enable mouse in all modes so scroll events reach vim (e.g. inside tmux)
+set mouse=a
+" use SGR mouse protocol: reliable scrolling inside tmux / wide terminals
+if has('mouse_sgr')
+  set ttymouse=sgr
+endif
 
 set smartindent
 set ignorecase
@@ -100,6 +167,11 @@ set showcmd                     "Show incomplete cmds down the bottom
 set showmode                    "Show current mode down the bottom
 set number                      "Line numbers are good
 set backspace=indent,eol,start  "Allow backspace in insert mode
+" Let the arrow keys move across line boundaries: <Left> at column 1 goes to the
+" end of the previous line, <Right> at EOL goes to the start of the next.
+" <,> are the normal/visual-mode arrows; [,] are the insert/replace-mode ones.
+" h and l are deliberately left out so they stay line-bounded.
+set whichwrap+=<,>,[,]
 set incsearch
 
 set scrolloff=8
@@ -118,9 +190,10 @@ noremap <F3> :call Uncomment()<CR>
 noremap <C-Z> u
 inoremap <C-Z> <C-O>u
 
-" CTRL-Y is Redo (although not repeat); not in cmdline though
+" CTRL-Y is Redo in normal mode (native <C-R> also works).
+" Insert-mode <C-Y> intentionally left unmapped: lets YCM accept a completion
+" with <C-y>, and restores native <C-Y> (copy char from the line above).
 noremap <C-Y> <C-R>
-inoremap <C-Y> <C-O><C-R>
 
 " map for quick "change to current directory"
 map ,cd :cd %:p:h<CR>
@@ -138,6 +211,19 @@ noremap <C-Up>    <C-W>k
 noremap <C-Left>  <C-W>h
 noremap <C-Right> <C-W>l
 
+" Insert-mode word editing
+" keep <Esc> snappy since the Alt/Meta sequence starts with ESC
+set ttimeout ttimeoutlen=30
+" Alt+Backspace: delete the word before the cursor.
+" Needs the terminal to send Alt as Meta (ESC prefix) -- the default in
+" xterm/gnome-terminal and forwarded by tmux; it then sends ESC + DEL. Map both
+" the <M-BS> notation and the raw ESC+DEL bytes so it works either way.
+inoremap <M-BS> <C-w>
+execute "inoremap \<Esc>\<Char-0x7f> \<C-w>"
+" Ctrl+Left / Ctrl+Right: skip back/forward one word (xterm-keys passes these via tmux)
+inoremap <C-Left>  <C-o>b
+inoremap <C-Right> <C-o>w
+
 let py_template = [
             \"#!/usr/bin/env python",
             \"",
@@ -153,11 +239,31 @@ let py_template = [
             \]
 inoremap <C-T> <C-o>:set paste<CR><C-o>:call append(line('$'), py_template)<CR><C-o>:set nopaste<CR>
 
-command FormatJson %!python -m json.tool
+command FormatJson %!python3 -m json.tool
 
 "----------------------------------------------------------------------------------------------------------------------"
 " Autocommands
 "----------------------------------------------------------------------------------------------------------------------"
+
+augroup vimrc_autocmds
+  autocmd!
+  " Convert any literal tabs to spaces on save (expandtab only affects new
+  " input). Skip filetypes that REQUIRE real tabs.
+  autocmd BufWritePre * if &expandtab && index(['make','go'], &filetype) < 0 | retab | endif
+augroup END
+
+" Mirror every plain yank (y into the unnamed register) to the system
+" clipboard via OSC52. Deletes/changes intentionally excluded so d/c don't
+" clobber the clipboard. Guard keeps first launch (plugin not yet installed)
+" quiet. Explicit registers ("ay etc.) stay vim-local.
+let g:oscyank_silent = 1        " no 'N chars copied' echo on every yank
+augroup osc52_yank
+  autocmd!
+  autocmd TextYankPost *
+        \ if exists(':OSCYankRegister') && v:event.operator is# 'y' && v:event.regname is# ''
+        \ |   execute 'OSCYankRegister "'
+        \ | endif
+augroup END
 
 
 "----------------------------------------------------------------------------------------------------------------------"
@@ -168,13 +274,37 @@ let g:miniBufExplModSelTarget = 1
 let g:miniBufExplBuffersNeeded = 1
 
 " TagBar
-let tagbar_ctags_bin='~/.ctags/uctags_bin/bin/ctags'
+let tagbar_ctags_bin='/usr/bin/ctags'
 " autocmd vimenter * TagbarOpen
 autocmd VimEnter * nested :TagbarOpen
 
+" Drop Tagbar's WinEnter handler. It calls close() on quit, which Vim 9
+" forbids inside a WinEnter autocmd (E1312). Use :qa to quit instead.
+augroup TagbarFixE1312
+  autocmd!
+  autocmd BufWinEnter,WinEnter * if exists('#TagbarAutoCmds#WinEnter')
+        \ |   execute 'autocmd! TagbarAutoCmds WinEnter *'
+        \ | endif
+augroup END
+
 set tags=tags,./tags
+
+" External source trees (glibc, kernel) for tag + cscope navigation.
+" Build indexes with: (kernel) make ARCH=x86_64 tags cscope ; (glibc) ctags -R . && cscope -Rbq
+set tags+=~/src/glibc/tags,~/src/linux/tags
+if has('cscope')
+  set cscopetag           " :tag and <C-]> also consult cscope
+  set csto=1              " try ctags first, then cscope
+  silent! cs add ~/src/glibc/cscope.out ~/src/glibc
+  silent! cs add ~/src/linux/cscope.out ~/src/linux
+  " cscope queries on the word under the cursor:
+  nnoremap <leader>fg :cs find g <C-r><C-w><CR>   " global definition
+  nnoremap <leader>fs :cs find s <C-r><C-w><CR>   " all symbol occurrences
+  nnoremap <leader>fc :cs find c <C-r><C-w><CR>   " callers of this function
+  nnoremap <leader>fd :cs find d <C-r><C-w><CR>   " functions this one calls
+endif
 " EasyTags
-let g:easytags_cmd = '~/.ctags/uctags_bin/bin/ctags'
+let g:easytags_cmd = '/usr/bin/ctags'
 let g:easytags_auto_update = 0
 let g:easytags_always_enabled = 0
 let g:easytags_auto_highlight = 0
@@ -200,12 +330,47 @@ let g:ctrlp_working_path_mode = 'ra'
 
 " YCM
 let g:ycm_collect_identifiers_from_tags_files=1
+" Run clang-tidy inside clangd (checks configured in ~/.config/clangd/config.yaml);
+" don't auto-insert #includes on completion.
+let g:ycm_clangd_args = ['--clang-tidy', '--header-insertion=never']
 let mapleader = ","
 
 nnoremap <leader>g :YcmCompleter GoTo<CR>
 nnoremap <leader>r :YcmCompleter GoToReferences<CR>
 nnoremap <leader>def :YcmCompleter GoToDefinition<CR>
 nnoremap <leader>dec :YcmCompleter GoToDeclaration<CR>
+
+" clangd / YCM power maps (keys picked to not extend ,g or ,r)
+nnoremap <leader>i  :YcmCompleter GoToImplementation<CR>
+nnoremap <leader>a  :YcmCompleter GoToAlternateFile<CR>
+nnoremap <leader>t  :YcmCompleter GetType<CR>
+nnoremap <leader>T  :YcmCompleter GoToType<CR>
+nnoremap <leader>o  :YcmCompleter GoToDocumentOutline<CR>
+nnoremap <leader>D  :YcmCompleter GetDoc<CR>
+nnoremap <leader>F  :FormatCode<CR>
+vnoremap <leader>F  :FormatLines<CR>
+nnoremap <leader>R  :YcmCompleter RefactorRename<Space>
+nnoremap <leader>fx :YcmCompleter FixIt<CR>
+nnoremap <leader>ca :YcmCompleter GoToCallers<CR>
+nnoremap <leader>ce :YcmCompleter GoToCallees<CR>
+nnoremap <leader># :YcmCompleter GoToInclude<CR>
+nmap     <leader>h  <plug>(YCMHover)
+
+" Diagnostics: move detailed-message off ,d (clashed with ,def/,dec) to ,dd,
+" send diagnostics to the location list, jump with ]d / [d.
+let g:ycm_key_detailed_diagnostics = '<leader>dd'
+let g:ycm_always_populate_location_list = 1
+nnoremap ]d :lnext<CR>
+nnoremap [d :lprev<CR>
+
+" Insert the C++ Makefile skeleton at the top of the file (real tabs preserved).
+nnoremap <leader>mk :0read ~/.vim/templates/Makefile<CR>
+
+" Run the current python file (its test()) in a shell.
+nnoremap <leader>pt :!python3 %<CR>
+
+" Insert the Google Test skeleton at the top of the file (unit test).
+nnoremap <leader>ut :0read ~/.vim/templates/gtest.cpp<CR>
 
 
 "
