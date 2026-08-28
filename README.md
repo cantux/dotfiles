@@ -53,7 +53,13 @@ For Ctrl+Enter to reach Claude as a *distinct* key, two pieces are needed:
 1. **A terminal that emits a distinct Ctrl+Enter.** Both send the CSI-u sequence
    `ESC[13;5u` (Shift+Enter: `ESC[13;2u`) instead of a bare `\r`, so it's
    deterministic, not reliant on flaky protocol negotiation.
-   - mac: iTerm2 key map (`iterm2/` on the `mac` branch).
+   - mac: iTerm2 key map. `iterm2/keymap-divergence.plist` holds only our two
+     Ctrl/Shift+Enter entries — the divergence from iTerm2's defaults, not the
+     whole plist (there is no default-prefs file to diff against).
+     `iterm2/apply-keymap.sh` merges them into the live prefs, idempotently.
+     **Quit iTerm2 first** (run it from Terminal.app): iTerm2 rewrites prefs on
+     quit, so the script skips while it's running. To change a binding: edit
+     the plist, quit iTerm2, run the script.
    - linux: `kitty` via `.config/kitty/kitty.conf` (gnome-terminal can't; it
      sends Ctrl+Enter as plain Enter).
 2. **tmux ≥ 3.4 to relay it.** `.tmux.conf` sets `extended-keys-format csi-u`,
@@ -98,6 +104,8 @@ deps). Regenerate the formula list any time with:
 brew leaves --installed-on-request
 ```
 
+Casks: `iterm2` (terminal). `init.sh` installs it and applies our key map.
+
 ### CentOS (dnf)
 
 `init.sh` enables **EPEL + CRB**, installs the `"Development Tools"` group
@@ -130,29 +138,6 @@ below. rust-analyzer isn't packaged, so it's installed via **rustup**.
 
 `init.sh` also installs `curl` and `rsync` (baseos, usually already present):
 `curl` bootstraps rustup, `rsync` powers `sync.sh`.
-
-Casks: `iterm2` (terminal). `init.sh` installs it and applies our key map.
-
-## iTerm2 key map
-
-We persist **only the divergence** from iTerm2's default global key map, not
-the whole plist — iTerm2 has no full default-prefs file to diff against, and the
-plist is mostly transient junk (window frames, updater state, `NoSync*` flags).
-
-The one change: `Ctrl+Enter` and `Shift+Enter` send distinct CSI u escape
-sequences (`ESC [13;5u` / `ESC [13;2u`) instead of a bare `\r`, so Claude Code
-can tell them apart from plain Enter. The pairing lives in `keybindings.json`
-(`ctrl+enter` = submit, `enter`/`shift+enter` = newline).
-
-- Data: `iterm2/keymap-divergence.plist` (single source of truth).
-- Apply: `iterm2/apply-keymap.sh` — merges it into the live prefs, idempotent,
-  leaves iTerm2's own defaults alone. **Quit iTerm2 first** (run from
-  Terminal.app); it overwrites prefs on quit, so it skips if iTerm2 is running.
-
-To change a binding: edit the plist, quit iTerm2, run the script.
-
-> Not for Linux. iTerm2 is macOS-only. On another terminal, make *it* emit the
-> same `ESC [13;5u` / `ESC [13;2u` (or enable CSI u / `modifyOtherKeys`).
 
 ## vim
 

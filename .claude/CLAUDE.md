@@ -70,4 +70,4 @@ Once gathered knowledge, whenever we are writing something to a document or into
 
 # Environment changes
 
-For any env/config change in `$HOME` (dotfiles, tmux, shell, keybindings, etc.), edit the file in `~/Projects/dotfiles` on the `mac` branch first, then run `./sync.sh` to copy it into `$HOME`. Never edit the `$HOME` copy directly.
+For any env/config change in `$HOME` (dotfiles, tmux, shell, keybindings, etc.), edit the file in `~/Projects/dotfiles` on this machine's branch (`mac` or `centos`) first, then run `./sync.sh` to copy it into `$HOME`. Never edit the `$HOME` copy directly.
