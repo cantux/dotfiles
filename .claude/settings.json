@@ -2,7 +2,9 @@
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true
   },
+  "model": "fable",
   "effortLevel": "xhigh",
+  "agentPushNotifEnabled": true,
   "theme": "dark-daltonized",
   "skipWorkflowUsageWarning": true,
   "tui": "fullscreen",
