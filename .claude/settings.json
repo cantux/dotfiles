@@ -2,9 +2,14 @@
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true
   },
+  "model": "fable",
   "effortLevel": "xhigh",
-  "tui": "default",
-  "skipWorkflowUsageWarning": true,
+  "agentPushNotifEnabled": true,
   "theme": "dark-daltonized",
-  "agentPushNotifEnabled": true
+  "skipWorkflowUsageWarning": true,
+  "tui": "default",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
 }

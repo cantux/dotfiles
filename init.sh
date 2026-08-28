@@ -38,6 +38,19 @@ if [[ $OS == mac ]]; then
     tmux \
     universal-ctags \
     vim
+
+  # --- Casks ----------------------------------------------------------------
+  brew install --cask iterm2
+
+  # --- iTerm2 key map -------------------------------------------------------
+  # Ctrl+Enter / Shift+Enter -> distinct escape sequences (for Claude Code).
+  # Safe here: iTerm2 was just installed and isn't running yet.
+  "$REPO/iterm2/apply-keymap.sh"
+
+  # --- Power (on AC) --------------------------------------------------------
+  # Never sleep while plugged in; display off after 15 min.
+  sudo pmset -c sleep 0
+  sudo pmset -c displaysleep 15
 else
   # --- Repos: EPEL + CRB ----------------------------------------------------
   # borgbackup, cppcheck, rclone, ctags (universal-ctags), gtest-devel and pipx

@@ -13,6 +13,7 @@ items=(
   .gitconfig
   .vimrc
   .vim
+  .claude/CLAUDE.md
   .claude/keybindings.json
   .claude/settings.json
   .config/yapf/style
