@@ -8,6 +8,12 @@ case $- in
       *) return;;
 esac
 
+# Which OS this shell is on: mac or linux. Used below and in .bash_aliases.
+case "$(uname -s)" in
+    Darwin) OS=mac ;;
+    *)      OS=linux ;;
+esac
+
 # don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options
 HISTCONTROL=ignoreboth
@@ -67,10 +73,25 @@ xterm*|rxvt*)
     ;;
 esac
 
-# enable color support of ls (GNU coreutils uses dircolors, not LSCOLORS)
-if [ -x /usr/bin/dircolors ]; then
-    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
-    alias ls='ls --color=auto'
+if [[ $OS == mac ]]; then
+    # BSD ls uses CLICOLOR/LSCOLORS, not dircolors
+    export CLICOLOR=1
+    export LSCOLORS=GxFxCxDxBxegedabagaced
+    alias ls='ls -G'
+    # Homebrew bash-completion@2
+    [[ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]] && \
+        source /opt/homebrew/etc/profile.d/bash_completion.sh
+    # Homebrew shellenv (sets PATH, MANPATH, etc. for /opt/homebrew)
+    [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+else
+    # GNU coreutils ls uses dircolors
+    if [ -x /usr/bin/dircolors ]; then
+        test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+        alias ls='ls --color=auto'
+    fi
+    # System bash-completion (dnf: bash-completion)
+    [[ -r /usr/share/bash-completion/bash_completion ]] && \
+        source /usr/share/bash-completion/bash_completion
 fi
 
 # colored GCC warnings and errors
@@ -90,10 +111,6 @@ alias ll='ls -la'
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
 fi
-
-# System bash-completion (dnf: bash-completion)
-[[ -r /usr/share/bash-completion/bash_completion ]] && \
-    source /usr/share/bash-completion/bash_completion
 
 # User-installed binaries (claude + pipx tools live here)
 export PATH="$HOME/.local/bin:$PATH"

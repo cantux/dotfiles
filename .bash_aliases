@@ -21,16 +21,23 @@ alias cmax="claude --model opus --effort max"
 # Usage: ccw <worktree-name> [extra claude flags]
 ccw() { claude --tmux=classic --worktree "$@"; }
 
-# C++ static analysis. dnf's clang-tools-extra / clang-analyzer put clang-tidy
-# and scan-build on PATH, so no aliases are needed (unlike keg-only mac llvm).
-
-# C++ sanitizer build+run helpers. ASan/UBSan/TSan work out of the box.
-# (MSan is omitted: it needs the whole program -- incl. the C++ stdlib --
-# instrumented, and el10 ships no instrumented libc++, so it false-positives in
-# libstdc++. Use valgrind/memcheck below for uninitialized-read style bugs.)
+# C++ sanitizer build+run helpers. ASan/UBSan/TSan work on both OSes. MSan does
+# not: unsupported on mac; on el10 it false-positives in libstdc++ (no
+# instrumented libc++) -- use valgrind's memcheck there for uninitialized reads.
 # usage: asan foo.cpp   (builds with ASan+UBSan, then runs ./a.out)
 asan() { clang++ -std=c++20 -g -fsanitize=address,undefined -fno-omit-frame-pointer "$@" && ./a.out; }
 tsan() { clang++ -std=c++20 -g -fsanitize=thread -fno-omit-frame-pointer "$@" && ./a.out; }
-# Leak/error check via valgrind (replaces Apple's `leaks`).
-# usage: memcheck ./a.out [args]
-memcheck() { valgrind --leak-check=full --show-leak-kinds=all "$@"; }
+
+if [[ $OS == mac ]]; then
+  # Homebrew llvm is keg-only: expose clang-tidy/scan-build without shadowing
+  # system clang on PATH. (dnf puts them on PATH, so linux needs no aliases.)
+  alias clang-tidy="/opt/homebrew/opt/llvm/bin/clang-tidy"
+  alias scan-build="/opt/homebrew/opt/llvm/bin/scan-build"
+  # Leak check with Apple's tool (LeakSanitizer is unavailable on macOS).
+  # usage: memcheck ./a.out [args]
+  memcheck() { MallocStackLogging=1 leaks --atExit -- "$@"; }
+else
+  # Leak/error check via valgrind (also catches uninitialized reads).
+  # usage: memcheck ./a.out [args]
+  memcheck() { valgrind --leak-check=full --show-leak-kinds=all "$@"; }
+fi
