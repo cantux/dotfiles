@@ -138,9 +138,6 @@ set smartcase
 " SimpylFold still overrides this for Python
 set foldmethod=syntax
 
-" yanks (and deletes) go to the OS clipboard; "0p pastes last yank only
-set clipboard=unnamed
-
 set hidden
 
 "----------------------------------------------------------------------------------------------------------------------"
@@ -257,7 +254,11 @@ augroup vimrc_autocmds
 augroup END
 
 " Yank -> system clipboard.
-if !has('mac')
+if has('mac')
+  " +clipboard build: the unnamed register is the OS clipboard, so y/d/c/p all
+  " use it; "0p pastes the last yank if a delete clobbered it.
+  set clipboard=unnamed
+else
   " Linux vim is built -clipboard, so mirror every plain yank (y into the
   " unnamed register) via OSC52: the terminal sets the local clipboard, works
   " over SSH, and tmux forwards it (.tmux.conf: set-clipboard on). Deletes and
