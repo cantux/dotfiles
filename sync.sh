@@ -4,7 +4,6 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-case "$(uname -s)" in Darwin) OS=mac ;; *) OS=linux ;; esac
 
 items=(
   .bashrc
@@ -19,7 +18,6 @@ items=(
   .config/yapf/style
   .config/clangd/config.yaml
 )
-[[ $OS == linux ]] && items+=(.config/kitty/kitty.conf)   # kitty: the linux terminal
 
 # Runtime data that lives under synced dirs (e.g. ~/.vim) but is NOT in the
 # repo. Never delete these or we'd wipe installed plugins / undo history.

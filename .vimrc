@@ -48,8 +48,8 @@ Plug 'google/vim-maktaba'
 Plug 'google/vim-codefmt'
 Plug 'google/vim-glaive'
 
-" OSC52 yank -> system clipboard; used on linux (see the clipboard block under
-" Autocommands). Branch pinned (see YCM note above).
+" OSC52 yank -> system clipboard; unused on mac (kept so the plugin list
+" matches master). Branch pinned (see YCM note above).
 Plug 'ojroques/vim-oscyank', { 'branch': 'main' }
 
 call plug#end()
@@ -254,25 +254,9 @@ augroup vimrc_autocmds
 augroup END
 
 " Yank -> system clipboard.
-if has('mac')
-  " +clipboard build: the unnamed register is the OS clipboard, so y/d/c/p all
-  " use it; "0p pastes the last yank if a delete clobbered it.
-  set clipboard=unnamed
-else
-  " Linux vim is built -clipboard, so mirror every plain yank (y into the
-  " unnamed register) via OSC52: the terminal sets the local clipboard, works
-  " over SSH, and tmux forwards it (.tmux.conf: set-clipboard on). Deletes and
-  " changes are excluded so d/c don't clobber the clipboard. Guard keeps first
-  " launch (plugin not yet installed) quiet. Explicit registers stay vim-local.
-  let g:oscyank_silent = 1        " no 'N chars copied' echo on every yank
-  augroup osc52_yank
-    autocmd!
-    autocmd TextYankPost *
-          \ if exists(':OSCYankRegister') && v:event.operator is# 'y' && v:event.regname is# ''
-          \ |   execute 'OSCYankRegister "'
-          \ | endif
-  augroup END
-endif
+" +clipboard build: the unnamed register is the OS clipboard, so y/d/c/p all
+" use it; "0p pastes the last yank if a delete clobbered it.
+set clipboard=unnamed
 
 
 "----------------------------------------------------------------------------------------------------------------------"
@@ -283,7 +267,7 @@ let g:miniBufExplModSelTarget = 1
 let g:miniBufExplBuffersNeeded = 1
 
 " Universal Ctags for Tagbar + EasyTags (Apple's /usr/bin/ctags is a stub)
-let s:ctags = has('mac') ? '/opt/homebrew/bin/ctags' : '/usr/bin/ctags'
+let s:ctags = '/opt/homebrew/bin/ctags'
 
 " TagBar
 let tagbar_ctags_bin = s:ctags
