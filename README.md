@@ -84,9 +84,9 @@ across machine reboots via `tmux-resurrect` (TPM; `.tmux.conf` auto-installs it)
 ## What's tracked
 
 `sync.sh` copies: `.bashrc`, `.bash_aliases`, `.tmux.conf`, `.gitconfig`,
-`.vimrc`, `.vim/`, `.claude/keybindings.json`, `.claude/settings.json`,
-`.config/yapf/style`, `.config/clangd/config.yaml`; on linux also
-`.config/kitty/kitty.conf`.
+`.vimrc`, `.vim/`, `.claude/CLAUDE.md`, `.claude/keybindings.json`,
+`.claude/settings.json`, `.config/yapf/style`, `.config/clangd/config.yaml`;
+on linux also `.config/kitty/kitty.conf`.
 
 It **excludes** `.vim/plugged`, `autoload`, `undodir`, `vimundo`, `.netrwhist`,
 `.DS_Store` so a sync never wipes installed plugins, vim-plug, or undo history.
