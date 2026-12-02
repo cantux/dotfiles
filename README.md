@@ -98,6 +98,13 @@ to `~/windows_partition`, space for large files beyond `/home`. Install once
 with `./windows_partition/install.sh` (needs `sudo`); see
 `windows_partition/README.md`.
 
+## Dell XPS 17 9700: io_uring
+
+Branch `centos_xps_9700` permits `io_uring_setup(2)` to group `ctuk`
+(gid 1000); the CentOS Stream 10 kernel denies it to every process by
+default. Install once with `./io_uring/install.sh` (needs `sudo`); see
+`io_uring/README.md`.
+
 ## Heroic Games Launcher
 
 Runs as the Flathub Flatpak `com.heroicgameslauncher.hgl` in user scope;
