@@ -66,11 +66,13 @@ When you are producing any kind of output for me, identify the root directory an
 - README.md: This is always the first thing people read. So should only contain the utmost critical and succinct information. e.g a quick description, how to run, maybe a few more gentle sentences and instructions but we never want to scare people off.
 - ARCH.md: Note down architectural design, concepts, invariants, and trade-offs for each specific program/exercise. Update if this ever changes.
 - INSTR.md: Explicit compilation, execution, testing, and debugging instructions.
-
-Before the first change, write PLAN.md at that root: my goal, then the work as an ordered list of units, each small enough that an interruption loses only it, with the check that shows it done and its state. Order the list breadth first: a small, complete form of every part before detail. After each unit, update its state, log it in WORKLOG.md and commit its paths before starting the next. When resuming, read both files and continue at the first open unit. Delegate one unit per agent; only the delegating session writes these two files and commits. A task of one unit needs no PLAN.md.
+- PLAN.md: Before the first change, write it at that root: my goal, then the work as an ordered list of units, each small enough that an interruption loses only it, with the check that shows it done and its state. Order the list breadth first: a small, complete form of every part before detail. After each unit, update its state, log it in WORKLOG.md and commit its paths before starting the next. When resuming, read both files and continue at the first open unit. Delegate one unit per agent; only the delegating session writes these two files and commits. A task of one unit needs no PLAN.md.
+- EVIDENCE_INSPIRATION_REFERENCE.md: Think extra to find if your work can be referred back to a resource existing on the internet, a book, a paper. If the ideas are composed or patterns are parallel to another domain, I want you to list your inspirations here.
 
 I want your answers and the work you present to be evidence based, all steps tracable and documented, verifyable and rigorous.
 
-Think extra to find if your work can be referred back to a resource existing on the internet, a book, a paper. If the ideas are composed or patterns are parallel to another domain, I want you to list your inspirations.
+## Agentic Work Logistics
 
-- Write it under EVIDENCE_INSPIRATION_REFERENCE.md
+- Work runs on a usage budget, and an agent can stop before its deliverable is done.
+- Cut each step to the smallest deliverable that has its own check, and record it before the next step starts (a commit, or a handover note at the root, `.handover/<unit>.md`), so that a stop loses at most that deliverable. Read only what the step needs; maximum effort means deeper reasoning, not more reading, runs, or checks.
+- Tasks that could run in parallel run under one manager and one executor at a time: the manager holds the plan and starts one executor for one deliverable; when that executor completes, the manager integrates its result and starts the executor of the next deliverable in the plan.
