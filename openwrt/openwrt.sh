@@ -8,6 +8,7 @@ readonly router="${OPENWRT_ROUTER:-192.168.2.1}"
 readonly default_interface="${OPENWRT_INTERFACE:-enp115s0u2u4}"
 readonly console_device="${OPENWRT_CONSOLE:-/dev/ttyACM0}"
 readonly console_log="${XDG_STATE_HOME:-${HOME}/.local/state}/openwrt/console.log"
+readonly backup_directory="${XDG_DATA_HOME:-${HOME}/.local/share}/openwrt/backup"
 readonly ssh_options=(
   -F /dev/null
   -o HostKeyAlias=openwrt-one
@@ -25,7 +26,8 @@ usage: $(basename "$0") COMMAND
   down                      remove the saved management link
   ssh [COMMAND...]          shell or command as root@${router}
   console SECONDS [BYTES]   read the serial console for SECONDS, after sending BYTES (printf %b)
-  backup DIRECTORY          configuration archive into DIRECTORY; the archive holds secrets
+  backup [DIRECTORY]        configuration archive into DIRECTORY (default ${backup_directory});
+                            the archive holds secrets and is readable by its owner only
 EOF
 }
 
@@ -66,11 +68,12 @@ read_console() {
 }
 
 backup() {
-  if (( $# != 1 )); then
+  if (( $# > 1 )); then
     usage
     exit 2
   fi
-  local -r directory="$(readlink -f "$1")"
+  umask 077
+  local -r directory="$(readlink -m "${1:-${backup_directory}}")"
   local -r repository="$(readlink -f "${topic_dir}/..")"
   if [[ "${directory}/" == "${repository}/"* ]]; then
     echo "refusing: ${directory} lies inside the dotfiles repository, and the archive holds secrets" >&2

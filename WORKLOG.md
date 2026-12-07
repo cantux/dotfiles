@@ -535,3 +535,8 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 
 1. Request: make the management link permanent and start it on every cable or dock connection.
 2. `openwrt/openwrt.sh up` now saves the NetworkManager profile `openwrt-mgmt`, with `connection.autoconnect yes`, to `/etc/NetworkManager/system-connections/`. It gets no default route and no DNS server, so Wi-Fi keeps both. `openwrt/WORKLOG.md` holds the details.
+
+## 2026-12-07 — OpenWrt One: backups and archive outside git
+
+1. `openwrt/openwrt.sh backup` writes owner-only archives to `~/.local/share/openwrt/backup` by default.
+2. The first setup's project directory, `~/Downloads/openwrt_uplink`, is archived as `~/.local/share/openwrt/openwrt_uplink-2026-12-07.tar.gz`. Its full record now lives there instead of in `~/Downloads/openwrt_uplink/`.

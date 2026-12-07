@@ -2,8 +2,11 @@
 
 Root of this work: `~/Projects/dotfiles`, branch `centos_xps_9700`. This
 directory holds the router's management helper, its public host key and the
-documentation. The full record of the first setup, with configuration backups
-and generated secrets, stays outside git in `~/Downloads/openwrt_uplink/`.
+documentation. Two things stay outside git, in
+`~/.local/share/openwrt/`:
+- the configuration backups, in `backup/`;
+- `openwrt_uplink-2026-12-07.tar.gz`, the archive of the first setup's project
+  directory.
 
 ## Components
 
@@ -25,4 +28,6 @@ and generated secrets, stays outside git in `~/Downloads/openwrt_uplink/`.
 |---|---|
 | NetworkManager profile `openwrt-mgmt`, `/etc/NetworkManager/system-connections/openwrt-mgmt.nmconnection`, autoconnect on | `openwrt.sh up`; removed by `openwrt.sh down` |
 | `~/.local/state/openwrt/console.log` | `openwrt.sh console` |
+| `~/.local/share/openwrt/backup/`: directory mode 0700, archives 0600; they hold secrets | `openwrt.sh backup` |
+| `~/.local/share/openwrt/openwrt_uplink-2026-12-07.tar.gz`: the first setup's full log, evidence, console logs, change scripts and git history | archived 2026-12-07 from `~/Downloads/openwrt_uplink` |
 | Router: `/etc/config/network`, `wireless`, `dhcp`, `firewall` | The router's configuration (ARCH.md §2) |

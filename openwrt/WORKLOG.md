@@ -2,8 +2,9 @@
 
 ## 2026-12-06 — First setup
 
-The full record, with configuration backups and generated secrets, is in
-`~/Downloads/openwrt_uplink/` (its WORKLOG.md; not in git). Summary:
+The full record is in the archived project
+`~/.local/share/openwrt/openwrt_uplink-2026-12-07.tar.gz` (its WORKLOG.md;
+not in git). Summary:
 
 1. The router was cabled to the Dell dock's RJ45 port but transmitted nothing:
    0 frames received in 68 minutes, while its PHY held a 1000 Mb/s link.
@@ -66,3 +67,21 @@ The full record, with configuration backups and generated secrets, is in
    recorded in ARCH.md §2 item 5 and INSTR.md §8.
 5. Not yet observed: a cold boot with the current configuration. The
    repeater configuration was applied live, after the last boot.
+
+## 2026-12-07 — backups moved; first-setup project archived
+
+1. Request: remove `~/Downloads/openwrt_uplink` once nothing remains only
+   there.
+2. `openwrt.sh backup` now writes to `~/.local/share/openwrt/backup` by
+   default, with umask 077. Tests:
+   - a fresh archive, `openwrt-one-2026-12-07-133504.tar.gz`, mode 0600;
+   - a directory inside this repository is refused;
+   - two arguments give the usage error.
+3. The earlier archives were copied there with mode 0600; their SHA-256 is
+   unchanged. The project directory is archived as
+   `~/.local/share/openwrt/openwrt_uplink-2026-12-07.tar.gz`:
+   - SHA-256 11086151265d41e41329c709e932d0c1cefbc6b81b2a270b46f04e29674367cf;
+   - 148 files; an extracted copy matched the directory.
+4. Correction: the commit "openwrt: power cycle behaviour; the access point
+   follows the uplink station on radio0" first named the home SSID, contrary
+   to the exclusion rule of 2026-12-06. It was amended before any push.

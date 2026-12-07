@@ -53,9 +53,11 @@ arguments prints its usage.
 
 ## 4. Back up
 
-`./openwrt.sh backup DIRECTORY` writes a configuration archive outside this
-repository, for example `~/Downloads/openwrt_uplink/backup`, and prints its
-SHA-256.
+`./openwrt.sh backup` writes a configuration archive into
+`~/.local/share/openwrt/backup` and prints its SHA-256. The archive holds
+secrets (Wi-Fi keys, `/etc/shadow`), so only its owner can read it.
+`./openwrt.sh backup DIRECTORY` writes elsewhere, but never inside this
+repository.
 
 ## 5. Change the configuration under a rollback timer
 
