@@ -18,5 +18,10 @@ NetworkManager activates the profile by itself whenever the adapter has a cable:
 after docking, plugging the cable, resuming and booting. `down` removes the
 profile.
 
+Configuration backups stay as plaintext in `~/.local/share/openwrt/backup`.
+Only gpg-encrypted copies enter this public repository, in `backup/`.
+`sudo ./sync.sh --decrypt` restores them, using a passphrase from the GNOME
+keyring (INSTR.md §4).
+
 INSTR.md lists every command, including the serial console, recovery and the
 Wi-Fi passphrase. ARCH.md describes the router's interfaces and the design.

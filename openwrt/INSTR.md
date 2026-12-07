@@ -53,11 +53,28 @@ arguments prints its usage.
 
 ## 4. Back up
 
-`./openwrt.sh backup` writes a configuration archive into
-`~/.local/share/openwrt/backup` and prints its SHA-256. The archive holds
-secrets (Wi-Fi keys, `/etc/shadow`), so only its owner can read it.
-`./openwrt.sh backup DIRECTORY` writes elsewhere, but never inside this
-repository.
+1. Create the keyring entry once. The command generates a random 256-bit
+   passphrase and stores it without displaying it:
+
+       head -c 32 /dev/urandom | base64 -w0 | secret-tool store --label='dotfiles: OpenWrt backup encryption' application dotfiles purpose openwrt-backup
+
+   Then copy the passphrase into your password manager: open Passwords and
+   Keys → Login → "dotfiles: OpenWrt backup encryption" → show the password.
+   Without that copy, the encrypted files on GitHub cannot be recovered once
+   this laptop is lost.
+2. `./openwrt.sh backup` writes a configuration archive into
+   `~/.local/share/openwrt/backup`, readable by its owner only, and prints its
+   SHA-256.
+   - It then writes the encrypted copy `openwrt/backup/<name>.tar.gz.gpg`,
+     and checks that the copy decrypts to the same bytes. Commit that copy.
+   - `./openwrt.sh backup DIRECTORY` writes elsewhere, never inside this
+     repository, and encrypts nothing.
+3. `./openwrt.sh encrypt` encrypts every archive in the local directory that
+   has no encrypted copy yet. Use it after creating the keyring entry, or
+   after a backup taken while the keyring was locked.
+4. `sudo ./sync.sh --decrypt` (or `./sync.sh --decrypt`) restores every
+   archive of `openwrt/backup/` that is missing locally. It needs the
+   desktop session, whose unlocked keyring supplies the passphrase.
 
 ## 5. Change the configuration under a rollback timer
 

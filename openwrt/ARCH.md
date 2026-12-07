@@ -59,8 +59,22 @@ device. The router has four, plus `loopback`.
    INSTR.md §7 replaces deliberately.
 4. Sessions carry keepalives. A network reload on the router resets the LAN
    link and would otherwise leave a session stalled.
-5. Backups hold secrets (Wi-Fi keys, `/etc/shadow`) and never enter this
-   repository; `openwrt.sh backup` refuses a directory inside it.
+5. Backups hold secrets: the Wi-Fi keys, the router's SSH host keys and
+   `/etc/shadow`. This repository is public, so it holds only encrypted
+   copies.
+   - Plaintext stays in `~/.local/share/openwrt/backup`, readable by its owner
+     only.
+   - The encrypted copies sit in `openwrt/backup/`: gpg symmetric, AES-256,
+     S2K SHA-512 with 65 011 712 iterations, with an MDC (Evidence 13).
+   - `openwrt/backup/.gitignore` admits only `*.gpg`, and `openwrt.sh backup`
+     refuses to write plaintext inside the repository.
+   - The passphrase lives in the GNOME login keyring, which Passwords and Keys
+     shows, under the attributes `application dotfiles purpose
+     openwrt-backup`. A copy belongs in the owner's password manager: without
+     it the pushed copies cannot be recovered once this laptop is lost.
+   - `sudo ./sync.sh --decrypt` restores missing plaintext. As root it re-runs
+     itself as the invoking user, so that it can reach that user's keyring
+     over the session bus.
 
 ## 4. Console and bootloader
 

@@ -10,6 +10,10 @@ if [[ "${1:-}" == "--dns" ]]; then
   exec python3 "$REPO/dns/configure.py" "$@"
 fi
 
+if [[ "${1:-}" == "--decrypt" ]]; then
+  exec "$REPO/openwrt/openwrt.sh" decrypt
+fi
+
 items=(
   .bashrc
   .bash_aliases

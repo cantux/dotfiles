@@ -87,3 +87,31 @@ not in git). Summary:
    to the exclusion rule of 2026-12-06. It was amended before any push.
 5. The owner confirmed. `~/Downloads/openwrt_uplink` was deleted after the
    archive's SHA-256 passed a second check.
+
+## 2026-12-07 — encrypted backups in the repository
+
+1. Decision (owner): the repository holds gpg-encrypted copies of the
+   configuration backups, and the plaintext stays local. This supersedes, for
+   encrypted files only, the exclusion of configuration backups recorded on
+   2026-12-06. The repository is public (Evidence 15).
+2. `openwrt.sh` gains `encrypt` and `decrypt`; `backup` encrypts every new
+   archive in the default directory. The passphrase comes from the GNOME
+   keyring through `secret-tool lookup application dotfiles purpose
+   openwrt-backup`. `sync.sh --decrypt` calls `openwrt.sh decrypt`. As root,
+   `decrypt` re-runs itself as `SUDO_USER` through `runuser`, with that
+   user's session bus, so that it can reach the keyring.
+3. `openwrt/backup/.gitignore` admits only `*.gpg`.
+4. Sandbox test, with a stub `secret-tool` and a dummy archive (no real
+   secret involved):
+   - encrypt → decrypt returns an identical archive with mode 0600, and a
+     second encrypt skips existing copies;
+   - a missing or empty keyring entry stops `encrypt` before any file is
+     written;
+   - a wrong passphrase stops `decrypt` without leaving plaintext behind;
+   - packet listing: AES-256, S2K SHA-512 with 65 011 712 iterations, and an
+     MDC.
+5. Pending on the owner:
+   - create the keyring entry (INSTR.md §4 item 1) and copy the passphrase
+     into a password manager;
+   - then run `openwrt.sh encrypt` for the three existing archives.
+   Not yet run: `sudo ./sync.sh --decrypt`, which needs the sudo password.

@@ -540,3 +540,9 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 
 1. `openwrt/openwrt.sh backup` writes owner-only archives to `~/.local/share/openwrt/backup` by default.
 2. The first setup's project directory, `~/Downloads/openwrt_uplink`, is archived as `~/.local/share/openwrt/openwrt_uplink-2026-12-07.tar.gz`. Its full record now lives there instead of in `~/Downloads/openwrt_uplink/`.
+
+## 2026-12-07 — encrypted OpenWrt backups; sync.sh --decrypt
+
+1. Decision (owner): commit gpg-encrypted copies of the OpenWrt configuration backups and keep the plaintext local. The 2026-12-06 exclusion still holds for plaintext.
+2. `sync.sh --decrypt` restores missing plaintext through `openwrt/openwrt.sh decrypt`. Under sudo it runs as the invoking user, whose GNOME keyring supplies the passphrase.
+3. Details and tests: `openwrt/WORKLOG.md`. Pending on the owner: the keyring entry (`openwrt/INSTR.md` §4 item 1).

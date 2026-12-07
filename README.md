@@ -56,6 +56,12 @@ Already set up — after editing any file in this repo:
 ./sync.sh        # copy tracked files into $HOME
 ```
 
+Restore encrypted files, currently the OpenWrt router backups, from the repo into their local places. The passphrase comes from the GNOME keyring; see `openwrt/INSTR.md` §4:
+
+```
+sudo ./sync.sh --decrypt   # also works without sudo
+```
+
 Reload without a new shell: `source ~/.bashrc` · `tmux source-file ~/.tmux.conf` ·
 `:source $MYVIMRC` in vim.
 

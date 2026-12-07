@@ -12,7 +12,10 @@ documentation. Two things stay outside git, in
 
 | Path (repo-relative) | Role |
 |---|---|
-| `openwrt/openwrt.sh` | Helper: `up`, `down`, `ssh`, `console`, `backup`. |
+| `openwrt/openwrt.sh` | Helper: `up`, `down`, `ssh`, `console`, `backup`, `encrypt`, `decrypt`. |
+| `openwrt/backup/*.tar.gz.gpg` | Encrypted configuration backups (ARCH.md §3 item 5). |
+| `openwrt/backup/.gitignore` | Admits only `*.gpg`, so plaintext archives cannot be committed. |
+| `sync.sh --decrypt` | Calls `openwrt.sh decrypt`; under sudo it runs as the invoking user. |
 | `openwrt/known_hosts` | The router's public ED25519 host key under the alias `openwrt-one`. |
 | `openwrt/rollback.sh` | Router-side timer: restores the `/etc/config` snapshot and reboots unless disarmed. |
 | `openwrt/README.md` | Entry point. |
@@ -28,6 +31,7 @@ documentation. Two things stay outside git, in
 |---|---|
 | NetworkManager profile `openwrt-mgmt`, `/etc/NetworkManager/system-connections/openwrt-mgmt.nmconnection`, autoconnect on | `openwrt.sh up`; removed by `openwrt.sh down` |
 | `~/.local/state/openwrt/console.log` | `openwrt.sh console` |
-| `~/.local/share/openwrt/backup/`: directory mode 0700, archives 0600; they hold secrets | `openwrt.sh backup` |
+| `~/.local/share/openwrt/backup/`: directory mode 0700, archives 0600; they hold secrets | `openwrt.sh backup`; `openwrt.sh decrypt` restores missing ones |
+| GNOME login keyring entry "dotfiles: OpenWrt backup encryption", attributes `application dotfiles purpose openwrt-backup` | the owner, with the command of INSTR.md §4 item 1 |
 | `~/.local/share/openwrt/openwrt_uplink-2026-12-07.tar.gz`: the first setup's full log, evidence, console logs, change scripts and git history | archived 2026-12-07 from `~/Downloads/openwrt_uplink` |
 | Router: `/etc/config/network`, `wireless`, `dhcp`, `firewall` | The router's configuration (ARCH.md §2) |
