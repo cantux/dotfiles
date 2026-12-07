@@ -83,3 +83,21 @@ with `dropbearkey -y -f /etc/dropbear/dropbear_ed25519_host_key`, compare its
 fingerprint with the one that `ssh-keyscan` reports, then replace the line:
 
     ssh-keyscan -t ed25519 192.168.2.1 | sed 's/^[^ ]*/openwrt-one/' > known_hosts
+
+## 8. Power off and on
+
+1. Unplug the power supply to switch the router off. The settings are on flash
+   and no change is pending, so nothing is lost. Never cut power while
+   settings or firmware are being written. `./openwrt.sh ssh poweroff` halts
+   the router first, but the router then stays off until its power is cycled.
+2. At power-on the bootloader waits 3 s, then starts OpenWrt. Any byte that
+   arrives on the USB-C console during those 3 s stops the boot at the
+   bootloader prompt, and all three LEDs stay on. ModemManager sends such
+   bytes. While the router boots, keep the console unplugged or ModemManager
+   masked (§2).
+3. The station joins the home Wi-Fi about 21 s after the kernel starts
+   (observed once, Evidence 12). "OpenWrt-One" starts after the station
+   connects (ARCH.md §2 item 5).
+4. The laptop's saved profile takes an address once the router answers DHCP
+   (§1). The router keeps its DHCP leases in RAM, so after a power cycle the
+   laptop may receive an address other than 192.168.2.170.

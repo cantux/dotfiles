@@ -18,6 +18,7 @@ Read on 2026-12-06. OpenWrt citations are pinned to commit
 | 9 | OpenSSH, `ssh_config(5)`, `HostKeyAlias` (lines 679-684) | One host-key entry for every address of the router |
 | 10 | RFC 5227 §2.1.1; RFC 4861 §7.2.3 | ARP Probe without a local address; a Neighbor Solicitation creates a STALE neighbour entry (discovery of a silent router) |
 | 11 | OpenWrt router, `/sbin/wifi` lines 9 and 268; `/www/luci-static/resources/view/network/wireless.js` | `wifi reload`; the LuCI labels Interface Configuration, Wireless Security, Key |
+| 12 | OpenWrt router (24.10.0-rc2): `/usr/share/hostap/wpa_supplicant.uc` `iface_hostapd_notify` (lines 313-337); `/usr/share/hostap/hostapd.uc` `apsta_state` (line 837); `logread` of the boot of 2026-12-06 | Station states DISCONNECTED, AUTHENTICATING and SCANNING stop the access point on the same radio; COMPLETED restarts it on the station's frequency. The station associated 21.5 s after kernel start, and the access point link came up after the station connected. |
 
 ## Inspiration
 

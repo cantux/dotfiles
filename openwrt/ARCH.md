@@ -33,6 +33,13 @@ device. The router has four, plus `loopback`.
    same subnet as `wwan`, giving two uplinks in 192.168.1.0/24. Use one uplink
    at a time.
 4. The 5 GHz radio, radio1, is disabled.
+5. radio0 carries both the uplink station and the access point.
+   - OpenWrt stops the access point while the station is disconnected,
+     authenticating or scanning.
+   - It restarts the access point on the station's channel once the station
+     connects (Evidence 12).
+   - While the home Wi-Fi is unreachable, "OpenWrt-One" is therefore off,
+     but the LAN port keeps working.
 
 ## 3. Management design
 

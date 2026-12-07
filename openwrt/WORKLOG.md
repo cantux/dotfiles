@@ -53,3 +53,16 @@ The full record, with configuration backups and generated secrets, is in
    - `ip route get 192.168.2.1` names `enp115s0u2u4`. The IPv4 and IPv6
      default routes stay on `wlp0s20f3`, and the adapter has no DNS server.
 4. Not yet observed: re-activation after a physical unplug and re-plug.
+
+## 2026-12-07 — behaviour across a router power cycle
+
+1. Question: does the router rejoin the home Wi-Fi by itself after a shutdown?
+2. Router state: no pending uci changes. Started at boot: network, wpad,
+   dnsmasq, firewall, dropbear, uhttpd, odhcpd and sysntpd. DHCP leases live
+   in `/tmp/dhcp.leases`.
+3. Boot log of 2026-12-06: the station associated 21.5 s after kernel start.
+   The router's clock read 2025-11-24 until NTP corrected it.
+4. The access point follows the station on radio0 (Evidence 12). This is
+   recorded in ARCH.md §2 item 5 and INSTR.md §8.
+5. Not yet observed: a cold boot with the current configuration. The
+   repeater configuration was applied live, after the last boot.
