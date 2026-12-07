@@ -556,3 +556,11 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 
 1. New topic `mikrotik/`: the plan, facts and Netinstall procedure for the L009UiGS-2HaxD-IN as a routed repeater of the AT&T gateway with a wired LAN for Raspberry Pis.
 2. Placement: branch `centos_xps_9700`, because the notes name this machine's USB adapter (`enp115s0u2u1u3`). Nothing deploys into `$HOME`, so `sync.sh` is unchanged. Details: `mikrotik/WORKLOG.md`.
+
+## 2026-12-07 — push to GitHub held
+
+1. Request (owner): push `centos_xps_9700`, so that the `mac` branch can later take these changes through `centos`.
+2. Audit of the 12 unpushed commits: no Wi-Fi name, MAC address, global IPv6 address, public IPv4 address, private key or token appears in clear text. The three OpenWrt backups in `80700ae` are gpg-encrypted.
+3. Held: the passphrase that encrypts those backups is too weak for a public repository. They stay unpublished until the owner replaces the passphrase (`openwrt/INSTR.md` §4 item 1) and they are re-encrypted.
+4. The router's configuration is identical to the 13:35 backup, so no new backup was needed.
+5. No script depends on a Wi-Fi network name. `openwrt-one` in `openwrt/openwrt.sh` names the router's host key and backup files, not its network.
