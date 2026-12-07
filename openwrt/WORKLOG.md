@@ -22,3 +22,19 @@ The full record, with configuration backups and generated secrets, is in
    the route of 1.1.1.1 stayed on `wlp0s20f3`. `ssh` verified the host key by
    its alias. `backup` wrote an archive outside the repository and refused a
    directory inside it. `console` read the serial line.
+
+## 2026-12-07 — web interface unreachable after re-docking
+
+1. Symptom: http://192.168.2.1 timed out; `ip route get 192.168.2.1` named
+   `wlp0s20f3`, and the dock adapter had no address.
+2. Cause, from the journal:
+   - the Thunderbolt dock disconnected at 2026-12-06 21:26:01 and returned at
+     23:03:20;
+   - NetworkManager then left `enp115s0u2u4` disconnected, because the
+     `openwrt-mgmt` profile has autoconnect off.
+
+   The router stayed up and answered ping on 192.168.1.166.
+3. Remedy: `./openwrt.sh up` restored 192.168.2.170/24, the web interface
+   answered HTTP 200, and both default routes stayed on `wlp0s20f3`.
+4. INSTR.md §1 item 5 now names the symptom. §3 begins with the laptop-side
+   checks.

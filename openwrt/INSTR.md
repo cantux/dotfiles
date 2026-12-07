@@ -12,6 +12,10 @@ arguments prints its usage.
    command.
 3. Web interface: http://192.168.2.1
 4. `./openwrt.sh down` removes the link.
+5. The link lives in memory with autoconnect off, so NetworkManager never
+   restores it. After undocking and re-docking, or after a reboot, run
+   `./openwrt.sh up` again. Symptom of a missing link: http://192.168.2.1
+   times out, and `ip route get 192.168.2.1` names `wlp0s20f3`.
 
 ## 2. Serial console
 
@@ -29,11 +33,16 @@ arguments prints its usage.
 
 ## 3. Recovery when the router does not answer
 
-1. Read the status LEDs (ARCH.md §4).
-2. All three on: the bootloader waits. `./openwrt.sh console 3 '\x03'` must
+1. Rule out the laptop first.
+   - `ip route get 192.168.2.1` must name `enp115s0u2u4`; otherwise run
+     `./openwrt.sh up`.
+   - `ping 192.168.1.166`, the router's uplink address on the home Wi-Fi,
+     answers while the router runs.
+2. Read the status LEDs (ARCH.md §4).
+3. All three on: the bootloader waits. `./openwrt.sh console 3 '\x03'` must
    answer `OpenWrt One>`. Then `./openwrt.sh console 100 'run bootcmd\r'` boots
    OpenWrt and shows the boot log.
-3. In the bootloader menu, send only Ctrl-C.
+4. In the bootloader menu, send only Ctrl-C.
 
 ## 4. Back up
 
