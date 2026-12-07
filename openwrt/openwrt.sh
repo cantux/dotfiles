@@ -11,6 +11,8 @@ readonly console_log="${XDG_STATE_HOME:-${HOME}/.local/state}/openwrt/console.lo
 readonly backup_directory="${XDG_DATA_HOME:-${HOME}/.local/share}/openwrt/backup"
 readonly encrypted_directory="${topic_dir}/backup"
 readonly secret_attributes=(application dotfiles purpose openwrt-backup)
+readonly credential_file="${XDG_DATA_HOME:-${HOME}/.local/share}/openwrt/backup-passphrase.cred"
+readonly credential_name="openwrt-backup"
 readonly ssh_options=(
   -F /dev/null
   -o HostKeyAlias=openwrt-one
@@ -35,6 +37,8 @@ usage: $(basename "$0") COMMAND
                             that has no copy in ${encrypted_directory}
   decrypt                   restore each archive of ${encrypted_directory}
                             that is missing from ${backup_directory}; under sudo it runs as the invoking user
+  seal                      copy the keyring passphrase into ${credential_file},
+                            sealed with this laptop's TPM2; run it in the desktop session
 EOF
 }
 
@@ -93,20 +97,38 @@ backup() {
   if [[ "${directory}" != "$(readlink -m "${backup_directory}")" ]]; then
     return
   fi
-  if secret-tool lookup "${secret_attributes[@]}" > /dev/null 2>&1; then
+  if [[ -r "${credential_file}" ]]; then
     encrypt_backups
   else
-    echo "not encrypted: no keyring entry (INSTR.md §4); run '$(basename "$0") encrypt' once it exists" >&2
+    echo "not encrypted: ${credential_file} is missing (INSTR.md §4); run '$(basename "$0") encrypt' once it exists" >&2
   fi
 }
 
 read_passphrase() {
   local secret
-  if ! secret="$(secret-tool lookup "${secret_attributes[@]}")" || [[ -z "${secret}" ]]; then
-    echo "missing keyring entry: secret-tool lookup ${secret_attributes[*]} (INSTR.md §4)" >&2
+  if ! secret="$(systemd-creds --user decrypt --name="${credential_name}" "${credential_file}" - 2> /dev/null)" \
+    || [[ -z "${secret}" ]]; then
+    echo "cannot read ${credential_file}; run '$(basename "$0") seal' in the desktop session (INSTR.md §4)" >&2
     exit 1
   fi
   printf '%s' "${secret}"
+}
+
+seal_passphrase() {
+  umask 077
+  local secret
+  if ! secret="$(secret-tool lookup "${secret_attributes[@]}")" || [[ -z "${secret}" ]]; then
+    echo "no keyring entry: secret-tool lookup ${secret_attributes[*]} (INSTR.md §4 item 1)" >&2
+    exit 1
+  fi
+  mkdir -p "$(dirname "${credential_file}")"
+  printf '%s' "${secret}" | systemd-creds --user --tpm2-pcrs= encrypt --name="${credential_name}" - "${credential_file}"
+  if [[ "$(read_passphrase)" != "${secret}" ]]; then
+    rm -f "${credential_file}"
+    echo "removed ${credential_file}: it did not decrypt to the keyring passphrase" >&2
+    exit 1
+  fi
+  echo "sealed ${credential_file}"
 }
 
 gpg_with_passphrase() {
@@ -152,7 +174,6 @@ decrypt_backups() {
     owner_home="$(getent passwd "${SUDO_USER}" | cut -d: -f6)"
     exec runuser -u "${SUDO_USER}" -- env -i HOME="${owner_home}" USER="${SUDO_USER}" \
       PATH=/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR="/run/user/${owner_uid}" \
-      DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/${owner_uid}/bus" \
       "${topic_dir}/openwrt.sh" decrypt
   fi
   umask 077
@@ -191,6 +212,7 @@ main() {
     backup) backup "$@" ;;
     encrypt) encrypt_backups ;;
     decrypt) decrypt_backups ;;
+    seal) seal_passphrase ;;
     *)
       usage
       exit 2

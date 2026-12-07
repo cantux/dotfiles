@@ -546,3 +546,8 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 1. Decision (owner): commit gpg-encrypted copies of the OpenWrt configuration backups and keep the plaintext local. The 2026-12-06 exclusion still holds for plaintext.
 2. `sync.sh --decrypt` restores missing plaintext through `openwrt/openwrt.sh decrypt`. Under sudo it runs as the invoking user, whose GNOME keyring supplies the passphrase.
 3. Details and tests: `openwrt/WORKLOG.md`. Pending on the owner: the keyring entry (`openwrt/INSTR.md` §4 item 1).
+
+## 2026-12-07 — OpenWrt backup passphrase sealed with the TPM
+
+1. The backup passphrase is now read from a user-scoped systemd credential sealed with the TPM2 (`openwrt.sh seal`), so `sync.sh --decrypt` works over SSH and before any desktop login. The GNOME keyring entry stays for viewing.
+2. The three existing backups are committed in encrypted form under `openwrt/backup/`. Details: `openwrt/WORKLOG.md`.

@@ -62,6 +62,12 @@ arguments prints its usage.
    Keys → Login → "dotfiles: OpenWrt backup encryption" → show the password.
    Without that copy, the encrypted files on GitHub cannot be recovered once
    this laptop is lost.
+
+   Then seal the passphrase for the scripts, once and in the desktop session:
+   `./openwrt.sh seal`. This writes
+   `~/.local/share/openwrt/backup-passphrase.cred`, which the TPM2 unseals
+   in any session, SSH included. Repeat `seal` after a TPM clear, a
+   motherboard swap or a reinstall.
 2. `./openwrt.sh backup` writes a configuration archive into
    `~/.local/share/openwrt/backup`, readable by its owner only, and prints its
    SHA-256.
@@ -70,11 +76,12 @@ arguments prints its usage.
    - `./openwrt.sh backup DIRECTORY` writes elsewhere, never inside this
      repository, and encrypts nothing.
 3. `./openwrt.sh encrypt` encrypts every archive in the local directory that
-   has no encrypted copy yet. Use it after creating the keyring entry, or
-   after a backup taken while the keyring was locked.
+   has no encrypted copy yet. Use it after `seal`, or after a backup that
+   found no credential.
 4. `sudo ./sync.sh --decrypt` (or `./sync.sh --decrypt`) restores every
-   archive of `openwrt/backup/` that is missing locally. It needs the
-   desktop session, whose unlocked keyring supplies the passphrase.
+   archive of `openwrt/backup/` that is missing locally. It works in any
+   session, SSH included, because the passphrase comes from the sealed
+   credential.
 
 ## 5. Change the configuration under a rollback timer
 

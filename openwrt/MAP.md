@@ -32,6 +32,7 @@ documentation. Two things stay outside git, in
 | NetworkManager profile `openwrt-mgmt`, `/etc/NetworkManager/system-connections/openwrt-mgmt.nmconnection`, autoconnect on | `openwrt.sh up`; removed by `openwrt.sh down` |
 | `~/.local/state/openwrt/console.log` | `openwrt.sh console` |
 | `~/.local/share/openwrt/backup/`: directory mode 0700, archives 0600; they hold secrets | `openwrt.sh backup`; `openwrt.sh decrypt` restores missing ones |
-| GNOME login keyring entry "dotfiles: OpenWrt backup encryption", attributes `application dotfiles purpose openwrt-backup` | the owner, with the command of INSTR.md §4 item 1 |
+| GNOME login keyring entry "dotfiles: OpenWrt backup encryption", attributes `application dotfiles purpose openwrt-backup`; the copy for viewing | the owner, with the command of INSTR.md §4 item 1 |
+| `~/.local/share/openwrt/backup-passphrase.cred`, mode 0600: the same passphrase, sealed with the TPM2; the scripts read it | `openwrt.sh seal` |
 | `~/.local/share/openwrt/openwrt_uplink-2026-12-07.tar.gz`: the first setup's full log, evidence, console logs, change scripts and git history | archived 2026-12-07 from `~/Downloads/openwrt_uplink` |
 | Router: `/etc/config/network`, `wireless`, `dhcp`, `firewall` | The router's configuration (ARCH.md §2) |

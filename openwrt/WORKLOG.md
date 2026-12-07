@@ -115,3 +115,25 @@ not in git). Summary:
      into a password manager;
    - then run `openwrt.sh encrypt` for the three existing archives.
    Not yet run: `sudo ./sync.sh --decrypt`, which needs the sudo password.
+
+## 2026-12-07 — passphrase sealed with the TPM, so that decryption works over SSH
+
+1. Finding: the GNOME keyring unlocks only at the graphical login (Evidence
+   17). An SSH key login never unlocks it, so over SSH `--decrypt` worked only
+   while a desktop session was logged in.
+2. Decision (owner): the scripts read a TPM-sealed copy of the passphrase,
+   and the keyring entry stays for viewing.
+3. `openwrt.sh seal` stores the keyring passphrase with
+   `systemd-creds --user --tpm2-pcrs= encrypt --name=openwrt-backup` in
+   `~/.local/share/openwrt/backup-passphrase.cred` (mode 0600). It then checks
+   that the stored copy matches the keyring entry. `read_passphrase` now uses
+   `systemd-creds --user decrypt`.
+4. Run 2026-12-07:
+   - `seal` succeeded, and the credential and the keyring entry hold
+     identical secrets (compared by hash);
+   - `encrypt` from `env -i` (no session bus) wrote the three
+     `openwrt/backup/*.tar.gz.gpg`, each verified by decryption;
+   - `sync.sh --decrypt` from `env -i` restored a removed archive with the
+     identical SHA-256 and mode 0600; a second run restored nothing.
+5. Not yet run: `sudo ./sync.sh --decrypt` (needs the sudo password), and a
+   real SSH login after a reboot.

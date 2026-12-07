@@ -56,7 +56,7 @@ Already set up — after editing any file in this repo:
 ./sync.sh        # copy tracked files into $HOME
 ```
 
-Restore encrypted files, currently the OpenWrt router backups, from the repo into their local places. The passphrase comes from the GNOME keyring; see `openwrt/INSTR.md` §4:
+Restore encrypted files, currently the OpenWrt router backups, from the repo into their local places. The passphrase comes from a TPM-sealed copy of a GNOME keyring entry, so this also works over SSH; see `openwrt/INSTR.md` §4:
 
 ```
 sudo ./sync.sh --decrypt   # also works without sudo
