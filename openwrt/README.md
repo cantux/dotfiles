@@ -1,0 +1,20 @@
+# OpenWrt One router
+
+The OpenWrt One (OpenWrt 24.10.0-rc2) joins the home Wi-Fi as a client and
+routes its own network, 192.168.2.0/24, to the internet. This laptop manages it
+through the Dell dock's RJ45 port, cabled to the router's 1 Gb/s LAN port.
+
+Connect, then log in:
+
+    ~/Projects/dotfiles/openwrt/openwrt.sh up
+    ~/Projects/dotfiles/openwrt/openwrt.sh ssh
+
+Web interface after `up`: http://192.168.2.1. Root has no password, by the
+owner's decision of 2026-12-06.
+
+`up` adds an in-memory NetworkManager profile that takes an address from the
+router but no default route and no DNS server, so the laptop's own traffic stays
+on Wi-Fi. `down` removes the profile; a reboot removes it too.
+
+INSTR.md lists every command, including the serial console, recovery and the
+Wi-Fi passphrase. ARCH.md describes the router's interfaces and the design.

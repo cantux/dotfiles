@@ -522,3 +522,11 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 2. The working tree of `centos_xps_9700` held work since October that had been deployed but not committed. Placement rule: a file identical on `centos` and `centos_xps_9700` goes to `centos`, then `centos` merges into `centos_xps_9700`. Four commits on `centos`, made in a separate worktree: the two settings files; `.bash_aliases`, the clangd configuration and `install_llm_cluster_host.sh`; the OpenClaw role files, `bin/sync-openclaw-workspaces`, the gateway override and the OpenClaw parts of `sync.sh` and `README.md`; this log and the evidence file. `heroic/` and its README section serve this machine's games and went to `centos_xps_9700`.
 3. Checks before the commits: no credential in any committed file (pattern scan; the OpenClaw gateway token is the placeholder `REDACTED` that `bin/snapshot-openclaw` writes). After the merge, every path that `sync.sh` deploys equals its copy under `$HOME`, so no `./sync.sh` run was needed.
 4. `centos` and `centos_xps_9700` pushed to `origin` over HTTPS, because SSH to github.com stalls on this machine.
+
+## 2026-12-06 — OpenWrt One router notes
+
+1. Request: keep what is needed to reach the OpenWrt One router again in this repository, under `openwrt/`.
+2. Placement: branch `centos_xps_9700`, because the notes name this machine's dock interface (`enp115s0u2u4`).
+3. Content: `openwrt/openwrt.sh` (`up`, `down`, `ssh`, `console`, `backup`), the router's public host key under the alias `openwrt-one`, the router-side rollback timer, and the topic documents. Nothing is deployed into `$HOME`, so `sync.sh` is unchanged and no `./sync.sh` run is needed.
+4. Exclusions, because the remote is on GitHub: no passphrase, no configuration backup, no home SSID, no MAC address, no public IPv6 prefix. The full record of the setup stays in `~/Downloads/openwrt_uplink/`.
+5. Checks: every subcommand ran against the router; a scan of the committed paths found none of the excluded items.

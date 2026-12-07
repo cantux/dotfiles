@@ -105,6 +105,13 @@ Branch `centos_xps_9700` permits `io_uring_setup(2)` to group `ctuk`
 default. Install once with `./io_uring/install.sh` (needs `sudo`); see
 `io_uring/README.md`.
 
+## Dell XPS 17 9700: OpenWrt One router
+
+Branch `centos_xps_9700` keeps the notes, public host key and helper for the
+OpenWrt One router cabled to the Dell dock's RJ45 port. Connect with
+`./openwrt/openwrt.sh up`, then `./openwrt/openwrt.sh ssh`; see
+`openwrt/README.md`.
+
 ## Heroic Games Launcher
 
 Runs as the Flathub Flatpak `com.heroicgameslauncher.hgl` in user scope;
