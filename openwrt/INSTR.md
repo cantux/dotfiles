@@ -81,7 +81,8 @@ arguments prints its usage.
 4. `sudo ./sync.sh --decrypt` (or `./sync.sh --decrypt`) restores every
    archive of `openwrt/backup/` that is missing locally. It works in any
    session, SSH included, because the passphrase comes from the sealed
-   credential.
+   credential. It ends with one line, `restored N; M already present`.
+   `encrypt` ends the same way.
 
 ## 5. Change the configuration under a rollback timer
 

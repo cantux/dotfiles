@@ -143,12 +143,15 @@ encrypt_backups() {
   secret="$(read_passphrase)"
   mkdir -p "${encrypted_directory}"
   local archive target
+  local encrypted_count=0
+  local present_count=0
   for archive in "${backup_directory}"/*.tar.gz; do
     if [[ ! -e "${archive}" ]]; then
       continue
     fi
     target="${encrypted_directory}/$(basename "${archive}").gpg"
     if [[ -e "${target}" ]]; then
+      present_count=$((present_count + 1))
       continue
     fi
     gpg_with_passphrase "${secret}" --yes --symmetric --cipher-algo AES256 \
@@ -160,7 +163,9 @@ encrypt_backups() {
       exit 1
     fi
     echo "encrypted ${target}"
+    encrypted_count=$((encrypted_count + 1))
   done
+  echo "encrypted ${encrypted_count}; ${present_count} already had a copy in ${encrypted_directory}"
 }
 
 decrypt_backups() {
@@ -181,12 +186,15 @@ decrypt_backups() {
   secret="$(read_passphrase)"
   mkdir -p "${backup_directory}"
   local encrypted target
+  local restored_count=0
+  local present_count=0
   for encrypted in "${encrypted_directory}"/*.tar.gz.gpg; do
     if [[ ! -e "${encrypted}" ]]; then
       continue
     fi
     target="${backup_directory}/$(basename "${encrypted}" .gpg)"
     if [[ -e "${target}" ]]; then
+      present_count=$((present_count + 1))
       continue
     fi
     gpg_with_passphrase "${secret}" --decrypt --output "${target}" "${encrypted}"
@@ -196,7 +204,9 @@ decrypt_backups() {
       exit 1
     fi
     echo "decrypted ${target}"
+    restored_count=$((restored_count + 1))
   done
+  echo "restored ${restored_count}; ${present_count} already present in ${backup_directory}"
 }
 
 main() {

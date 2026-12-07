@@ -137,3 +137,17 @@ not in git). Summary:
      identical SHA-256 and mode 0600; a second run restored nothing.
 5. Not yet run: `sudo ./sync.sh --decrypt` (needs the sudo password), and a
    real SSH login after a reboot.
+
+## 2026-12-07 — first `sudo ./sync.sh --decrypt` by the owner
+
+1. 14:38:39: the owner ran `sudo ./sync.sh --decrypt`, and it printed
+   nothing.
+2. The journal shows the switch to the owner: `pam_unix(runuser:session)`
+   opened a session for ctuk at 14:38:39, opened by uid 0, and closed it at
+   14:38:42.
+3. No error appeared, so the sealed passphrase was read. All three archives
+   were present, so nothing was restored, and the file times stayed
+   unchanged.
+4. Change: `decrypt` and `encrypt` now end with a summary line, for example
+   `restored 0; 3 already present in ~/.local/share/openwrt/backup`, so that
+   silence is never the result.
