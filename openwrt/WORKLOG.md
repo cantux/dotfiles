@@ -85,3 +85,5 @@ not in git). Summary:
 4. Correction: the commit "openwrt: power cycle behaviour; the access point
    follows the uplink station on radio0" first named the home SSID, contrary
    to the exclusion rule of 2026-12-06. It was amended before any push.
+5. The owner confirmed. `~/Downloads/openwrt_uplink` was deleted after the
+   archive's SHA-256 passed a second check.
