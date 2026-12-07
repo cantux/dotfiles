@@ -118,6 +118,12 @@ OpenWrt One router cabled to the Dell dock's RJ45 port. Connect with
 `./openwrt/openwrt.sh up`, then `./openwrt/openwrt.sh ssh`; see
 `openwrt/README.md`.
 
+## Dell XPS 17 9700: MikroTik L009 router
+
+Branch `centos_xps_9700` keeps the plan and notes for the MikroTik
+L009UiGS-2HaxD-IN, cabled to the USB Ethernet adapter `enp115s0u2u1u3`;
+see `mikrotik/README.md`.
+
 ## Heroic Games Launcher
 
 Runs as the Flathub Flatpak `com.heroicgameslauncher.hgl` in user scope;

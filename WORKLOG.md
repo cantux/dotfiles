@@ -551,3 +551,8 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 
 1. The backup passphrase is now read from a user-scoped systemd credential sealed with the TPM2 (`openwrt.sh seal`), so `sync.sh --decrypt` works over SSH and before any desktop login. The GNOME keyring entry stays for viewing.
 2. The three existing backups are committed in encrypted form under `openwrt/backup/`. Details: `openwrt/WORKLOG.md`.
+
+## 2026-12-07 — MikroTik L009: design
+
+1. New topic `mikrotik/`: the plan, facts and Netinstall procedure for the L009UiGS-2HaxD-IN as a routed repeater of the AT&T gateway with a wired LAN for Raspberry Pis.
+2. Placement: branch `centos_xps_9700`, because the notes name this machine's USB adapter (`enp115s0u2u1u3`). Nothing deploys into `$HOME`, so `sync.sh` is unchanged. Details: `mikrotik/WORKLOG.md`.
