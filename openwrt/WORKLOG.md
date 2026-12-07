@@ -38,3 +38,18 @@ The full record, with configuration backups and generated secrets, is in
    answered HTTP 200, and both default routes stayed on `wlp0s20f3`.
 4. INSTR.md §1 item 5 now names the symptom. §3 begins with the laptop-side
    checks.
+
+## 2026-12-07 — saved profile with automatic activation
+
+1. Request: make the management link permanent, and start it automatically
+   when the cable or the dock connects.
+2. Change in `openwrt.sh` `link_up`: drop `save no`, and set
+   `connection.autoconnect yes`. The other settings stay the same. Automatic
+   activation is NetworkManager's own mechanism, so no udev rule or
+   dispatcher script is needed.
+3. Result: `/etc/NetworkManager/system-connections/openwrt-mgmt.nmconnection`
+   with autoconnect `yes`, bound to `enp115s0u2u4`.
+   - Address 192.168.2.170/24; http://192.168.2.1 answers HTTP 200.
+   - `ip route get 192.168.2.1` names `enp115s0u2u4`. The IPv4 and IPv6
+     default routes stay on `wlp0s20f3`, and the adapter has no DNS server.
+4. Not yet observed: re-activation after a physical unplug and re-plug.

@@ -530,3 +530,8 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 3. Content: `openwrt/openwrt.sh` (`up`, `down`, `ssh`, `console`, `backup`), the router's public host key under the alias `openwrt-one`, the router-side rollback timer, and the topic documents. Nothing is deployed into `$HOME`, so `sync.sh` is unchanged and no `./sync.sh` run is needed.
 4. Exclusions, because the remote is on GitHub: no passphrase, no configuration backup, no home SSID, no MAC address, no public IPv6 prefix. The full record of the setup stays in `~/Downloads/openwrt_uplink/`.
 5. Checks: every subcommand ran against the router; a scan of the committed paths found none of the excluded items.
+
+## 2026-12-07 — OpenWrt One management link saved
+
+1. Request: make the management link permanent and start it on every cable or dock connection.
+2. `openwrt/openwrt.sh up` now saves the NetworkManager profile `openwrt-mgmt`, with `connection.autoconnect yes`, to `/etc/NetworkManager/system-connections/`. It gets no default route and no DNS server, so Wi-Fi keeps both. `openwrt/WORKLOG.md` holds the details.

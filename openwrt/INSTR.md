@@ -5,17 +5,24 @@ arguments prints its usage.
 
 ## 1. Connect
 
-1. `./openwrt.sh up`: takes an address in 192.168.2.0/24 from the router on
-   `enp115s0u2u4`, then prints it and the route of 1.1.1.1, which must name
-   `wlp0s20f3`. Another adapter: `./openwrt.sh up INTERFACE`.
+1. `./openwrt.sh up` saves the profile and takes an address in 192.168.2.0/24
+   from the router on `enp115s0u2u4`. It then prints the address and the route
+   of 1.1.1.1, which must name `wlp0s20f3`. Another adapter:
+   `./openwrt.sh up INTERFACE`.
+   - One run suffices. NetworkManager re-activates the saved profile whenever
+     the cable or the dock reconnects, after resume and at boot.
 2. `./openwrt.sh ssh` opens a root shell; `./openwrt.sh ssh 'COMMAND'` runs one
    command.
 3. Web interface: http://192.168.2.1
-4. `./openwrt.sh down` removes the link.
-5. The link lives in memory with autoconnect off, so NetworkManager never
-   restores it. After undocking and re-docking, or after a reboot, run
-   `./openwrt.sh up` again. Symptom of a missing link: http://192.168.2.1
-   times out, and `ip route get 192.168.2.1` names `wlp0s20f3`.
+4. `./openwrt.sh down` removes the saved profile, and with it the automatic
+   re-activation.
+5. A missing link shows two symptoms: http://192.168.2.1 times out, and
+   `ip route get 192.168.2.1` names `wlp0s20f3`. Check two things:
+   - `nmcli -g connection.autoconnect connection show openwrt-mgmt` must
+     print `yes`;
+   - `ip -brief link` must list `enp115s0u2u4`.
+
+   `./openwrt.sh up` repairs both.
 
 ## 2. Serial console
 

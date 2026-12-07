@@ -20,8 +20,9 @@ readonly ssh_options=(
 usage() {
   cat <<EOF
 usage: $(basename "$0") COMMAND
-  up [INTERFACE]            management link on INTERFACE (default ${default_interface})
-  down                      remove the management link
+  up [INTERFACE]            save and start the management link on INTERFACE (default ${default_interface});
+                            NetworkManager restarts it whenever the cable or dock reconnects
+  down                      remove the saved management link
   ssh [COMMAND...]          shell or command as root@${router}
   console SECONDS [BYTES]   read the serial console for SECONDS, after sending BYTES (printf %b)
   backup DIRECTORY          configuration archive into DIRECTORY; the archive holds secrets
@@ -31,8 +32,8 @@ EOF
 link_up() {
   local -r interface="${1:-${default_interface}}"
   nmcli connection delete "${profile}" >/dev/null 2>&1 || true
-  nmcli connection add save no type ethernet con-name "${profile}" ifname "${interface}" \
-    connection.autoconnect no \
+  nmcli connection add type ethernet con-name "${profile}" ifname "${interface}" \
+    connection.autoconnect yes \
     ipv4.method auto ipv4.may-fail no ipv4.dhcp-timeout 20 \
     ipv4.never-default yes ipv4.ignore-auto-dns yes ipv4.ignore-auto-routes yes \
     ipv6.method link-local >/dev/null

@@ -12,9 +12,11 @@ Connect, then log in:
 Web interface after `up`: http://192.168.2.1. Root has no password, by the
 owner's decision of 2026-12-06.
 
-`up` adds an in-memory NetworkManager profile that takes an address from the
-router but no default route and no DNS server, so the laptop's own traffic stays
-on Wi-Fi. `down` removes the profile; a reboot removes it too.
+`up` saves a NetworkManager profile that takes an address from the router but
+no default route and no DNS server, so the laptop's own traffic stays on Wi-Fi.
+NetworkManager activates the profile by itself whenever the adapter has a cable:
+after docking, plugging the cable, resuming and booting. `down` removes the
+profile.
 
 INSTR.md lists every command, including the serial console, recovery and the
 Wi-Fi passphrase. ARCH.md describes the router's interfaces and the design.

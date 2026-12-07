@@ -38,7 +38,14 @@ device. The router has four, plus `loopback`.
 
 1. The laptop's default routes stay on Wi-Fi. The profile sets
    `ipv4.never-default`, `ipv4.ignore-auto-dns` and `ipv4.ignore-auto-routes`.
-2. The profile exists only in memory (`save no`).
+2. The profile is saved (`/etc/NetworkManager/system-connections/`) with
+   `connection.autoconnect yes`.
+   - NetworkManager activates it whenever `enp115s0u2u4` is present with a
+     cable: after docking, plugging the cable, resuming and booting.
+   - It binds to the adapter name. A dock port that yields another name needs
+     `openwrt.sh up NAME`.
+   - On another network the adapter takes that network's lease, but never its
+     default route or DNS. `openwrt.sh down` frees the adapter for other use.
 3. SSH checks the router's host key against `openwrt/known_hosts` under the
    alias `openwrt-one` (`HostKeyAlias`, `StrictHostKeyChecking=yes`), whatever
    address reaches the router. A reflashed router presents a new key, which

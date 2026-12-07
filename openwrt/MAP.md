@@ -23,6 +23,6 @@ and generated secrets, stays outside git in `~/Downloads/openwrt_uplink/`.
 
 | Location | Created by |
 |---|---|
-| NetworkManager profile `openwrt-mgmt`, memory only | `openwrt.sh up`; removed by `openwrt.sh down` or a reboot |
+| NetworkManager profile `openwrt-mgmt`, `/etc/NetworkManager/system-connections/openwrt-mgmt.nmconnection`, autoconnect on | `openwrt.sh up`; removed by `openwrt.sh down` |
 | `~/.local/state/openwrt/console.log` | `openwrt.sh console` |
 | Router: `/etc/config/network`, `wireless`, `dhcp`, `firewall` | The router's configuration (ARCH.md §2) |
