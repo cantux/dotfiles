@@ -1,12 +1,12 @@
 # mikrotik: MikroTik L009UiGS-2HaxD-IN
 
-The L009 becomes a routed Wi-Fi repeater of the AT&T gateway and the wired LAN of the Raspberry Pis.
+The L009 takes the OpenWrt One's role: a Wi-Fi uplink to the AT&T gateway, NAT and its own Wi-Fi network. It also carries the Raspberry Pis on its eight ports.
 
-**Status, 2026-12-07:** the design is complete and the router is unchanged. Work continues at [PLAN.md](PLAN.md), unit 2 (Netinstall).
+**Status, 2026-12-07:** unit 2 is ready. The owner runs `./mikrotik.sh netinstall` (it needs `sudo` and the Reset button); the router is unchanged until then. See [PLAN.md](PLAN.md).
 
-1. **Cables.** A Raspberry Pi occupies ether1, the Netinstall port. The laptop's USB adapter `enp115s0u2u1u3` reaches one of ether2–ether8 and takes ether1 during the install (ARCH F4, F7).
+1. **Cables.** Netinstall needs the laptop's cable in ether1, the PoE-in port, while the Raspberry Pi waits unplugged (ARCH F4, F7).
 2. **No USB connection.** The router's USB port is a host port. Netinstall and all configuration run over the Ethernet cable (ARCH F9).
-3. **Laptop side.** The management link and its checks are in [INSTR.md](INSTR.md) §1–2.
+3. **Helper.** `mikrotik.sh` fetches the files, manages the laptop's link and runs Netinstall ([INSTR.md](INSTR.md) §1, §3).
 
 | File | Content |
 |---|---|

@@ -121,8 +121,9 @@ OpenWrt One router cabled to the Dell dock's RJ45 port. Connect with
 ## Dell XPS 17 9700: MikroTik L009 router
 
 Branch `centos_xps_9700` keeps the plan and notes for the MikroTik
-L009UiGS-2HaxD-IN, cabled to the USB Ethernet adapter `enp115s0u2u1u3`;
-see `mikrotik/README.md`.
+L009UiGS-2HaxD-IN, cabled to the USB Ethernet adapter `enp115s0u2u1u3`.
+Reinstall it with `./mikrotik/mikrotik.sh fetch`, then
+`./mikrotik/mikrotik.sh netinstall`; see `mikrotik/README.md`.
 
 ## Heroic Games Launcher
 

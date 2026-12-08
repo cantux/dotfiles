@@ -30,3 +30,22 @@
    - The default configuration would offer a lease on those ports, so the router runs another configuration. This adds weight to decision 1.
    - Netinstall now also needs the Pi to make way for the laptop on ether1 (INSTR §3 items 4 and 6).
 4. **Side question (owner).** Whether every Raspberry Pi needs a microSD card to run Debian: no (ARCH F10, from the official documentation sources, E11).
+
+## 2026-12-07: unit 2 prepared
+
+1. **Request (owner).** The owner connected the laptop's cable to "port 1" and asked for the binaries and the scripts of the next stage, in parallel with the Raspberry Pi work.
+2. **Files** (`./mikrotik.sh fetch`, into `~/.local/share/mikrotik/7.25.2/`), with their SHA-256:
+   - `netinstall-7.25.2.tar.gz`: `45ed785ab5e8bd5b6a8a41ee56452c5ecb8e909d3a56e4a93a3bcc2c96e87f76`
+   - `routeros-7.25.2-arm.npk`: `4005d650b84916cfee8060974737fb1077d481de4af1a0d4549d0e5549af168f`
+   - `wifi-qcom-7.25.2-arm.npk`: `32db3adcf001c8de6a0fbd8f62cb0d6a5ef50d8d3a9e60188c7a9446c5a955cf`
+   - `netinstall/netinstall-cli`, unpacked: `489b263be01751d38ae11e019c6a4d4fb10395d92aba2b20863c88f8a7c48073`
+   - MikroTik's published checksums were not located; the files came over HTTPS from `download.mikrotik.com`.
+3. **Netinstall runs here (F11).** The archive holds `LICENSE.txt` and a static 32-bit x86 `netinstall-cli`, and this kernel executes 32-bit programs.
+4. **Helper `mikrotik.sh`.**
+   - Subcommands: `fetch`, `up`, `netinstall`, `after`, `status`.
+   - The profile now reconnects by itself, so it survives the router's restarts during Netinstall.
+   - `fetch` and `status` ran; `netinstall` and `after` wait for the owner.
+5. **Observations on "port 1" (F7).**
+   - The router leased 192.168.88.253/24 from 192.168.88.1 and serves a page titled "RouterOS".
+   - No LLDP frame arrived within 120 s.
+   - The earlier conclusion that the configuration is non-default is withdrawn: either the first port was ether1, or the configuration differs from the default. Netinstall answers only through ether1 and settles it.

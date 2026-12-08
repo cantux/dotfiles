@@ -17,6 +17,7 @@ help.mikrotik.com states that it is frozen and names https://manual.mikrotik.com
 | E9 | The IEEE OUI registry as shipped in `/usr/share/hwdata/oui.txt` and in the systemd hwdb (`systemd-hwdb query`) | F7 | read 2026-12-07 |
 | E10 | Universal Serial Bus 3.2 Specification, USB Implementers Forum: the Standard-A receptacle belongs to hosts and to hub downstream ports | F9 | not re-fetched |
 | E11 | Raspberry Pi documentation sources, https://github.com/raspberrypi/documentation/tree/master/documentation/asciidoc/computers (rendered at https://www.raspberrypi.com/documentation/computers/raspberry-pi.html): `raspberry-pi/boot-msd.adoc`, `boot-usb.adoc`, `bootmodes.adoc`, `boot-net.adoc`, `boot-nvme.adoc`, `os/rpi-os-introduction.adoc` | F10 | read 2026-12-07 |
+| E12 | The laptop: `file` and `tar -tzvf` on the Netinstall archive; `/boot/config-$(uname -r)`; `/proc/cmdline` | F11 | observed 2026-12-07 |
 
 ## 2. Inspiration
 

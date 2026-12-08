@@ -5,11 +5,12 @@
 | File | Role |
 |---|---|
 | README.md | entry point and status |
-| ARCH.md | facts F1–F10, decisions, topology, invariants, risks |
+| mikrotik.sh | helper: `fetch`, `up`, `netinstall`, `after`, `status` |
+| ARCH.md | facts F1–F11, decisions, topology, invariants, risks |
 | PLAN.md | goal, units 1–7, checks, states |
 | INSTR.md | management link, read-only checks, Netinstall procedure |
 | WORKLOG.md | chronological record |
-| EVIDENCE_INSPIRATION_REFERENCE.md | sources E1–E11 and inspirations |
+| EVIDENCE_INSPIRATION_REFERENCE.md | sources E1–E12 and inspirations |
 
 ## 2. Components and where they live
 
