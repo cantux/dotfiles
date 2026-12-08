@@ -49,3 +49,15 @@
    - The router leased 192.168.88.253/24 from 192.168.88.1 and serves a page titled "RouterOS".
    - No LLDP frame arrived within 120 s.
    - The earlier conclusion that the configuration is non-default is withdrawn: either the first port was ether1, or the configuration differs from the default. Netinstall answers only through ether1 and settles it.
+
+## 2026-12-07: unit 2, installation
+
+1. **Netinstall (owner).**
+   - The owner ran `./mikrotik.sh netinstall` with the laptop's cable in the PoE-in port.
+   - `netinstall-cli` 7.25.2 found the router, formatted it, sent the packages, applied the default configuration and reported "Successfully finished installing".
+   - That port is therefore ether1, which resolves F7.
+2. **No lease afterwards.** `./mikrotik.sh after` found no lease within 25 s, because the cable was still in ether1, now the Internet port. The router answers ICMPv6 at its link-local address.
+3. **Changes to `mikrotik.sh`.**
+   - The link requests DHCP without a time limit, so moving the cable is enough.
+   - `after` waits up to 90 s and names the cause when no lease comes.
+4. **Open.** The check of unit 2 runs once the cable is in ether2.

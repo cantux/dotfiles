@@ -574,6 +574,10 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 
 1. `mikrotik/mikrotik.sh` fetches RouterOS 7.25.2 and `netinstall-cli` into `~/.local/share/mikrotik/7.25.2/`, manages the laptop's in-memory link, and runs Netinstall through `sudo`. Nothing deploys into `$HOME`. Details: `mikrotik/WORKLOG.md`.
 
+## 2026-12-07 — MikroTik: RouterOS 7.25.2 installed
+
+1. Netinstall put RouterOS 7.25.2 with the default configuration on the L009. The check waits for the laptop's cable in ether2. Details: `mikrotik/WORKLOG.md`.
+
 ## 2026-12-09 — Consolidation onto the mac: the preferences of centos on every machine
 
 1. Request: move every change of `centos_xps_9700` that is not specific to the Dell XPS 17 9700 to `centos`, then from `centos` to the mac, mainly the agent prompt and the style preferences. Where `centos` and the mac differ, `centos` wins.

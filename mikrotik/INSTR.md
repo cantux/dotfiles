@@ -3,7 +3,7 @@
 ## 1. Management link on the laptop
 
 1. `./mikrotik.sh up` creates the NetworkManager profile `mikrotik-mgmt` on `enp115s0u2u1u3`, in memory only:
-   - DHCP, with no default route, no DNS and route metric 1000;
+   - DHCP without a time limit, with no default route, no DNS and route metric 1000;
    - automatic reconnection after a cable or router restart.
 
    A reboot removes the profile.
@@ -40,4 +40,4 @@
 5. After the installation and reboot:
    - the laptop's cable moves to ether2;
    - the Pi returns to ether1, which the default configuration keeps as the Internet port until unit 5.
-6. `./mikrotik.sh after` returns the link to DHCP and the default zone. The check is a lease in 192.168.88.0/24 and replies from 192.168.88.1.
+6. `./mikrotik.sh after` returns the link to DHCP and the default zone. The check is a lease in 192.168.88.0/24 and replies from 192.168.88.1. It waits up to 90 s, since the router needs time to boot. Without a lease, it reports that the cable is still in ether1.

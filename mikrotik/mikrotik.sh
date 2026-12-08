@@ -11,18 +11,19 @@ readonly package_files=("routeros-${version}-arm.npk" "wifi-qcom-${version}-arm.
 readonly install_address="192.168.88.2/24"
 readonly client_address="192.168.88.3"
 readonly router="192.168.88.1"
+readonly dhcp_timeout_infinity=2147483647
 
 usage() {
   cat <<EOF
 usage: $(basename "$0") COMMAND
   fetch        download ${netinstall_archive} and ${package_files[*]}
                into ${install_directory}, unpack netinstall-cli, print SHA-256
-  up           start the management link on ${interface}: DHCP, no default route,
-               no DNS, route metric 1000; it lives in memory until reboot
+  up           start the management link on ${interface}: DHCP without a time limit,
+               no default route, no DNS, route metric 1000; it lives in memory until reboot
   netinstall   give the link ${install_address} in the trusted firewall zone, then run
                netinstall-cli through sudo with the default configuration (cable in ether1)
-  after        return the link to DHCP and the default zone (cable in ether2), wait for
-               a lease and ping ${router}
+  after        return the link to DHCP and the default zone (cable in ether2), wait up to
+               90 s for a lease and ping ${router}
   status       link state, address, neighbours, and the route to the internet
 EOF
 }
@@ -31,7 +32,7 @@ create_profile() {
   nmcli connection delete "${profile}" >/dev/null 2>&1 || true
   nmcli connection add type ethernet con-name "${profile}" ifname "${interface}" save no \
     connection.autoconnect yes connection.lldp enable-rx \
-    ipv4.method auto ipv4.may-fail yes ipv4.dhcp-timeout 20 \
+    ipv4.method auto ipv4.may-fail yes ipv4.dhcp-timeout "${dhcp_timeout_infinity}" \
     ipv4.never-default yes ipv4.ignore-auto-dns yes ipv4.ignore-auto-routes yes \
     ipv4.route-metric 1000 \
     ipv6.method link-local ipv6.route-metric 1000 >/dev/null
@@ -65,21 +66,22 @@ fetch() {
 }
 
 wait_for_lease() {
+  local -r limit="$1"
   local second
-  for second in {1..25}; do
+  for (( second = 1; second <= limit; second++ )); do
     if ip -4 -o address show dev "${interface}" | grep -q inet; then
       return 0
     fi
     sleep 1
   done
-  echo "no IPv4 address on ${interface} after ${second} s" >&2
+  echo "no IPv4 address on ${interface} after ${limit} s" >&2
   return 1
 }
 
 link_up() {
   create_profile
   nmcli --wait 45 connection up "${profile}" >/dev/null
-  wait_for_lease || true
+  wait_for_lease 25 || true
   status
 }
 
@@ -111,9 +113,14 @@ run_netinstall() {
 
 after_install() {
   nmcli connection modify --temporary "${profile}" connection.autoconnect yes \
-    ipv4.method auto ipv4.addresses "" connection.zone ""
+    ipv4.method auto ipv4.addresses "" ipv4.dhcp-timeout "${dhcp_timeout_infinity}" \
+    connection.zone ""
   nmcli --wait 45 connection up "${profile}" >/dev/null
-  wait_for_lease
+  if ! wait_for_lease 90; then
+    echo "After the reinstall, ether1 is the router's Internet port and gives no address." >&2
+    echo "Move the laptop's cable to ether2-ether8 and run '$(basename "$0") after' again." >&2
+    exit 1
+  fi
   status
   ping -c 2 -W 2 "${router}"
 }
