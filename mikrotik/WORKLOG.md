@@ -19,3 +19,14 @@
    - Netinstall runs over the Ethernet cable on ether1 (F4).
 6. **Decisions.** ARCH §2.
 7. **The router is unchanged.**
+
+## 2026-12-07: owner direction; F7 corrected
+
+1. **Direction (owner).** The L009 takes the OpenWrt One's role and adds the Raspberry Pis on its ports. Unit 6, its own Wi-Fi network, is therefore wanted (ARCH §2 item 4).
+2. **Topology (owner).** A Raspberry Pi is attached to ether1.
+3. **Correction of F7.**
+   - With the Pi on ether1, the laptop sits on one of ether2–ether8.
+   - A second DHCP attempt, after re-activating `mikrotik-mgmt`, also brought no lease, and no LLDP frame arrived in over 30 minutes.
+   - The default configuration would offer a lease on those ports, so the router runs another configuration. This adds weight to decision 1.
+   - Netinstall now also needs the Pi to make way for the laptop on ether1 (INSTR §3 items 4 and 6).
+4. **Side question (owner).** Whether every Raspberry Pi needs a microSD card to run Debian: no (ARCH F10, from the official documentation sources, E11).

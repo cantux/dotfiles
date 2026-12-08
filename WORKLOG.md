@@ -565,6 +565,11 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 4. The router's configuration is identical to the 13:35 backup, so no new backup was needed.
 5. No script depends on a Wi-Fi network name. `openwrt-one` in `openwrt/openwrt.sh` names the router's host key and backup files, not its network.
 
+## 2026-12-07 — push done by the owner
+
+1. Decision (owner): the backup passphrase stays as it is, because this network is not a production system.
+2. The owner pushed `centos_xps_9700` to GitHub up to `a9bf6ae`.
+
 ## 2026-12-09 — Consolidation onto the mac: the preferences of centos on every machine
 
 1. Request: move every change of `centos_xps_9700` that is not specific to the Dell XPS 17 9700 to `centos`, then from `centos` to the mac, mainly the agent prompt and the style preferences. Where `centos` and the mac differ, `centos` wins.

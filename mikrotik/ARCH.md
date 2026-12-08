@@ -10,16 +10,18 @@
 | F4 | Netinstall reformats the storage and erases the configuration and user files; it keeps the licence key and the RouterBOOT settings. It runs over ether1, or a port marked BOOT, with a direct cable. The Linux tool `netinstall-cli` runs as root; `-r` applies the default configuration, `-e` leaves the configuration empty. | E3 |
 | F5 | The device enters Etherboot when Reset is pressed 1–2 s after power-on and held until Netinstall lists it. A logged-in user can instead set `boot-device=try-ethernet-once-then-nand` and reboot. | E2, E3 |
 | F6 | An installed RouterOS upgrades in place, from MikroTik's servers or from uploaded `.npk` files, followed by a reboot; `/system routerboard upgrade` and a second reboot then upgrade RouterBOOT. An old version cannot always reach the newest in one step. | E4 |
-| F7 | The laptop reaches the router through the USB adapter `enp115s0u2u1u3` (RTL8153, 1 Gb/s, full duplex). On that link, one host, whose hardware address belongs to Routerboard.com, answers ICMPv6 echo at its link-local address. It offered no DHCPv4 lease within 20 s and sent no LLDP frame within several minutes. Under the default configuration (F3) this pattern matches ether1. | E8, E9 |
+| F7 | The laptop reaches the router through the USB adapter `enp115s0u2u1u3` (RTL8153, 1 Gb/s, full duplex). On that link, one host, whose hardware address belongs to Routerboard.com, answers ICMPv6 echo at its link-local address. It offered no DHCPv4 lease in two attempts and sent no LLDP frame in over 30 minutes. A Raspberry Pi occupies ether1 (owner, 2026-12-07), so the laptop sits on one of ether2–ether8, where the default configuration (F3) would offer a lease. The router therefore runs a configuration other than the default. | E8, E9 |
 | F8 | 802.11ax radios use the `wifi` driver of the `wifi-qcom` package. Its modes include ap, station, station-bridge and station-pseudobridge. station-bridge works only with the `wifi` driver at both ends; station-pseudobridge translates MAC addresses. A radio carries further virtual interfaces bound to a master interface. The documentation states nothing about a virtual AP on a radio whose master interface is a station. | E5 |
 | F9 | The USB port is a Standard-A receptacle, the host-side connector, and the product page names an LTE modem and container storage as its uses. A computer cannot attach to it as a USB device. | E1, E10 |
+| F10 | A Raspberry Pi boots without a microSD card as follows. The 3B+ and Zero 2 W boot from USB storage out of the box; the 2B v1.2, 3B and 3A+ do so after a permanent one-time OTP setting. The 4, 5 and later boot from USB or the network as the EEPROM bootloader's `BOOT_ORDER` selects, and the 5 also from NVMe. The 1, the 2 before v1.2 and the Zero need a card, at least one holding only `bootcode.bin`. Network boot uses the built-in wired port only, and the Zero 2 W and 3A+ cannot do it. Raspberry Pi OS is based on Debian. | E11 |
 
 ## 2. Decisions
 
-1. **Install path: Netinstall (unit 2).** The device's history and installed version are unknown. Netinstall reaches 7.25.2 in one step and removes any unknown configuration (F4, F6); the licence stays (F4). Its costs are root on the laptop, three downloads and the Reset button. No USB connection takes part (F9).
+1. **Install path: Netinstall (unit 2).** The device's history and installed version are unknown, and it runs a configuration other than the default (F7). Netinstall reaches 7.25.2 in one step and removes any unknown configuration (F4, F6); the licence stays (F4). Its costs are root on the laptop, three downloads and the Reset button. No USB connection takes part (F9).
 2. **Uplink: routed station.** wifi1 joins the AT&T gateway's 2.4 GHz network as a station in the WAN list, with NAT to the LAN. station-bridge is excluded because the gateway is not a MikroTik device (F8). The OpenWrt One's uplink follows the same pattern (`../openwrt/ARCH.md`).
 3. **Addresses.** The LAN keeps the default 192.168.88.0/24, which overlaps neither the gateway's 192.168.1.0/24 nor the OpenWrt One's 192.168.2.0/24.
-4. **Management link on the laptop.** The NetworkManager profile `mikrotik-mgmt` accepts no default route, no routes and no DNS servers from the router and uses route metric 1000. Wi-Fi therefore keeps the default route and wins any overlapping prefix.
+4. **The OpenWrt One as the model (owner).** The L009 takes the OpenWrt One's role: Wi-Fi uplink to the gateway, NAT, and its own Wi-Fi network (unit 6). It adds the Raspberry Pis on its eight ports.
+5. **Management link on the laptop.** The NetworkManager profile `mikrotik-mgmt` accepts no default route, no routes and no DNS servers from the router and uses route metric 1000. Wi-Fi therefore keeps the default route and wins any overlapping prefix.
 
 ## 3. Topology (target)
 
@@ -29,9 +31,9 @@ AT&T gateway 192.168.1.254
         ▼
 wifi1: station, WAN list, DHCP client, NAT
 L009UiGS-2HaxD-IN: bridge 192.168.88.1/24, DHCP server
- ├── ether ports: Raspberry Pis, reserved addresses
- ├── one ether port: laptop enp115s0u2u1u3, management
- └── virtual AP on wifi1 (unit 6, if wanted)
+ ├── ether1: Raspberry Pi (attached), reserved address
+ ├── ether2–ether8: further Raspberry Pis, and the laptop enp115s0u2u1u3 (management)
+ └── virtual AP on wifi1: the L009's own Wi-Fi network (unit 6)
 ```
 
 ## 4. Invariants

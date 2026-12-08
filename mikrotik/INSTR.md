@@ -41,12 +41,12 @@ The last command must name `wlp0s20f3`.
    nmcli connection modify --temporary mikrotik-mgmt ipv4.method manual ipv4.addresses 192.168.88.2/24 connection.zone trusted
    nmcli connection up mikrotik-mgmt
    ```
-4. The owner starts the installer, with the cable in ether1:
+4. The owner unplugs the Raspberry Pi from ether1, moves the laptop's cable into ether1, and starts the installer:
    ```
    sudo ./netinstall-cli -r -i enp115s0u2u1u3 -a 192.168.88.3 routeros-7.25.2-arm.npk wifi-qcom-7.25.2-arm.npk
    ```
 5. The owner powers the router off, powers it on, presses Reset after 1–2 s and holds it until `netinstall-cli` reports the device.
-6. After the installation and reboot, the owner moves the cable to ether2, and the laptop returns to DHCP:
+6. After the installation and reboot, the owner moves the laptop's cable to ether2 and returns the Pi to ether1. The default configuration keeps ether1 as the Internet port until unit 5. The laptop returns to DHCP:
    ```
    nmcli connection modify --temporary mikrotik-mgmt ipv4.method auto ipv4.addresses '' connection.zone ''
    nmcli connection up mikrotik-mgmt
