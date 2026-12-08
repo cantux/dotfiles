@@ -151,3 +151,8 @@ not in git). Summary:
 4. Change: `decrypt` and `encrypt` now end with a summary line, for example
    `restored 0; 3 already present in ~/.local/share/openwrt/backup`, so that
    silence is never the result.
+
+## 2026-12-07: backup of 16:33
+
+1. `openwrt.sh backup` wrote `openwrt-one-2026-12-07-163316.tar.gz` (6 435 bytes) to `~/.local/share/openwrt/backup` and its gpg copy (AES-256) to `openwrt/backup/`.
+2. The encrypted copy is committed on the owner's instruction that backups go in as a commit.
