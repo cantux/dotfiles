@@ -9,6 +9,12 @@
         "ctrl+enter": "chat:submit",
         "shift+enter": "chat:newline"
       }
+    },
+    {
+      "context": "Footer",
+      "bindings": {
+        "ctrl+e": "footer:openSelected"
+      }
     }
   ]
 }

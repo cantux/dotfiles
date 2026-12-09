@@ -145,6 +145,10 @@ set smartindent
 set ignorecase
 set smartcase
 
+" fold by syntax (za toggle, zR open all, zM close all)
+" SimpylFold still overrides this for Python
+set foldmethod=syntax
+
 set hidden
 
 "----------------------------------------------------------------------------------------------------------------------"
