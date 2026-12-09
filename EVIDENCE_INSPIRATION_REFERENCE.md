@@ -524,3 +524,16 @@ workflow described in Andrii Nakryiko, "BPF Portability and CO-RE"
 - Drift: for each path of `sync.sh`, `cmp` (files) or `diff -rq` with the excludes of `sync.sh` (directories) between the repository and `$HOME`; `cmp` for `.codex/AGENTS.md`, `.gemini/config/rules/GEMINI.md` and `~/AGENTS.md` against their sources.
 - Placement: `git diff --quiet centos centos_xps_9700 -- <file>` for each modified file; a parent directory present on `centos` for each new path.
 - Credentials: a pattern scan for keys, tokens, secrets, passwords, bearer values, `sk-`, `ghp_`, `xox?-`, `AKIA` and private-key blocks over every committed file, and a walk of `openclaw/openclaw.json` for keys named like credentials.
+
+## 2026-12-09 — Four settings of the mac on every machine; the attribution rule leaves the prompt
+
+### Primary sources (checked on the mac)
+
+1. Claude Code 2.1.340 (`~/.local/share/claude/versions/2.1.340`), settings descriptions: "Attribution text for git commits, including any trailers. Empty string hides attribution." and "Attribution text for pull request descriptions. Empty string hides attribution."
+2. The same binary: "Whether to append the claude.ai session link to commits and PRs created from web or Remote Control sessions (default: true). Set to false to omit the Claude-Session trailer and PR-body link." Commit `1c79aeb` carries such a trailer.
+
+### Method
+
+- Origin of each setting: `git log -S<string> --all`, then `git merge-base --is-ancestor` of each hit against `centos`.
+- Folding cost: `vim -N -u NONE -i NONE --not-a-term -c 'syntax on' -c 'set ft=c'` on a generated header of struct definitions (3,000,034 bytes, 247,275 lines), timed with `/usr/bin/time -p`, once with `foldmethod=manual` and once with `foldmethod=syntax`; `normal! zM` forces the fold computation, and `normal! ggOint x;` makes one edit.
+- Merges: `git merge-tree --write-tree` before each merge; `git diff-tree --cc` after it; `comm` of `git diff --name-only 154a7c6 centos` and `git diff --name-only a9bf6ae <merge>`.
