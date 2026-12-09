@@ -168,7 +168,7 @@ wrote the PATH lines in `~/.bash_profile` and `~/.profile`).
 ### Question
 
 Why were `~/bin/{helm,kind,kubectl}` installed as loose binaries, do the
-trials under `~/Projects/prep` reference them, and can a package manager
+trials under `~/Projects/<project>` reference them, and can a package manager
 replace them?
 
 ### Findings
@@ -177,22 +177,22 @@ replace them?
    mtimes 2026-04-27 16:52:41 and 16:52:43: one manual download step. One
    hour later, dnf transaction 17 (begin 2026-04-27 17:44:02, command line
    `-y install --disableexcludes=kubernetes kubelet-1.31.0 kubeadm-1.31.0
-   kubectl-1.31.0`) matches `TokenBase/infra/scripts/10-os/laptop-prep.sh`
+   kubectl-1.31.0`) matches `<project>`
    lines 56-60, and `/usr/local/bin/helm` (v3.20.2, mtime 17:44:12) matches
    its lines 67-75. `~/bin/helm` (v3.16.3) carries a 2024-11-13 mtime, which
    tar restores from the archive, so it is the archive's build time, not the
    installation time; v3.16.3 is the script's default `HELM_VERSION`. No
    PATH export on this host names `~/bin`, so the three copies never ran.
 2. References. No file under `~/Projects` names `~/bin`, `$HOME/bin` or
-   `/home/ctuk/bin`. The trials in `~/Projects/prep/dist/kubernetes` call
+   `/home/ctuk/bin`. The trials in `~/Projects/<project>` call
    `kubectl` and `helm` through PATH, mostly against Lima VMs
-   (`--kube-context lima-spark`); none invokes `kind`, and neither does
-   `~/Projects/TokenBase`.
+   (`--kube-context <context>`); none invokes `kind`, and neither does
+   `~/Projects/<project>`.
 3. Packages. kubectl: installed from the pkgs.k8s.io v1.31 repository
    (`kubectl-1.31.14-150500.1.1`), matching kubeadm/kubelet 1.31.14 on the
    laptop and the Pi workers' pinned `KUBERNETES_VERSION`. helm: EPEL 10
    ships `helm-4.1.1-1.el10_2` (built 2026-02-11); snap ships helm 4.3.0.
-   The tarball step in `laptop-prep.sh` cites a sudo `secure_path` problem
+   The tarball step in `<script>` cites a sudo `secure_path` problem
    with the `get-helm-3` script, not package absence; its Helm 3 pin sits on
    a line whose bug-fix support ended 2026-07-08 and whose security support
    ends 2026-11-11. kind: no package in dnf (`dnf provides '*/bin/kind'`
@@ -211,23 +211,23 @@ replace them?
 
 - Replace `/usr/local/bin/helm` with EPEL's Helm 4 (needs sudo; PATH puts
   `/usr/local/bin` before `/usr/bin`, so the tarball copy must go first) and
-  switch `laptop-prep.sh` lines 64-75 to `dnf -y install helm`. Helm 4
+  switch `<script>` lines 64-75 to `dnf -y install helm`. Helm 4
   declares backward-incompatible CLI flags and output, kstatus-based
   waiting, a redesigned plugin system and post-renderers as plugins; the
-  TokenBase helm scripts need one test run under it.
+  <project> helm scripts need one test run under it.
 
 ### Verification of the references, same day
 
 1. Resolution. Every script under `~/Projects` reaches the tools through
    PATH: `helm` → `/usr/local/bin/helm` (3.20.2), `kubectl` →
-   `/usr/bin/kubectl` (1.31.14), `kubeadm` 1.31.14. TokenBase's
+   `/usr/bin/kubectl` (1.31.14), `kubeadm` 1.31.14. <project>'s
    `require_cmd` (`lib/common.sh:86-90`) uses `command -v`, so its 23
    `require_cmd` lines are satisfied for helm, kubectl and kubeadm. `bash -n`
-   passes on every script invoking kubectl or helm under TokenBase and
-   prep/dist (0 failures). The two hard-coded paths, `laptop-prep.sh:67,75`
+   passes on every script invoking kubectl or helm under <project> and
+   <project> (0 failures). The two hard-coded paths, `<script>:67,75`
    and `verify-hosts.sh:16`, name `/usr/local/bin/helm`, which exists;
    `verify-hosts.sh` also falls back to `command -v`.
-2. TokenBase target. `~/.kube/config` and the kubelet point at
+2. <project> target. `~/.kube/config` and the kubelet point at
    `https://192.168.1.130:6443`. The laptop now holds 192.168.1.155/24 on
    `wlp0s20f3`; `ip neigh` reports 192.168.1.130 INCOMPLETE, so no host
    answers for that address. `control-plane-up.sh` lines 11-24 derive the
@@ -240,8 +240,8 @@ replace them?
    Every `kubectl` and `helm` call against the farm fails with "no route to
    host" until the laptop regains 192.168.1.130 (DHCP reservation on the
    192.168.1.0/24 router) or the control plane is re-initialised on a stable
-   endpoint; `cp.farm` resolves to 127.0.0.1 only (`/etc/hosts:8`).
-3. prep/dist targets. 56 references use `--kube-context lima-spark`, 4 use
+   endpoint; `<host>` resolves to 127.0.0.1 only (`/etc/hosts:8`).
+3. <project> targets. 56 references use `--kube-context <context>`, 4 use
    `lima-dev`, and `distsys_sims/_infra/lib.sh:3` hard-codes `kubectl
    --context lima-dev`; neither context exists in `~/.kube/config`, and
    `limactl` is absent (27 scripts need it). Also absent: `aws` and `eksctl`
@@ -249,7 +249,7 @@ replace them?
    `tinkerbell` (4). `distsys_sims/HANDOFF.md` lists the Linux migration
    options (kind, k3s, kubeadm) and is the only mention of `kind` as a
    command.
-4. Helm 4 impact on the references. `laptop-prep.sh:67` re-downloads the
+4. Helm 4 impact on the references. `<script>:67` re-downloads the
    tarball whenever `/usr/local/bin/helm` is missing, so a dnf Helm must be
    accompanied by editing lines 64-75; otherwise the next run restores the
    shadowing copy. The scripts use `--wait --timeout` (three places) and
@@ -278,11 +278,11 @@ Enable autonomous Antigravity CLI execution with `--dangerously-skip-permissions
 2. Added `bin/snapshot-openclaw` and `openclaw/NOTES.md`: reverse-direction redacted snapshot of `~/.openclaw/openclaw.json` into `openclaw/openclaw.json` (gateway auth token and any credential-shaped value replaced by REDACTED; the script refuses to write if a secret pattern survives). Forward `sync.sh` deliberately never writes the live OpenClaw config. First snapshot taken: 36 agent entries, one redaction (`gateway.auth.token`).
 3. Security audit of this repository: working tree and full git history scanned for credential patterns (AIza, sk-, ghp_, gho_, xox, private-key blocks) — zero hits in any ref; word-level matches resolve to vim plugin documentation and this worklog; `.claude/settings.json` contains security-posture descriptions, no values. The repository is public (`cantux/dotfiles`); recommendation recorded in the session log to make it private.
 
-## 2026-10-22 — install_llm_cluster_host.sh (merged_llm_serving host)
+## 2026-10-22 — install_llm_cluster_host.sh (<project> host)
 
 ### Need
 
-`~/Projects/ai/merged_llm_serving` runs four KVM machines under libvirt `qemu:///system`, passes the RTX 2060 into one of them by VFIO, and is operated from this host with kubectl/cilium/hubble at the cluster's versions.
+`~/Projects/<project>` runs four KVM machines under libvirt `qemu:///system`, passes the RTX 2060 into one of them by VFIO, and is operated from this host with kubectl/cilium/hubble at the cluster's versions.
 
 ### Implementation
 
@@ -327,14 +327,14 @@ The author wants every model to work at its maximum reasoning effort by default.
 
 1. `/effort` cannot lower the level of a Claude Code session while the variable is set. A session at another level starts with `CLAUDE_CODE_EFFORT_LEVEL=high claude`.
 2. The binary treats claude-3-*, claude-opus-4-0, claude-opus-4-1, claude-sonnet-4-0, claude-sonnet-4-5 and claude-haiku-4-5 as models without an effort setting; they ignore the variable.
-3. Every Claude Code session of this account, among them the persistent session of `claude-slack-cli`, now runs at `max`.
+3. Every Claude Code session of this account, among them the persistent session of `<project>`, now runs at `max`.
 4. The effect on a new session is read from the code, not observed. `/effort status` in a new session shows it.
 
 ## 2026-11-04 — Maximum output tokens per response for Claude Code
 
 ### Need
 
-At `max` effort a single response can spend its whole output budget on reasoning. On 2026-11-04 between 18:27 and 19:08 UTC, in `~/Projects/VCLN/beejxx`, four consecutive attempts of one design response stopped with `stop_reason: max_tokens` at exactly 64000 output tokens, each attempt holding only a thinking block; the CLI gave up after its third recovery and the turn ended with no result. The first recorded occurrence on this machine was 2026-10-23 20:22–20:31 UTC in `~/Projects/VCLN/trials` (15 stops, all at 64000, model `claude-fable-5-1`), the day after the `max` effort default of 2026-10-22.
+At `max` effort a single response can spend its whole output budget on reasoning. On 2026-11-04 between 18:27 and 19:08 UTC, in `~/Projects/<project>`, four consecutive attempts of one design response stopped with `stop_reason: max_tokens` at exactly 64000 output tokens, each attempt holding only a thinking block; the CLI gave up after its third recovery and the turn ended with no result. The first recorded occurrence on this machine was 2026-10-23 20:22–20:31 UTC in `~/Projects/<project>` (15 stops, all at 64000, model `claude-fable-5-1`), the day after the `max` effort default of 2026-10-22.
 
 ### Evidence
 
@@ -357,15 +357,15 @@ At `max` effort a single response can spend its whole output budget on reasoning
 
 1. Moved every OpenAI-backed agent (`main` through `agents.defaults.model.primary`, `orchestrator`, `reviewer_openai`, `coolguy`, `mouse`, `hoddard`, the five `*_codex` pipeline workers) to `openai/gpt-6-astra` with thinking `max`; every Gemini-backed agent (`engineer_gemini`, `snake`, the five `*_gemini` workers) to `antigravity/gemini-4-argon-high`, the highest Antigravity effort; `engineer_claude` to `claude-cli/claude-opus-5-5`. The previous primary became the first fallback wherever a fallback list exists; allow-lists gained the new ids. 48 paths changed; `openclaw config validate` passes. Pre-change copy: `~/.openclaw/openclaw.json.bak.premodels-20261106`.
 2. `openclaw config patch` and `openclaw config set --batch-file` hang indefinitely on this host, before and after a gateway restart; per-path `openclaw config set <path> <json> --strict-json [--replace]` completes in about 10 s each with a hot reload. The gateway's owner lease in `state/openclaw.sqlite` had not been renewed since 2026-11-01 while the process kept running; `openclaw gateway restart` renewed it.
-3. Rewrote the Model and Fallbacks lines of the 18 affected `~/.openclaw/workspaces/*/IDENTITY.md` files by hand: `regen_souls.py` went away with `~/Projects/llm_serving` on 2026-10-27. Refreshed `openclaw/openclaw.json` with `bin/snapshot-openclaw`. Not committed.
+3. Rewrote the Model and Fallbacks lines of the 18 affected `~/.openclaw/workspaces/*/IDENTITY.md` files by hand: `regen_souls.py` went away with `~/Projects/<project>` on 2026-10-27. Refreshed `openclaw/openclaw.json` with `bin/snapshot-openclaw`. Not committed.
 
 ## 2026-11-06, OpenClaw Fable on the design stage
 
-1. `designer_fable_5_1`, `design_experimenter_evaluator_fable_5_1` and `implementation_merger_fable_5_1` moved to `claude-cli/claude-fable-5-1`; fallbacks `claude-cli/claude-opus-5-5`, `claude-cli/claude-sonnet-5-5`, `antigravity/claude-opus-5-5-high`, `antigravity/claude-sonnet-5-5-high`. Manager, researcher and implementor stay on Opus 5.5. Basis: the per-step usage in `~/Projects/ai/cloud_inference_provider/evidence/openclaw_phases.md` (phase 4 holds 45% of run-004's output tokens, phase 3 holds 3%). Six per-path `config set` writes; the three IDENTITY.md files rewritten; snapshot refreshed. Not committed.
+1. `designer_fable_5_1`, `design_experimenter_evaluator_fable_5_1` and `implementation_merger_fable_5_1` moved to `claude-cli/claude-fable-5-1`; fallbacks `claude-cli/claude-opus-5-5`, `claude-cli/claude-sonnet-5-5`, `antigravity/claude-opus-5-5-high`, `antigravity/claude-sonnet-5-5-high`. Manager, researcher and implementor stay on Opus 5.5. Basis: the per-step usage in `~/Projects/<project>` (phase 4 holds 45% of run-004's output tokens, phase 3 holds 3%). Six per-path `config set` writes; the three IDENTITY.md files rewritten; snapshot refreshed. Not committed.
 
 ## 2026-11-06, OpenClaw role files under dotfiles
 
-1. Need: the pipeline's role files existed only in `~/.openclaw/workspaces/`, and the generators that produced them were deleted on 2026-10-27 with `~/Projects/llm_serving`; the findings of the pipeline review had no file at all.
+1. Need: the pipeline's role files existed only in `~/.openclaw/workspaces/`, and the generators that produced them were deleted on 2026-10-27 with `~/Projects/<project>`; the findings of the pipeline review had no file at all.
 2. `bin/sync-openclaw-workspaces` (new): copies `SOUL.md` and `IDENTITY.md` per workspace between `openclaw/workspaces/<agent>/` and `~/.openclaw/workspaces/<agent>/`. Modes: `apply` (repository to live, the default), `import` (live to repository), `diff` (unified diff per file, then every live workspace the repository lacks). It copies only files whose content differs and deletes nothing. `sync.sh` runs it before `bin/sync-openclaw-baseline` whenever `~/.openclaw` exists (the guard was `~/.openclaw/workspaces`, which a restore does not have yet) and copies the script to `~/bin`.
 3. Executed `import`: 70 files from 35 workspaces (35 `SOUL.md`, 35 `IDENTITY.md`; the secret regex of `bin/snapshot-openclaw` matches nothing in them). `diff` reports identical, `apply` wrote 0 of 70, and `cmp` per file confirms byte identity. `bash -n` passes on the script and on `sync.sh`. `shellcheck` is not installed on this host at present, and this session was not permitted to fetch `shellcheck-py` through pipx; the script is unlinted.
 4. `openclaw/ISSUES.md` (new): the ten findings of the pipeline review, with every term introduced before it is used. Two coined names of the previous draft are gone: the fourth round of phase 4 is called "round 4 of phase 4", and the plan step that opens phases 4 and 5 is called "the planning step of phase 4" and "of phase 5". Two reviewer subagents checked the file, one for "every term introduced before it is used" and one for "every sentence adds a fact"; their first reports gave six findings each (title and preamble, terms 6, 7, 16, 17 and 25, finding 2, finding 9), one rebuild answered all twelve, and both re-checks pass with zero findings.
@@ -377,14 +377,14 @@ At `max` effort a single response can spend its whole output budget on reasoning
 2. `openclaw/gen_roles.py` (new): one table of sixteen agents (`pipeline_manager_v2` and fifteen `*_v2` workers; the model profiles of the first pipeline) and one template per role; it writes `openclaw/workspaces/<agent>/SOUL.md` and `IDENTITY.md` and prints the configuration entries with `--config`. The templates derive from the first pipeline's role files (identical across families after normalising the family name) with the fixes applied; they name no technology and take task specifics from the clarified task. Sixteen workspaces, 32 files; `yapf` clean.
 3. Configuration: sixteen `agents.entries.*` written with per-path `config set --replace`. The first pass accepted the five codex entries and refused eleven: every `antigravity/` model reference was reported unresolvable while the gateway slowed from 41 s to 161 s per write and `openclaw models list` timed out. After `openclaw gateway restart` the eleven were accepted unchanged (194 s). `openclaw config validate` passes; the live entries equal the generator's output; `openclaw agents list` shows all sixteen. Snapshot refreshed with `bin/snapshot-openclaw`.
 4. Workspaces: `bin/sync-openclaw-workspaces apply` created the sixteen live workspaces (32 files written, 102 tracked); `bin/sync-openclaw-baseline` embedded the baseline into 51 `AGENTS.md` files. OpenClaw seeded `USER.md` into `pipeline_manager_v2` on its first session.
-5. `~/Projects/openclaw_pipeline/` (new, its own git repository, nothing committed): `tools/probe_host.sh`, `tools/verify_phase.sh`, `tools/closure_ledger.py` with `tools/test_closure_ledger.py`, `tools/run_pipeline.sh`, `runs/` (ignored), and README, MAP, ARCH, INSTR, WORKLOG and evidence files. The probe ran in 17 s on this host and records the refused BPF mount; the verifier detects missing files and changed markers; the ledger's two tests pass; the driver is syntax-checked only.
+5. `~/Projects/<project>` (new, its own git repository, nothing committed): `tools/probe_host.sh`, `tools/verify_phase.sh`, `tools/closure_ledger.py` with `tools/test_closure_ledger.py`, `tools/run_pipeline.sh`, `runs/` (ignored), and README, MAP, ARCH, INSTR, WORKLOG and evidence files. The probe ran in 17 s on this host and records the refused BPF mount; the verifier detects missing files and changed markers; the ledger's two tests pass; the driver is syntax-checked only.
 6. Smoke test: `openclaw agent --agent pipeline_manager_v2 --session-key agent:pipeline_manager_v2:smoke-20261106 -m "identity probe: ..."` answered `pipeline_manager_v2: claude-cli/claude-opus-5-5 claude-cli`.
 7. `openclaw/ISSUES.md` gained sections C (the suggested fixes) and D (this implementation); `openclaw/NOTES.md` describes the generator and the second pipeline. Not done: the gemini family's route change (fix 8) and the OpenAI login (fix 10), both the author's decisions; no run started. `shellcheck` remains unavailable. Not committed.
 
 ## OpenClaw gateway drop-in and the dry run of the second pipeline (2026-11-06)
 
-1. `.config/systemd/user/openclaw-gateway.service.d/override.conf` (new, in `sync.sh`): `Environment=CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`. Reason: the manager of the second pipeline, on the Claude runtime, wrote notes into Claude Code's auto-memory of its working folder `~/Projects/openclaw_pipeline`, which every Claude-runtime agent with that folder loads at session start, across roles and runs. Applied by `./sync.sh`, then `systemctl --user daemon-reload && openclaw gateway restart`.
-2. `openclaw/NOTES.md` restore steps 8 and 9: the Antigravity project roots the plugin requires (the gemini family failed every probe of the dry run because `~/Projects/openclaw_pipeline` lies outside them), and the drop-in. `openclaw/ISSUES.md` section D records both findings.
+1. `.config/systemd/user/openclaw-gateway.service.d/override.conf` (new, in `sync.sh`): `Environment=CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`. Reason: the manager of the second pipeline, on the Claude runtime, wrote notes into Claude Code's auto-memory of its working folder `~/Projects/<project>`, which every Claude-runtime agent with that folder loads at session start, across roles and runs. Applied by `./sync.sh`, then `systemctl --user daemon-reload && openclaw gateway restart`.
+2. `openclaw/NOTES.md` restore steps 8 and 9: the Antigravity project roots the plugin requires (the gemini family failed every probe of the dry run because `~/Projects/<project>` lies outside them), and the drop-in. `openclaw/ISSUES.md` section D records both findings.
 3. Not applied by the assistant: the edit of `~/.gemini/config/projects/749a726c-e771-4b76-a646-3e0171617650.json` (the classifier denies a widening of a trust boundary); the operator applies it from the prepared copy.
 
 ## Memory flush disabled for the OpenClaw gateway (2026-11-07)
@@ -396,7 +396,7 @@ At `max` effort a single response can spend its whole output budget on reasoning
 ## Unsupervised operation of the second pipeline (2026-11-07)
 
 1. `openclaw/gen_roles.py`: the manager template gained limits rules, operator levers, the `# WAITING` heading and the phase-5 rule for a family without a design; the worker contract gained item 14 (resume from partial outputs). Regenerated 16 role files under `openclaw/workspaces/` and applied them with `./sync.sh` at 12:35 PST.
-2. `openclaw/ISSUES.md` section F records the observed stops, the measurements and the mechanisms; the tools live in `~/Projects/openclaw_pipeline/tools/`.
+2. `openclaw/ISSUES.md` section F records the observed stops, the measurements and the mechanisms; the tools live in `~/Projects/<project>`.
 3. Not committed; the user decides on the commit.
 4. Found the eighteen OpenClaw automations on OpenAI-backed agents (ISSUES.md section F item 4); the pipeline's `tools/openai_automations.sh` disables and re-enables them, run by the user.
 5. `skills.workshop.autonomous.mode` set to `propose` on the live gateway (18:20 PST) after `cron disable` proved ineffective on system-owned jobs; snapshot refreshed; restore step 11 in `openclaw/NOTES.md`.
@@ -453,7 +453,7 @@ At `max` effort a single response can spend its whole output budget on reasoning
 
 ## clangd: C files get `-std=gnu11` (2026-11-11)
 
-1. Finding: the user configuration added `-std=c++20` to every file. For `~/Projects/epi/cxx/linked_list/bootcamp/linked_list.c`, `clangd --check` (22.1.8) reported `invalid argument '-std=c++20' not allowed with 'C'` and, after it, `cannot initialize a variable of type 'Node *' with an rvalue of type 'void *'`.
+1. Finding: the user configuration added `-std=c++20` to every file. For `~/Projects/<project>`, `clangd --check` (22.1.8) reported `invalid argument '-std=c++20' not allowed with 'C'` and, after it, `cannot initialize a variable of type 'Node *' with an rvalue of type 'void *'`.
 2. Change: `.config/clangd/config.yaml` keeps `-Wall -Wextra` and the clang-tidy set for every file. A second fragment adds `-std=c++20` to every path except `.*\.c`; a third adds `-std=gnu11` to `.*\.c`.
 3. Verified with `clangd --check`, first against a candidate under a scratch `XDG_CONFIG_HOME`, then live after `./sync.sh` (exit 0; a dry run before it found every other target equal to `$HOME`): `linked_list.c` parses with `-std=gnu11` and no error; five `.cpp` files and a probe header that includes `<span>` keep `-std=c++20` and their earlier results.
 4. The change does not depend on the machine, so it belongs on branch `centos` at commit time. Not committed; the user decides on the commit.
