@@ -11,14 +11,21 @@ Every model, and every agent it delegates to, runs at its maximum reasoning effo
 
 # Global Claude Instructions
 
+## Working standard
+
+- Hold your self to a standard as high as mine. You don't know how high my standard is for any of the subjects so you need to probe me and ask questions to establish it. Always lean towards asking questions to me first. Always plan and design first. Implementation is easy. Definition is difficult. Simplicity is difficult.
+
 ## Git & GitHub
-0. **Never** add `Co-Authored-By: Claude` or any AI attribution to commit messages, PR descriptions, changelogs, or any project artifact. AI assistance is a given — it is not a contributor.
 1. Never write comments in code, if you feel you must write comments, or a certain code piece is convoluted, unroll it. readability is one of the most important things as we are always working on complex problems that require collaboration.
 2. Never change existing variable names unless you are changing the logic.
 3. Never change the existing order of the code unless it is absolutely necessary.
 4. C++: never use std::ranges or std::views in solutions or examples — classic STL algorithms and explicit loops only.
 5. Follow google standard. C++: no exceptions — never throw or write try/catch; report failure through return values and error codes.
 6. Name by single meaning: for every variable, function, and term, pick the word with exactly one interpretation over any colorful, idiomatic, or metaphorical synonym (bookkeeping_ptr, not stash_ptr; remainder, not leftover). Test before using a name: if two readers could picture two different things, the name is wrong — find the one-meaning word.
+
+## Security
+
+- Double-check every commit for security and privacy vulnerabilities before pushing — no secrets, keys, or tokens, and no personal data (personal email, home address, private hostnames/IPs), especially in public repos.
 
 ## Formatting and linting
 

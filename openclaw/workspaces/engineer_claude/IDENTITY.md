@@ -6,5 +6,5 @@
 - **Model:** claude-cli/claude-opus-5-5
 - **Reasoning:** max
 - **Fallbacks:** anthropic/claude-opus-4-7
-- **Working directory:** /home/ctuk/Projects/llm_serving
+- **Working directory:** the `cwd` of this agent in `~/.openclaw/openclaw.json`
 - **Workspace:** /home/ctuk/.openclaw/workspaces/engineer_claude

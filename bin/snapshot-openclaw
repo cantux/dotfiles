@@ -24,6 +24,8 @@ if "token" in gateway_auth:
   redacted.append("gateway.auth.token")
 
 SECRET_KEYS = {"apikey", "api_key", "token", "secret", "password", "authorization"}
+MACHINE_LOCAL_KEYS = {"cwd"}
+PROJECT_PATTERN = re.compile(r"/Projects/(?!dotfiles\b)[\w.@-]+")
 VALUE_PATTERN = re.compile(
     r"(AIza[A-Za-z0-9_-]{30,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}"
     r"|gho_[A-Za-z0-9]{30,}|xox[baprs]-|eyJ[A-Za-z0-9_-]{20,})")
@@ -34,7 +36,8 @@ def scrub(node, path):
     for key, value in node.items():
       child = f"{path}.{key}"
       if isinstance(value, str) and value != "REDACTED" and (
-          key.lower() in SECRET_KEYS or VALUE_PATTERN.search(value)):
+          key.lower() in SECRET_KEYS or key.lower() in MACHINE_LOCAL_KEYS or
+          VALUE_PATTERN.search(value)):
         node[key] = "REDACTED"
         redacted.append(child)
       else:
@@ -48,6 +51,10 @@ scrub(data, "$")
 text = json.dumps(data, indent=2, sort_keys=False) + "\n"
 if VALUE_PATTERN.search(text):
   print("snapshot-openclaw: secret pattern survived redaction; refusing to write",
+        file=sys.stderr)
+  sys.exit(1)
+if PROJECT_PATTERN.search(text):
+  print("snapshot-openclaw: project path survived redaction; refusing to write",
         file=sys.stderr)
   sys.exit(1)
 open(output_path, "w").write(text)

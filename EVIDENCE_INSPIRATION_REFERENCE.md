@@ -131,7 +131,7 @@ workflow described in Andrii Nakryiko, "BPF Portability and CO-RE"
   `baseurl=https://pkgs.k8s.io/core:/stable:/v1.31/rpm/`.
 - `rpm -qf /usr/bin/kubectl` → `kubectl-1.31.14-150500.1.1`;
   `rpm -qf /usr/local/bin/helm` → not owned by any package.
-- `~/Projects/TokenBase/infra/scripts/10-os/laptop-prep.sh` lines 47-75:
+- `~/Projects/<project>` lines 47-75:
   repository file generation, the dnf line, the helm tarball step and its
   comment on sudo `secure_path`.
 - `stat` mtimes of `~/bin/*` and `/usr/local/bin/helm`; `helm version
@@ -141,7 +141,7 @@ workflow described in Andrii Nakryiko, "BPF Portability and CO-RE"
 - `dnf provides '*/bin/kind'`: no match. `snap find kind`: no kind package.
 - `grep -rn` over `~/Projects` for `~/bin`, `$HOME/bin`, `/home/ctuk/bin`,
   `kind.sigs.k8s.io/dl`, `dl.k8s.io`, `get.helm.sh`: only this worklog and
-  the TokenBase and prep helm-installer lines.
+  the <project> and <project> helm-installer lines.
 
 ### External sources
 
@@ -184,10 +184,10 @@ workflow described in Andrii Nakryiko, "BPF Portability and CO-RE"
   scheduler only).
 - `~/.kube/config` `server:` line; `/etc/hosts` line 8;
   `ls -la /etc/kubernetes /etc/kubernetes/manifests` (dated 2026-04-27 21:43).
-- `TokenBase/infra/scripts/20-k8s/control-plane-up.sh` lines 11-24, 42, 52;
-  `TokenBase/infra/scripts/lib/common.sh` lines 86-90 (`require_cmd`);
-  `TokenBase/infra/scripts/10-os/verify-hosts.sh` line 16.
-- `grep -rhoE -- '--kube-context ...'` over `prep/dist` (56 lima-spark,
+- `<project>` lines 11-24, 42, 52;
+  `<project>` lines 86-90 (`require_cmd`);
+  `<project>` line 16.
+- `grep -rhoE -- '--kube-context ...'` over `<project>` (56 <context>,
   4 lima-dev); `command -v` for each companion tool; `bash -n` over every
   script that invokes kubectl or helm.
 - kubeadm documentation, "Creating a cluster with kubeadm" and
@@ -474,7 +474,7 @@ workflow described in Andrii Nakryiko, "BPF Portability and CO-RE"
    --check` on `linked_list.c`, `uniq_linked_list.cpp` and a header that
    includes `<span>`, under the live and the candidate configuration.
 2. After `./sync.sh`: `clangd --check` on the six sources of
-   `~/Projects/epi/cxx/linked_list/bootcamp`.
+   `~/Projects/<project>`.
 
 ## 2026-11-25 — check targets in the C++ Makefile template
 

@@ -6,5 +6,5 @@
 - **Model:** openai/gpt-6-astra
 - **Reasoning:** max
 - **Fallbacks:** openai/gpt-6-luna
-- **Working directory:** /home/ctuk/Projects/llm_serving
+- **Working directory:** the `cwd` of this agent in `~/.openclaw/openclaw.json`
 - **Workspace:** /home/ctuk/.openclaw/workspaces/reviewer_openai
