@@ -14,6 +14,8 @@ alias tka="tmux kill-server"             # kill all sessions
 # Attach to last session, or start one if none exist.
 tt() { tmux attach || tmux new -s main; }
 
+claude() { command claude --effort max "$@"; }
+
 # Run Claude with max effort on the latest Opus model.
 alias cmax="claude --model opus --effort max"
 
@@ -37,7 +39,20 @@ if [[ $OS == mac ]]; then
   # usage: memcheck ./a.out [args]
   memcheck() { MallocStackLogging=1 leaks --atExit -- "$@"; }
 else
-  # Leak/error check via valgrind (also catches uninitialized reads).
+  # Leak/error check via valgrind (replaces Apple's `leaks`).
   # usage: memcheck ./a.out [args]
   memcheck() { valgrind --leak-check=full --show-leak-kinds=all "$@"; }
+
+  agy-project() {
+    podman run --rm -it \
+      --userns=keep-id \
+      --net=host \
+      -v "$PWD:$PWD:Z" \
+      -w "$PWD" \
+      -v "$HOME/.gemini:$HOME/.gemini:Z" \
+      -v "$HOME/.gitconfig:$HOME/.gitconfig:ro" \
+      -v "$HOME/.local/bin/agy:/usr/local/bin/agy:ro" \
+      localhost/agy-dev:latest \
+      agy --dangerously-skip-permissions --mode accept-edits "$@"
+  }
 fi

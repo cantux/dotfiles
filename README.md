@@ -4,8 +4,46 @@ My setup on two machines: shell, tmux, git, and a vim IDE (YCM + clangd,
 formatters, linters, sanitizers). Tracked files are **copied** into `$HOME` by
 `sync.sh` — not symlinked.
 
-Branches: `master` holds both OSes behind OS switches (see below). `mac` and
-`centos` are flattened single-OS copies with no switches.
+Branches: `master` holds both OSes behind OS switches (see below). `mac` is
+`master` flattened to macOS, with no switches. `centos` is the CentOS branch;
+it merges into `master`. Branch `centos_xps_9700` derives from `centos` and
+adds the configuration specific to the Dell XPS 17 9700.
+
+Any file that repo's `sync.sh` tracks (check its `items` list for the exact
+set — currently things like `.bashrc`, `.tmux.conf`, `.vimrc`, `.gitconfig`,
+`.config/kitty/kitty.conf`, `.claude/keybindings.json`, `.claude/settings.json`)
+must be edited there first, then applied with `./sync.sh` — never edited
+directly under `$HOME`. A direct edit under `$HOME` will be silently
+overwritten the next time `sync.sh` runs (it does `rsync --delete`, not a merge).
+
+`sync.sh` also fans the agent prompt out from one source: `.claude/CLAUDE.md`
+becomes `~/.claude/CLAUDE.md` (`claude`), `~/.codex/AGENTS.md` (`codex`) and
+`~/.gemini/config/rules/GEMINI.md` (`agy`), and this file becomes `~/CLAUDE.md`
+plus `~/AGENTS.md`. Those generated copies get overwritten too — edit the repo.
+
+See `~/Projects/dotfiles/README.md` for the full workflow (reload commands,
+etc).
+
+# Where programs live (CentOS)
+
+- Prefer a package over a download. Check `rpm -qf <path>`, then
+  `dnf provides '*/bin/<name>'` across BaseOS, AppStream, CRB, EPEL and the
+  configured vendor repositories (pkgs.k8s.io, Docker CE), then
+  `snap find <name>`. Download only when no package exists (kind) or when a
+  project pins a version no package provides.
+- `~/Downloads` receives the download itself: tarball, AppImage, installer
+  script, archive.
+- `~/Applications` receives what a download unpacks or installs into: the
+  extracted directory, the standalone binary, the integrated AppImage. Give
+  installers that accept a target directory `~/Applications`. AppImageLauncher
+  already integrates into it and its daemon watches it; non-AppImage files
+  there are ignored.
+- `~/.local/bin` is on PATH (`.bashrc`). Self-installing tools (pipx, claude,
+  codex, agy) put themselves there; leave them. Expose a program from
+  `~/Applications` with a symlink: `ln -s ~/Applications/foo/foo
+  ~/.local/bin/foo`. Keep `~/Applications` off PATH.
+- Manager-owned installs stay where their manager put them: dnf (`/usr`),
+  rustup (`~/.cargo/bin`), npm (`~/.npm-global/bin`).
 
 ## Quick start
 
@@ -84,12 +122,27 @@ across machine reboots via `tmux-resurrect` (TPM; `.tmux.conf` auto-installs it)
 ## What's tracked
 
 `sync.sh` copies: `.bashrc`, `.bash_aliases`, `.tmux.conf`, `.gitconfig`,
-`.vimrc`, `.vim/`, `.claude/CLAUDE.md`, `.claude/keybindings.json`,
-`.claude/settings.json`, `.config/yapf/style`, `.config/clangd/config.yaml`;
-on linux also `.config/kitty/kitty.conf`.
+`.vimrc`, `.vim/`, `.clang-format`, `.claude/keybindings.json`, `.claude/settings.json`, `.claude/CLAUDE.md`,
+`.config/yapf/style`, `.config/clangd/config.yaml`, and `CLAUDE.md`; on linux
+also `.config/kitty/kitty.conf`.
+
+`sync.sh` also deploys renamed copies so Claude, Codex, and Antigravity read
+the same instructions at both layers:
+
+- Global prompt, from `.claude/CLAUDE.md`: `~/.claude/CLAUDE.md` (Claude),
+  `~/.codex/AGENTS.md` (Codex), `~/.gemini/config/rules/GEMINI.md` (Antigravity).
+- `$HOME`-level note, from `CLAUDE.md`: `~/CLAUDE.md` (Claude),
+  `~/AGENTS.md` (Codex and Antigravity).
 
 It **excludes** `.vim/plugged`, `autoload`, `undodir`, `vimundo`, `.netrwhist`,
 `.DS_Store` so a sync never wipes installed plugins, vim-plug, or undo history.
+
+When `~/.openclaw` exists, `sync.sh` also runs `bin/sync-openclaw-workspaces`,
+which writes the tracked `SOUL.md` and `IDENTITY.md` of every agent into
+`~/.openclaw/workspaces/`, and `bin/sync-openclaw-baseline`, which embeds
+`.claude/CLAUDE.md` into every workspace `AGENTS.md`. It then disables the
+autostart of `openclaw-gateway.service`, which runs on demand. Details, the
+import direction and the restore procedure: `openclaw/NOTES.md`.
 
 ## Packages
 
@@ -139,6 +192,28 @@ below. rust-analyzer isn't packaged, so it's installed via **rustup**.
 `init.sh` also installs `curl` and `rsync` (baseos, usually already present):
 `curl` bootstraps rustup, `rsync` powers `sync.sh`.
 
+## Where programs live (CentOS)
+
+- Package first: `dnf provides '*/bin/<name>'` (BaseOS, AppStream, CRB, EPEL,
+  vendor repos), then `snap find <name>`. Download only when no package
+  exists or a project pins a version no package provides.
+- `~/Downloads`: the download itself (tarball, AppImage, installer script).
+- `~/Applications`: what it unpacks or installs into (extracted directory,
+  standalone binary, integrated AppImage). Installers that take a target
+  directory get `~/Applications`. AppImageLauncher integrates into it and its
+  daemon watches it, ignoring non-AppImage files. `init.sh` creates it.
+- `~/.local/bin`: on PATH via `.bashrc`. Self-installing tools (pipx, claude,
+  codex, agy) land here and stay. Programs in `~/Applications` get a symlink
+  here (`ln -s ~/Applications/foo/foo ~/.local/bin/foo`); `~/Applications`
+  itself stays off PATH.
+- Manager-owned installs stay put: dnf (`/usr`), rustup (`~/.cargo/bin`),
+  npm (`~/.npm-global/bin`).
+- Example, calibre: save the installer to `~/Downloads`, then
+  `TMPDIR=~/Downloads sh ~/Downloads/linux-installer.sh install_dir=~/Applications bin_dir=~/.local/bin share_dir=~/.local/share`.
+  Tarball cache under `~/Downloads/calibre-installer-cache`, program in
+  `~/Applications/calibre`, symlinks in `~/.local/bin`, desktop entries in
+  `~/.local/share`.
+
 ## vim
 
 A single IDE around YCM. YCM **is** the LSP client — don't add a second one
@@ -149,7 +224,7 @@ A single IDE around YCM. YCM **is** the LSP client — don't add a second one
 vim-codefmt (Google maktaba/codefmt/glaive). `,F` = `:FormatCode` (whole file),
 visual `,F` = `:FormatLines`.
 
-- **C/C++** → clang-format, Google style (2-space), set in `.vimrc`.
+- **C/C++** → clang-format, Google style (2-space), from `~/.clang-format` (synced; one source for vim, CLI, clangd, agents).
 - **Python** → yapf, 2-space to match (config: `~/.config/yapf/style`).
 
 ### Lint / static analysis

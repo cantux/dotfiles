@@ -54,12 +54,9 @@ Plug 'ojroques/vim-oscyank', { 'branch': 'main' }
 
 call plug#end()
 
-" Init glaive and set clang-format to Google style (2-space indent, 80-col wrap)
-" Guard: skip until plugins are installed (avoids errors on first launch)
-if exists('*glaive#Install')
-  call glaive#Install()
-  Glaive codefmt clang_format_style=Google
-endif
+" clang-format style is NOT set here. codefmt's default is -style=file, which
+" resolves to ~/.clang-format (synced from this repo) for anything under $HOME,
+" so vim, the clang-format CLI, clangd and the agents all read one source.
 
 " Auto-format C/C++ on save so clang-format runs before cpplint lints. Without
 " this, edits get saved (and linted) but never formatted, so cpplint warns about
@@ -89,6 +86,17 @@ let g:ale_linters = {'cpp': ['cpplint', 'cppcheck'], 'c': ['cppcheck']}
 let g:ale_cpp_cpplint_options = '--filter=-legal/copyright,-build/include_subdir,-whitespace'
 let g:ale_cpp_cppcheck_options = '--enable=warning,style,performance,portability --std=c++20 --inline-suppr'
 let g:ale_c_cppcheck_options = '--enable=warning,style,performance,portability --inline-suppr'
+
+" Don't lint buffers over 1 MB. cpplint is pure Python and cppcheck does whole
+" translation-unit analysis; on bpftool's generated vmlinux.h (3 MB) they cost
+" 23 s and >900 s. ALE re-lints on every BufWinEnter, so each buffer switch
+" restarts that burn. :ALEToggleBuffer lints such a buffer on demand.
+augroup ale_skip_huge_files
+  autocmd!
+  autocmd BufReadPre * if getfsize(expand('<afile>')) > 1024 * 1024
+        \ | let b:ale_enabled = 0
+        \ | endif
+augroup END
 " jump ALE results with ]a / [a  (]d / [d stay YCM's, see below)
 nnoremap ]a :ALENextWrap<CR>
 nnoremap [a :ALEPreviousWrap<CR>
@@ -229,18 +237,18 @@ let py_template = [
             \"#!/usr/bin/env python",
             \"",
             \"def fnc():",
-            \"    return None",
+            \"  return None",
             \"",
             \"def test():",
-            \"    assert fnc() == None",
+            \"  assert fnc() == None",
             \"",
             \"if __name__ == \"__main__\":",
-            \"    test()",
+            \"  test()",
             \""
             \]
 inoremap <C-T> <C-o>:set paste<CR><C-o>:call append(line('$'), py_template)<CR><C-o>:set nopaste<CR>
 
-command FormatJson %!python3 -m json.tool
+command FormatJson %!python3 -m json.tool --indent 2
 
 "----------------------------------------------------------------------------------------------------------------------"
 " Autocommands
@@ -287,6 +295,11 @@ let s:ctags = has('mac') ? '/opt/homebrew/bin/ctags' : '/usr/bin/ctags'
 
 " TagBar
 let tagbar_ctags_bin = s:ctags
+" Don't build a tag tree for files over 1 MB. Tagbar renders one vimscript
+" function call per tag: a 3 MB vmlinux.h yields 103k tags, costing ~100 s on
+" open and ~20 s again on every buffer switch, because it re-prints the whole
+" tree each time the current buffer changes. :TagbarForceUpdate builds it anyway.
+let g:tagbar_file_size_limit = 1024 * 1024
 " autocmd vimenter * TagbarOpen
 autocmd VimEnter * nested :TagbarOpen
 

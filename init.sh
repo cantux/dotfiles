@@ -67,6 +67,7 @@ else
   # Single transaction across base/AppStream/CRB + EPEL. The mapping notes
   # below tie each package back to the Homebrew formula it replaces.
   sudo dnf install -y \
+    awscli2 \
     bash-completion \
     borgbackup \
     clang \
@@ -133,6 +134,14 @@ fi
 pipx ensurepath
 pipx install yapf
 pipx install cpplint
+
+# --- Hand-installed programs -----------------------------------------------
+# Downloads land in ~/Downloads; whatever they unpack or install into lands in
+# ~/Applications (AppImageLauncher integrates there too). ~/.local/bin is on
+# PATH and symlinks into it. See CLAUDE.md, "Where programs live".
+# AppImageLauncher itself is not part of this baseline: it is the upstream
+# release RPM, installed by hand.
+[[ $OS == linux ]] && mkdir -p "$HOME/Applications"
 
 # --- Dotfiles + vim plugins -------------------------------------------------
 "$REPO/sync.sh"

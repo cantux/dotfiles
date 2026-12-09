@@ -1,11 +1,12 @@
-# Environment defaults
+# System config changes
 
-- Two machines share this repo: macOS (Apple Silicon, Homebrew at `/opt/homebrew`, iTerm2) and CentOS Stream 10 (`el10`, `dnf` with EPEL + CRB, headless over SSH, kitty). Shell is bash on both; multiplexer is tmux.
-- This repo: tracked dotfiles copied into `$HOME` by `sync.sh` (see README "What's tracked").
-- Branches: `master` holds both OSes behind OS switches — bash `$OS` (`mac`|`linux`, set at the top of `.bashrc`, `sync.sh`, `init.sh`), vim `has('mac')`, tmux `if-shell` on `uname`. `mac` and `centos` are flattened single-OS copies with no switches.
-- Flow: merge `master` into `mac`/`centos` to pull updates. Port a change made on `mac`/`centos` to `master` with `git cherry-pick -x`. Never merge `mac` into `master`: its flatten commit would strip the switches.
+If there is any change to be made at the environment,
+it should first be made at the ~/Projects/dotfiles directory.
+Each machine has a corresponding branch at the dotfiles project: macOS uses mac, CentOS Stream 10 uses centos.
 
-# Workflow
+Branch centos_xps_9700 derives from centos and holds the configuration specific to the Dell XPS 17 9700 (`cat /sys/class/dmi/id/product_name` prints `XPS 17 9700`).
+On that machine, make changes on centos_xps_9700; make a change that every CentOS machine needs on centos, then merge centos into centos_xps_9700.
 
-- After editing any tracked dotfile in this repo, run `./sync.sh` to copy it into `$HOME`. Edits here do not take effect until synced — `sync.sh` does `cp`/`rsync`, not symlinks.
-- For live-reloading after sync: `source ~/.bashrc` for shell changes, `tmux source-file ~/.tmux.conf` for tmux, `:source $MYVIMRC` inside vim.
+Branch master holds both OSes behind OS switches: bash `$OS` (`mac`|`linux`, set at the top of `.bashrc`, `sync.sh`, `init.sh`), vim `has('mac')`, tmux `if-shell` on `uname`.
+Branch mac is master flattened to macOS, with no switches.
+Merge centos into master to bring CentOS changes over; port a change made on mac to master with `git cherry-pick -x`; merge master into mac to pull. Never merge mac into master: its flatten commit would strip the switches.
