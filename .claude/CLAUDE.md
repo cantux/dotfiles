@@ -16,7 +16,6 @@ Every model, and every agent it delegates to, runs at its maximum reasoning effo
 - Hold your self to a standard as high as mine. You don't know how high my standard is for any of the subjects so you need to probe me and ask questions to establish it. Always lean towards asking questions to me first. Always plan and design first. Implementation is easy. Definition is difficult. Simplicity is difficult.
 
 ## Git & GitHub
-0. **Never** add `Co-Authored-By: Claude` or any AI attribution to commit messages, PR descriptions, changelogs, or any project artifact. AI assistance is a given — it is not a contributor.
 1. Never write comments in code, if you feel you must write comments, or a certain code piece is convoluted, unroll it. readability is one of the most important things as we are always working on complex problems that require collaboration.
 2. Never change existing variable names unless you are changing the logic.
 3. Never change the existing order of the code unless it is absolutely necessary.
