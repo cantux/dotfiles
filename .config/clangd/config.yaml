@@ -4,7 +4,7 @@
 # this drives the inline ,F/diagnostics in vim; the external clang-tidy binary
 # is only needed for CLI/batch runs.
 CompileFlags:
-  Add: [-std=c++20, -Wall, -Wextra]
+  Add: [-Wall, -Wextra]
 Diagnostics:
   ClangTidy:
     Add:
@@ -16,3 +16,18 @@ Diagnostics:
     Remove:
       - modernize-use-trailing-return-type
       - google-readability-todo
+      # Unsatisfiable under the CLAUDE.md code rules: use-ranges wants
+      # std::ranges (rule 4 forbids it), unchecked-container-access wants
+      # .at() (rule 5 forbids exceptions).
+      - modernize-use-ranges
+      - cppcoreguidelines-pro-bounds-avoid-unchecked-container-access
+---
+If:
+  PathExclude: .*\.c
+CompileFlags:
+  Add: [-std=c++20]
+---
+If:
+  PathMatch: .*\.c
+CompileFlags:
+  Add: [-std=gnu11]

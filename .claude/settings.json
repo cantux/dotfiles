@@ -1,13 +1,52 @@
 {
+  "env": {
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000"
+  },
+  "model": "opus",
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true
   },
-  "model": "fable",
   "effortLevel": "xhigh",
-  "agentPushNotifEnabled": true,
-  "theme": "dark-daltonized",
-  "skipWorkflowUsageWarning": true,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "xhigh",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "xhigh",
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
   "tui": "default",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark-daltonized",
+  "switchModelsOnFlag": false,
+  "agentPushNotifEnabled": true,
   "attribution": {
     "commit": "",
     "pr": ""

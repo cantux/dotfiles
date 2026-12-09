@@ -85,6 +85,7 @@ alias ls='ls -G'
 # some more ls aliases
 alias l='ls -l'
 alias ll='ls -la'
+alias lll='ls -la'
 #alias la='ls -A'
 #alias l='ls -CF'
 
@@ -97,7 +98,8 @@ if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
 fi
 
-# User-installed binaries (claude + pipx tools live here)
+# On PATH for user programs: self-installing tools (pipx, claude, agy) land here;
+# downloaded programs live in ~/Applications and are symlinked here (see ~/CLAUDE.md)
 export PATH="$HOME/.local/bin:$PATH"
 
 # npm global installs (prefix set in ~/.npmrc to ~/.npm-global)
