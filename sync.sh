@@ -24,7 +24,6 @@ items=(
   bin/sync-openclaw-baseline
   bin/sync-openclaw-workspaces
   .config/systemd/user/openclaw-gateway.service.d/override.conf
-  .codex/config.toml
   .config/autostart/easyeffects-service.desktop
   .var/app/com.github.wwmm.easyeffects/data/easyeffects/output
   .var/app/com.github.wwmm.easyeffects/data/easyeffects/autoload/output
