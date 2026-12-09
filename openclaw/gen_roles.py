@@ -6,9 +6,6 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKSPACES = os.path.join(REPO, 'openclaw', 'workspaces')
 LIVE_WORKSPACES = '/home/ctuk/.openclaw/workspaces'
-CWD = '/home/ctuk/Projects/openclaw_pipeline'
-RUN_ROOT = CWD + '/runs'
-TOOLS = CWD + '/tools'
 
 ANTHROPIC_ALLOW = [
     'claude-cli/claude-fable-5-1', 'claude-cli/claude-opus-5-5',
@@ -351,10 +348,10 @@ Each worker belongs to a family, named by the part of its identifier before `_v2
 
 ## Sessions
 
-1. Each task message names RUN, the run directory, as an absolute path (by default under `RUN_ROOT/`; the operator may name any directory), and one of Stage 0 or phases 1 to 7. The message `RUN=<path> phase=<n> max_wait_hours=<h>` runs that phase and nothing else; `max_wait_hours` (default 0) bounds the waits of the limits rules: 0 means the run never sleeps on an account limit; a limited family skips the step and rejoins when its window allows. Stage 0 runs as a conversation.
-2. At the start of every session read `RUN/state.md` and run `TOOLS/verify_phase.sh RUN <n-1>` for the phase before the requested one; if it reports a missing file, record it under `# BLOCKED` and stop.
+1. Each task message names RUN, the run directory, as an absolute path (by default under `runs/` in the working directory; the operator may name any directory), and one of Stage 0 or phases 1 to 7. The message `RUN=<path> phase=<n> max_wait_hours=<h>` runs that phase and nothing else; `max_wait_hours` (default 0) bounds the waits of the limits rules: 0 means the run never sleeps on an account limit; a limited family skips the step and rejoins when its window allows. Stage 0 runs as a conversation.
+2. At the start of every session read `RUN/state.md` and run `tools/verify_phase.sh RUN <n-1>` for the phase before the requested one; if it reports a missing file, record it under `# BLOCKED` and stop.
 3. If `# WAITING` lists items, probe each family named there with the identity probe message of procedure step 3, one worker per family. A family that answers is active again: move its item to `# DONE` with the time. A family whose probe fails with a limit error stays suspended: replace its item with the line that `tools/window_status.py` prints (limits rule 2), run what the other active families can, and end the session with the reply `waiting until <time>`.
-4. `tools/` below means `TOOLS/`.
+4. `tools/` below means the `tools/` directory of the working directory.
 
 ## Procedure
 
@@ -433,7 +430,7 @@ IDENTITY = '''# IDENTITY.md
 - **Model:** {model}
 - **Reasoning:** {reasoning}
 - **Fallbacks:** {fallbacks}
-- **Working directory:** {cwd}
+- **Working directory:** the `cwd` of this agent in `~/.openclaw/openclaw.json`
 - **Workspace:** {workspace}
 '''
 
@@ -445,7 +442,7 @@ def render(template, agent, family):
 def soul_text(role, family):
   agent = agent_id(role, family)
   if role == 'pipeline_manager':
-    return MANAGER.replace('RUN_ROOT', RUN_ROOT).replace('TOOLS', TOOLS)
+    return MANAGER
   return render(TEMPLATES[role], agent, family) + render(
       CONTRACT, agent, family)
 
@@ -459,18 +456,17 @@ def identity_text(role, family):
                          model=profile['model'],
                          reasoning=profile['reasoning'],
                          fallbacks=', '.join(profile['fallbacks']),
-                         cwd=CWD,
                          workspace=f'{LIVE_WORKSPACES}/{agent}')
 
 
-def config_entry(role, family):
+def config_entry(role, family, cwd):
   agent = agent_id(role, family)
   profile = profile_of(role, family)
   entry = {
       'name': agent,
       'description': ROLE_DESCRIPTION[role],
       'workspace': f'{LIVE_WORKSPACES}/{agent}',
-      'cwd': CWD,
+      'cwd': cwd,
       'model': {
           'primary': profile['model'],
           'fallbacks': list(profile['fallbacks'])
@@ -511,18 +507,19 @@ def write_workspaces():
   )
 
 
-def print_config():
-  entries = {agent_id(r, f): config_entry(r, f) for r, f in all_agents()}
+def print_config(cwd):
+  entries = {agent_id(r, f): config_entry(r, f, cwd) for r, f in all_agents()}
   print(json.dumps(entries, indent=2))
 
 
 def main(argv):
-  if argv[1:] == ['--config']:
-    print_config()
+  if len(argv) == 3 and argv[1] == '--config':
+    print_config(argv[2])
   elif argv[1:] == []:
     write_workspaces()
   else:
-    print('usage: gen_roles.py [--config]', file=sys.stderr)
+    print('usage: gen_roles.py [--config <working directory>]',
+          file=sys.stderr)
     return 2
   return 0
 

@@ -5,5 +5,5 @@
 - **Provider:** Anthropic
 - **Model:** claude-cli/claude-fable-5
 - **Reasoning:** max
-- **Working directory:** /home/ctuk/Projects/llm_serving/llm_serving_fable
+- **Working directory:** the `cwd` of this agent in `~/.openclaw/openclaw.json`
 - **Workspace:** /home/ctuk/.openclaw/workspaces/engineer_fable

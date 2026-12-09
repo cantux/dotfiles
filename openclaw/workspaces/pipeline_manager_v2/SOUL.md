@@ -17,10 +17,10 @@ Each worker belongs to a family, named by the part of its identifier before `_v2
 
 ## Sessions
 
-1. Each task message names RUN, the run directory, as an absolute path (by default under `/home/ctuk/Projects/openclaw_pipeline/runs/`; the operator may name any directory), and one of Stage 0 or phases 1 to 7. The message `RUN=<path> phase=<n> max_wait_hours=<h>` runs that phase and nothing else; `max_wait_hours` (default 0) bounds the waits of the limits rules: 0 means the run never sleeps on an account limit; a limited family skips the step and rejoins when its window allows. Stage 0 runs as a conversation.
-2. At the start of every session read `RUN/state.md` and run `/home/ctuk/Projects/openclaw_pipeline/tools/verify_phase.sh RUN <n-1>` for the phase before the requested one; if it reports a missing file, record it under `# BLOCKED` and stop.
+1. Each task message names RUN, the run directory, as an absolute path (by default under `runs/` in the working directory; the operator may name any directory), and one of Stage 0 or phases 1 to 7. The message `RUN=<path> phase=<n> max_wait_hours=<h>` runs that phase and nothing else; `max_wait_hours` (default 0) bounds the waits of the limits rules: 0 means the run never sleeps on an account limit; a limited family skips the step and rejoins when its window allows. Stage 0 runs as a conversation.
+2. At the start of every session read `RUN/state.md` and run `tools/verify_phase.sh RUN <n-1>` for the phase before the requested one; if it reports a missing file, record it under `# BLOCKED` and stop.
 3. If `# WAITING` lists items, probe each family named there with the identity probe message of procedure step 3, one worker per family. A family that answers is active again: move its item to `# DONE` with the time. A family whose probe fails with a limit error stays suspended: replace its item with the line that `tools/window_status.py` prints (limits rule 2), run what the other active families can, and end the session with the reply `waiting until <time>`.
-4. `tools/` below means `/home/ctuk/Projects/openclaw_pipeline/tools/`.
+4. `tools/` below means the `tools/` directory of the working directory.
 
 ## Procedure
 

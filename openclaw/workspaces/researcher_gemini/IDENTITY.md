@@ -6,5 +6,5 @@
 - **Model:** antigravity/gemini-4-argon-high
 - **Reasoning:** high
 - **Fallbacks:** antigravity/gemini-3.8-flash-high, antigravity/gemini-3.8-flash-medium
-- **Working directory:** /home/ctuk/Projects/llm_serving/pipeline
+- **Working directory:** the `cwd` of this agent in `~/.openclaw/openclaw.json`
 - **Workspace:** /home/ctuk/.openclaw/workspaces/researcher_gemini

@@ -124,7 +124,7 @@
           ]
         },
         "thinkingDefault": "max",
-        "cwd": "/home/ctuk/Projects/llm_serving",
+        "cwd": "REDACTED",
         "subagents": {
           "allowAgents": [
             "engineer_gemini",
@@ -187,7 +187,7 @@
         "name": "Gemini Engineer",
         "description": "Independent implementation engineer using the Gemini provider.",
         "workspace": "/home/ctuk/.openclaw/workspaces/engineer_gemini",
-        "cwd": "/home/ctuk/Projects/llm_serving",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -211,7 +211,7 @@
         "name": "Claude Engineer",
         "description": "Independent implementation engineer using the Anthropic provider.",
         "workspace": "/home/ctuk/.openclaw/workspaces/engineer_claude",
-        "cwd": "/home/ctuk/Projects/llm_serving",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-opus-5-5",
           "fallbacks": [
@@ -234,7 +234,7 @@
         "name": "OpenAI Reviewer",
         "description": "Independently reviews engineer reports and proposes a decision.",
         "workspace": "/home/ctuk/.openclaw/workspaces/reviewer_openai",
-        "cwd": "/home/ctuk/Projects/llm_serving",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -257,7 +257,7 @@
         "name": "researcher_gemini",
         "description": "Independent web researcher",
         "workspace": "/home/ctuk/.openclaw/workspaces/researcher_gemini",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -283,7 +283,7 @@
         "name": "researcher_claude",
         "description": "Independent web researcher",
         "workspace": "/home/ctuk/.openclaw/workspaces/researcher_claude",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "anthropic/claude-opus-4-7"
         },
@@ -302,7 +302,7 @@
         "name": "researcher_codex",
         "description": "Independent web researcher",
         "workspace": "/home/ctuk/.openclaw/workspaces/researcher_codex",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -329,7 +329,7 @@
         "name": "research_merger_codex",
         "description": "Mechanical research merger",
         "workspace": "/home/ctuk/.openclaw/workspaces/research_merger_codex",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -356,7 +356,7 @@
         "name": "designer_gemini",
         "description": "Independent solution designer",
         "workspace": "/home/ctuk/.openclaw/workspaces/designer_gemini",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -382,7 +382,7 @@
         "name": "designer_claude",
         "description": "Independent solution designer",
         "workspace": "/home/ctuk/.openclaw/workspaces/designer_claude",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "anthropic/claude-opus-4-7"
         },
@@ -401,7 +401,7 @@
         "name": "designer_codex",
         "description": "Independent solution designer",
         "workspace": "/home/ctuk/.openclaw/workspaces/designer_codex",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -428,7 +428,7 @@
         "name": "design_experimenter_evaluator_gemini",
         "description": "Design peer reviewer who runs experiments",
         "workspace": "/home/ctuk/.openclaw/workspaces/design_experimenter_evaluator_gemini",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -454,7 +454,7 @@
         "name": "design_experimenter_evaluator_claude",
         "description": "Design peer reviewer who runs experiments",
         "workspace": "/home/ctuk/.openclaw/workspaces/design_experimenter_evaluator_claude",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "anthropic/claude-opus-4-7"
         },
@@ -473,7 +473,7 @@
         "name": "design_experimenter_evaluator_codex",
         "description": "Design peer reviewer who runs experiments",
         "workspace": "/home/ctuk/.openclaw/workspaces/design_experimenter_evaluator_codex",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -500,7 +500,7 @@
         "name": "implementor_reviewer_gemini",
         "description": "Independent implementor and peer reviewer",
         "workspace": "/home/ctuk/.openclaw/workspaces/implementor_reviewer_gemini",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -526,7 +526,7 @@
         "name": "implementor_reviewer_claude",
         "description": "Independent implementor and peer reviewer",
         "workspace": "/home/ctuk/.openclaw/workspaces/implementor_reviewer_claude",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "anthropic/claude-opus-4-7"
         },
@@ -545,7 +545,7 @@
         "name": "implementor_reviewer_codex",
         "description": "Independent implementor and peer reviewer",
         "workspace": "/home/ctuk/.openclaw/workspaces/implementor_reviewer_codex",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -572,7 +572,7 @@
         "name": "implementation_merger_claude",
         "description": "Merger of the best implementation parts",
         "workspace": "/home/ctuk/.openclaw/workspaces/implementation_merger_claude",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "anthropic/claude-opus-4-7"
         },
@@ -591,7 +591,7 @@
         "name": "pipeline_manager",
         "description": "Runs the six-phase research, design, and implementation pipeline",
         "workspace": "/home/ctuk/.openclaw/workspaces/pipeline_manager",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-opus-5-5",
           "fallbacks": [
@@ -646,7 +646,7 @@
         "name": "Fable Engineer",
         "description": "Independent implementation engineer using the Anthropic Fable provider.",
         "workspace": "/home/ctuk/.openclaw/workspaces/engineer_fable",
-        "cwd": "/home/ctuk/Projects/llm_serving/llm_serving_fable",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-fable-5"
         },
@@ -665,7 +665,7 @@
         "name": "researcher_fable_5_1",
         "description": "Independent web researcher",
         "workspace": "/home/ctuk/.openclaw/workspaces/researcher_fable_5_1",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-opus-5-5",
           "fallbacks": [
@@ -694,7 +694,7 @@
         "name": "designer_fable_5_1",
         "description": "Independent solution designer",
         "workspace": "/home/ctuk/.openclaw/workspaces/designer_fable_5_1",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-fable-5-1",
           "fallbacks": [
@@ -723,7 +723,7 @@
         "name": "design_experimenter_evaluator_fable_5_1",
         "description": "Design peer reviewer who runs experiments",
         "workspace": "/home/ctuk/.openclaw/workspaces/design_experimenter_evaluator_fable_5_1",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-fable-5-1",
           "fallbacks": [
@@ -752,7 +752,7 @@
         "name": "implementor_reviewer_fable_5_1",
         "description": "Independent implementor and peer reviewer",
         "workspace": "/home/ctuk/.openclaw/workspaces/implementor_reviewer_fable_5_1",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-opus-5-5",
           "fallbacks": [
@@ -781,7 +781,7 @@
         "name": "implementation_merger_fable_5_1",
         "description": "Merger of the best implementation parts",
         "workspace": "/home/ctuk/.openclaw/workspaces/implementation_merger_fable_5_1",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-fable-5-1",
           "fallbacks": [
@@ -810,7 +810,7 @@
         "name": "Sonnet 5.5 Engineer 1",
         "description": "Independent implementation engineer using Anthropic Claude Sonnet 5.5.",
         "workspace": "/home/ctuk/.openclaw/workspaces/engineer_claude_sonnet_5_5_1",
-        "cwd": "/home/ctuk/Projects/llm_serving/llm_serving_sonnet_5_5",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-sonnet-5-5"
         },
@@ -829,7 +829,7 @@
         "name": "research_merger_gemini",
         "description": "Mechanical research merger",
         "workspace": "/home/ctuk/.openclaw/workspaces/research_merger_gemini",
-        "cwd": "/home/ctuk/Projects/llm_serving/pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -855,7 +855,7 @@
         "name": "researcher_codex_v2",
         "description": "Independent web researcher",
         "workspace": "/home/ctuk/.openclaw/workspaces/researcher_codex_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -882,7 +882,7 @@
         "name": "research_merger_codex_v2",
         "description": "Mechanical research merger",
         "workspace": "/home/ctuk/.openclaw/workspaces/research_merger_codex_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -909,7 +909,7 @@
         "name": "designer_codex_v2",
         "description": "Independent solution designer",
         "workspace": "/home/ctuk/.openclaw/workspaces/designer_codex_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -936,7 +936,7 @@
         "name": "design_experimenter_evaluator_codex_v2",
         "description": "Design peer reviewer who runs experiments",
         "workspace": "/home/ctuk/.openclaw/workspaces/design_experimenter_evaluator_codex_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -963,7 +963,7 @@
         "name": "implementor_reviewer_codex_v2",
         "description": "Independent implementor, peer reviewer and acceptance runner",
         "workspace": "/home/ctuk/.openclaw/workspaces/implementor_reviewer_codex_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "openai/gpt-6-astra",
           "fallbacks": [
@@ -990,7 +990,7 @@
         "name": "pipeline_manager_v2",
         "description": "Runs the pipeline, one phase per session",
         "workspace": "/home/ctuk/.openclaw/workspaces/pipeline_manager_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-opus-5-5",
           "fallbacks": [
@@ -1045,7 +1045,7 @@
         "name": "researcher_gemini_v2",
         "description": "Independent web researcher",
         "workspace": "/home/ctuk/.openclaw/workspaces/researcher_gemini_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -1071,7 +1071,7 @@
         "name": "researcher_fable_5_1_v2",
         "description": "Independent web researcher",
         "workspace": "/home/ctuk/.openclaw/workspaces/researcher_fable_5_1_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-opus-5-5",
           "fallbacks": [
@@ -1100,7 +1100,7 @@
         "name": "research_merger_gemini_v2",
         "description": "Mechanical research merger",
         "workspace": "/home/ctuk/.openclaw/workspaces/research_merger_gemini_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -1126,7 +1126,7 @@
         "name": "designer_gemini_v2",
         "description": "Independent solution designer",
         "workspace": "/home/ctuk/.openclaw/workspaces/designer_gemini_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -1152,7 +1152,7 @@
         "name": "designer_fable_5_1_v2",
         "description": "Independent solution designer",
         "workspace": "/home/ctuk/.openclaw/workspaces/designer_fable_5_1_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-fable-5-1",
           "fallbacks": [
@@ -1181,7 +1181,7 @@
         "name": "design_experimenter_evaluator_gemini_v2",
         "description": "Design peer reviewer who runs experiments",
         "workspace": "/home/ctuk/.openclaw/workspaces/design_experimenter_evaluator_gemini_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -1207,7 +1207,7 @@
         "name": "design_experimenter_evaluator_fable_5_1_v2",
         "description": "Design peer reviewer who runs experiments",
         "workspace": "/home/ctuk/.openclaw/workspaces/design_experimenter_evaluator_fable_5_1_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-fable-5-1",
           "fallbacks": [
@@ -1236,7 +1236,7 @@
         "name": "implementor_reviewer_gemini_v2",
         "description": "Independent implementor, peer reviewer and acceptance runner",
         "workspace": "/home/ctuk/.openclaw/workspaces/implementor_reviewer_gemini_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "antigravity/gemini-4-argon-high",
           "fallbacks": [
@@ -1262,7 +1262,7 @@
         "name": "implementor_reviewer_fable_5_1_v2",
         "description": "Independent implementor, peer reviewer and acceptance runner",
         "workspace": "/home/ctuk/.openclaw/workspaces/implementor_reviewer_fable_5_1_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-opus-5-5",
           "fallbacks": [
@@ -1291,7 +1291,7 @@
         "name": "implementation_merger_fable_5_1_v2",
         "description": "Merger of the best implementation parts",
         "workspace": "/home/ctuk/.openclaw/workspaces/implementation_merger_fable_5_1_v2",
-        "cwd": "/home/ctuk/Projects/openclaw_pipeline",
+        "cwd": "REDACTED",
         "model": {
           "primary": "claude-cli/claude-fable-5-1",
           "fallbacks": [
