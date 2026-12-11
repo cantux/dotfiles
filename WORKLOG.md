@@ -604,3 +604,7 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 ## 2026-12-11 — EFI System Partition: inventory
 
 1. The root listing accounts for every byte of the ESP: Dell BIOS recovery files 62.4 MB, other Dell files 2.6 MB, Windows 26.7 MB, CentOS 9.4 MB; no kernel image. `efi_system_partition/ARCH.md` §7 recommends removing four Windows CJK boot fonts (11.9 MB); the owner decides. Details: `efi_system_partition/WORKLOG.md`.
+
+## 2026-12-11 — EFI System Partition: space freed
+
+1. Option A: after a verified image backup of the ESP, the owner removed the four Windows CJK boot fonts (11,943,936 bytes in clusters). The ESP has 63,930,368 bytes free; fwupd requires 59,238,532. The BIOS update 1.40.0 remains. Details: `efi_system_partition/WORKLOG.md`.

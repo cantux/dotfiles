@@ -50,6 +50,7 @@
    ```
 
    The size equals 157,286,400 bytes (307,200 sectors of 512 bytes). `fsck.fat` reports 49,368/74,752 clusters and no error besides the dirty bit (ARCH F14).
+   `fsck.fat -n -l "$img" | grep -i -F _boot.ttf` lists the fonts inside the image. FAT stores the four CJK fonts under upper-case short names (`CHS_BOOT.TTF`), which the mount option `shortname=winnt` shows in lower case, so the search must ignore case.
 
 4. Restore one file: `sudo mount -o ro,loop ~/.local/share/efi_system_partition/2026-12-11_nvme0n1p1.img /mnt`, copy the file back below `/boot/efi`, `sudo umount /mnt`.
    Restore the partition: `sudo umount /boot/efi`, `sudo dd if=~/.local/share/efi_system_partition/2026-12-11_nvme0n1p1.img of=/dev/nvme0n1p1 bs=1M conv=fsync`, `sudo mount /boot/efi`.
