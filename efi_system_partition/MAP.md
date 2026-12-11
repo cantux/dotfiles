@@ -5,12 +5,12 @@
 | File | Role |
 |---|---|
 | README.md | entry point and status |
-| ARCH.md | terms, facts F1–F13, arithmetic, cause, risks, invariants |
+| ARCH.md | terms, facts F1–F21, arithmetic, cause, risks, invariants, options |
 | PLAN.md | goal, units 1–6, checks, states |
-| INSTR.md | read-only checks; the root inventory |
+| INSTR.md | read-only checks; root inventory; backup, removal, BIOS update |
 | WORKLOG.md | chronological record |
-| EVIDENCE_INSPIRATION_REFERENCE.md | sources E1–E8, inspirations |
-| logs/ | listings of the ESP made as root |
+| EVIDENCE_INSPIRATION_REFERENCE.md | sources E1–E13, inspirations |
+| logs/2026-12-11_esp_inventory.txt | root listing of the ESP and `fsck.fat -n` output |
 
 ## 2. Components and where they live
 

@@ -5,6 +5,6 @@ fwupd refuses to stage the Dell BIOS update 1.40.0. The EFI System Partition
 requires 59.2 MB. Kernel images live on `/boot`, not on the ESP.
 ARCH.md §4 states the cause.
 
-Status (2026-12-11): the diagnosis without root is done. The next step needs
-one read-only `sudo` command from the owner (INSTR.md §2). Nothing on the ESP
-has changed.
+Status (2026-12-11): the diagnosis and the inventory are done. ARCH.md §7
+lists the removal options; the owner chooses one (PLAN.md unit 3). Nothing on
+the ESP has changed.
