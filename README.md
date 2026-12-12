@@ -125,6 +125,14 @@ L009UiGS-2HaxD-IN, cabled to the USB Ethernet adapter `enp115s0u2u1u3`.
 Reinstall it with `./mikrotik/mikrotik.sh fetch`, then
 `./mikrotik/mikrotik.sh netinstall`; see `mikrotik/README.md`.
 
+## Dell XPS 17 9700: tray icons (AppIndicator)
+
+Branch `centos_xps_9700` installs the GNOME Shell extension "AppIndicator and
+KStatusNotifierItem Support" from EPEL, so that status icons, Steam's among
+them, appear in the top bar; GNOME Shell 49 shows none without it. Install once
+with `./appindicator/install.sh` (needs `sudo`), then log out and in; see
+`appindicator/README.md`.
+
 ## Heroic Games Launcher
 
 Runs as the Flathub Flatpak `com.heroicgameslauncher.hgl` in user scope;

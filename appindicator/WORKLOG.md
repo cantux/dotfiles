@@ -52,3 +52,7 @@
     the UUID. The running Shell has not loaded the extension: `gnome-extensions
     info` reports it as nonexistent, and the session bus has no owner for
     `org.kde.StatusNotifierWatcher`.
+11. Unit 3: `MAP.md`, `ARCH.md`, `INSTR.md`, `EVIDENCE_INSPIRATION_REFERENCE.md`,
+    the closing pointer line of `README.md`, and the root `README.md` section
+    "Dell XPS 17 9700: tray icons (AppIndicator)". Check: all 11 paths that
+    `MAP.md` names exist, and the root section heading occurs once.

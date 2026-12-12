@@ -17,3 +17,6 @@ and in.
 Check: `gnome-extensions info appindicatorsupport@rgcjonas.gmail.com` prints
 `State: ACTIVE`.
 Remove: `install.sh --undo`.
+
+INSTR.md lists the checks, the test and the debugging steps; ARCH.md describes
+the design.
