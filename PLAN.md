@@ -15,6 +15,6 @@ that status icons appear in the top bar.
 | # | Unit | Check that shows it done | State |
 |---|---|---|---|
 | 1 | `appindicator/install.sh` (install, enable, `--undo`) with `README.md` and `WORKLOG.md` | `bash -n appindicator/install.sh` passes | done |
-| 2 | Package installed and extension enabled | `rpm -q gnome-shell-extension-appindicator` prints `gnome-shell-extension-appindicator-61-1.el10_2.noarch`; `gsettings get org.gnome.shell enabled-extensions` lists `appindicatorsupport@rgcjonas.gmail.com` | open |
+| 2 | Package installed and extension enabled | `rpm -q gnome-shell-extension-appindicator` prints `gnome-shell-extension-appindicator-61-1.el10_2.noarch`; `gsettings get org.gnome.shell enabled-extensions` lists `appindicatorsupport@rgcjonas.gmail.com` | done |
 | 3 | `MAP.md`, `ARCH.md`, `INSTR.md`, `EVIDENCE_INSPIRATION_REFERENCE.md`; root `README.md` section and `WORKLOG.md` entry | Every path that `appindicator/MAP.md` names exists | open |
 | 4 | Extension active after the owner logs out and in | `gnome-extensions info appindicatorsupport@rgcjonas.gmail.com` prints `State: ACTIVE`; `org.kde.StatusNotifierWatcher` has an owner on the session bus; a hidden Steam shows its icon in the top bar | open |

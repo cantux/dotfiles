@@ -32,3 +32,23 @@
    the need comes from Steam on this machine.
 7. Unit 1: `install.sh` (install, enable, `--undo`) and `README.md`. Check:
    `bash -n install.sh` passes.
+8. Unit 2. `sudo` requires a password, and this session has no terminal, so
+   `pkexec dnf install -y gnome-shell-extension-appindicator` ran through the
+   GNOME polkit dialog. dnf installed the extension 61-1.el10_2 together with
+   `libappindicator-gtk3` 12.10.1-7.el10_0 and `libdbusmenu` plus
+   `libdbusmenu-gtk3` 16.04.0-32.el10.
+9. `gnome-extensions enable` failed with exit status 2: "Extension
+   “appindicatorsupport@rgcjonas.gmail.com” does not exist". The tool asks the
+   running GNOME Shell, and `gnome-extensions info` gave the same answer before
+   and after the call. Change: `install.sh` now appends the UUID to the
+   GSettings key `org.gnome.shell enabled-extensions` itself, and `--undo`
+   removes it from there. New `test_install.sh` runs `install.sh` against stub
+   `gsettings`, `rpm` and `sudo` commands: 8 of 8 list cases pass (3 install,
+   5 undo).
+10. `install.sh` found the package present, skipped dnf, and set the key to
+    `['background-logo@fedorahosted.org', 'appindicatorsupport@rgcjonas.gmail.com']`.
+    Check: `rpm -q` prints
+    `gnome-shell-extension-appindicator-61-1.el10_2.noarch`, and the key lists
+    the UUID. The running Shell has not loaded the extension: `gnome-extensions
+    info` reports it as nonexistent, and the session bus has no owner for
+    `org.kde.StatusNotifierWatcher`.
