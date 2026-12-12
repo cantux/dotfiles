@@ -2,16 +2,19 @@
 
 ## Goal
 
-Every machine holds the four general settings that only `master` and `mac`
-held: no Claude Code attribution in commits and pull requests, an auto-compact
-window of 1,000,000 tokens, `ctrl+e` on the footer, and syntax folding in vim.
-The agent prompt drops its rule against AI attribution, because the
-`attribution` setting enforces that rule for Claude Code.
+Steam's window close button hides the Steam client and leaves it running.
+GNOME Shell 49.10 on this machine runs no tray host: no program owns
+`org.kde.StatusNotifierWatcher` on the session bus, so the hidden client shows
+no icon. Install and enable the GNOME Shell extension "AppIndicator and
+KStatusNotifierItem Support" from EPEL (`gnome-shell-extension-appindicator`
+61-1.el10_2), tracked on branch `centos_xps_9700` under `appindicator/`, so
+that status icons appear in the top bar.
 
 ## Units
 
 | # | Unit | Check that shows it done | State |
 |---|---|---|---|
-| 1 | The four settings, committed on `centos` | `.claude/settings.json` and `.claude/keybindings.json` equal those of `master`; the `.vimrc` hunk equals the fold hunk of `1c79aeb`; both JSON files parse | done |
-| 2 | Rule 0 of "Git & GitHub" out of `.claude/CLAUDE.md`, committed on `centos` | The diff removes that line only; no line of the prompt mentions attribution | done |
-| 3 | `centos_xps_9700` and `master` merge `centos`, `mac` merges `master`, the four branches reach GitHub, and `./sync.sh` runs on the mac | Only `WORKLOG.md` conflicts, on `centos_xps_9700`, and its resolution keeps both appended blocks in date order; the merge changes no path that `centos` left unchanged; each remote tip equals its local tip; `cmp` of every deployed file succeeds | done |
+| 1 | `appindicator/install.sh` (install, enable, `--undo`) with `README.md` and `WORKLOG.md` | `bash -n appindicator/install.sh` passes | done |
+| 2 | Package installed and extension enabled | `rpm -q gnome-shell-extension-appindicator` prints `gnome-shell-extension-appindicator-61-1.el10_2.noarch`; `gsettings get org.gnome.shell enabled-extensions` lists `appindicatorsupport@rgcjonas.gmail.com` | open |
+| 3 | `MAP.md`, `ARCH.md`, `INSTR.md`, `EVIDENCE_INSPIRATION_REFERENCE.md`; root `README.md` section and `WORKLOG.md` entry | Every path that `appindicator/MAP.md` names exists | open |
+| 4 | Extension active after the owner logs out and in | `gnome-extensions info appindicatorsupport@rgcjonas.gmail.com` prints `State: ACTIVE`; `org.kde.StatusNotifierWatcher` has an owner on the session bus; a hidden Steam shows its icon in the top bar | open |

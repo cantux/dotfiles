@@ -608,3 +608,7 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 ## 2026-12-11 — EFI System Partition: space freed
 
 1. Option A: after a verified image backup of the ESP, the owner removed the four Windows CJK boot fonts (11,943,936 bytes in clusters). The ESP has 63,930,368 bytes free; fwupd requires 59,238,532. The BIOS update 1.40.0 remains. Details: `efi_system_partition/WORKLOG.md`.
+
+## 2026-12-11 — AppIndicator: tray icons for GNOME Shell
+
+1. New topic `appindicator/`. Steam's window close button hides the Steam client and leaves it running, and GNOME Shell 49.10 here runs no tray host, so the hidden client shows nothing on screen. `appindicator/install.sh` installs the EPEL package `gnome-shell-extension-appindicator` 61-1.el10_2 and enables the extension. Placement: branch `centos_xps_9700`, because the need comes from Steam on this machine. Nothing deploys into `$HOME`, so `sync.sh` is unchanged. Details: `appindicator/WORKLOG.md`.
