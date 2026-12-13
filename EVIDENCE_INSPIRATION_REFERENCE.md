@@ -552,3 +552,20 @@ workflow described in Andrii Nakryiko, "BPF Portability and CO-RE"
 
 - Verified `~/.vimrc` equality against `.vimrc` with `cmp -s` after `./sync.sh`.
 - Verified active Vim state with `TERM=xterm-256color vim -N -es -u ~/.vimrc --cmd 'set t_Co=256'` reading `&colorcolumn` and `synIDattr(hlID("ColorColumn"), ...)`.
+
+## 2026-12-13 — tmux copy-mode viewer of the current pane
+
+### Primary sources
+
+- tmux(1) of the installed `tmux next-3.4`, `copy-mode [-eHMqu] [-s src-pane] [-t target-pane]`: "-s copies from src-pane instead of target-pane."
+- tmux(1), copy-mode commands: "refresh-from-pane (vi: r) (emacs: r) Refresh the content from the pane."
+- tmux(1), `new-session`: "If -t is given, it specifies a session group. Sessions in the same group share the same set of windows"; "The current and previous window and any session options remain independent".
+- tmux(1), TARGETS: "{last} ! The last (previously active) pane".
+- tmux(1), FORMATS: "pane_in_mode 1 if pane is in a mode"; comparisons of the form `#{==:#{host},myhost}`.
+- tmux(1), `set-hook [-agpRuw] [-t target-pane] hook-name command`: "The flags are the same as for set-option."
+- Installed defaults, `tmux -f /dev/null list-keys -T copy-mode-vi`: `WheelUpPane select-pane \; send-keys -X -N 5 scroll-up`, `r send-keys -X refresh-from-pane`.
+
+### Method
+
+- A private server (`tmux -L <socket> -f /dev/null`) with one client attached through `script(1)`; keys written to the client's terminal; `assume-paste-time 0`, because keys written in one burst count as a paste and skip key bindings; state read through the formats `pane_active`, `pane_in_mode`, `pane_mode`, `scroll_position` and `copy_cursor_line`.
+- Parse check: `tmux -L <socket> -f /dev/null start-server \; source-file -n .tmux.conf` prints nothing; a copy with an invalid flag prints the error, and the exit status is 0 in both cases.
