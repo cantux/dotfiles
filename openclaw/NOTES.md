@@ -12,7 +12,7 @@
 1. `~/.openclaw/state/` — auth profiles and session stores (secrets and live data).
 2. `~/.openclaw/extensions/` — third-party plugin code. Reinstall: `openclaw plugins install clawhub:@claw0gang/antigravity --accept-capabilities` (v0.3.3 at adoption; npm integrity recorded by `openclaw plugins inspect antigravity`).
 3. `~/.openclaw/workspaces/*/AGENTS.md`, `USER.md`, `DREAMS.md` and `memory/` — the baseline section of every `AGENTS.md` regenerates from `bin/sync-openclaw-baseline` (hooked into `sync.sh`); `USER.md` is the unfilled stock template; `DREAMS.md` and `memory/` are written by OpenClaw at run time. Four run artifacts of 2026-10-16 and 17 (`orchestrator/state.md`, `engineer_gemini/coordination-report-v4.md`, `engineer_claude/coordination-report-v4.md`, `reviewer_openai/review-v4.md`) also lie in the workspaces.
-4. `~/.openclaw/workspace/` — the workspace of the `main` agent, a git repository of its own.
+4. `~/.openclaw/workspace/` — the workspace of the `main` agent, a git repository of its own. `bin/sync-openclaw-baseline` embeds the baseline section in its `AGENTS.md`, as in every workspace of item 3.
 
 ## Sync direction
 
