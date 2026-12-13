@@ -1,4 +1,4 @@
-# SOUL.md — Engineer Claude Sonnet 5.5 (1)
+# SOUL.md — Engineer Claude Sonnet
 
 ## Function
 

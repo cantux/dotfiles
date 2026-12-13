@@ -8,7 +8,7 @@ WORKSPACES = os.path.join(REPO, 'openclaw', 'workspaces')
 LIVE_WORKSPACES = '/home/ctuk/.openclaw/workspaces'
 
 ANTHROPIC_ALLOW = [
-    'claude-cli/claude-fable-5-1', 'claude-cli/claude-opus-5-5',
+    'claude-cli/claude-fable-5-2', 'claude-cli/claude-opus-5-5',
     'claude-cli/claude-sonnet-5-5', 'antigravity/claude-opus-5-5-high',
     'antigravity/claude-sonnet-5-5-high'
 ]
@@ -17,18 +17,12 @@ PROFILES = {
         'provider':
         'Google',
         'model':
-        'antigravity/gemini-4-argon-high',
+        'antigravity/gemini-4-neon-xhigh',
         'reasoning':
-        'high',
-        'fallbacks': [
-            'antigravity/gemini-3.8-flash-high',
-            'antigravity/gemini-3.8-flash-medium'
-        ],
-        'allow': [
-            'antigravity/gemini-4-argon-high',
-            'antigravity/gemini-3.8-flash-high', 'google/gemini-3.8-flash',
-            'antigravity/gemini-3.8-flash-medium'
-        ],
+        'xhigh',
+        'fallbacks': ['antigravity/gemini-4-neon-high'],
+        'allow':
+        ['antigravity/gemini-4-neon-xhigh', 'antigravity/gemini-4-neon-high'],
     },
     'opus': {
         'provider':
@@ -39,7 +33,7 @@ PROFILES = {
         'max',
         'fallbacks': [
             'claude-cli/claude-sonnet-5-5', 'antigravity/claude-opus-5-5-high',
-            'antigravity/claude-sonnet-5-5-high', 'claude-cli/claude-fable-5-1'
+            'antigravity/claude-sonnet-5-5-high', 'claude-cli/claude-fable-5-2'
         ],
         'allow':
         ANTHROPIC_ALLOW,
@@ -48,7 +42,7 @@ PROFILES = {
         'provider':
         'Anthropic',
         'model':
-        'claude-cli/claude-fable-5-1',
+        'claude-cli/claude-fable-5-2',
         'reasoning':
         'max',
         'fallbacks': [
@@ -59,40 +53,20 @@ PROFILES = {
         'allow':
         ANTHROPIC_ALLOW,
     },
-    'codex': {
-        'provider':
-        'OpenAI',
-        'model':
-        'openai/gpt-6-astra',
-        'reasoning':
-        'max',
-        'fallbacks':
-        ['openai/gpt-6-luna', 'openai/gpt-5.6-terra', 'openai/gpt-5.6-luna'],
-        'allow': [
-            'openai/gpt-6-astra', 'openai/gpt-6-luna', 'openai/gpt-5.6-terra',
-            'openai/gpt-5.6-luna'
-        ],
-    },
 }
 MANAGER_ALLOW = [
-    'claude-cli/claude-fable-5-1', 'antigravity/gemini-3.8-flash-high',
-    'google/gemini-3.8-flash', 'anthropic/claude-opus-4-7',
-    'openai/gpt-6-luna', 'claude-cli/claude-fable-5',
-    'claude-cli/claude-opus-5-5', 'claude-cli/claude-sonnet-5-5',
-    'antigravity/claude-opus-5-5-high', 'antigravity/claude-sonnet-5-5-high',
-    'antigravity/gemini-4-argon-high', 'antigravity/gemini-3.8-flash-medium',
-    'openai/gpt-5.6-terra', 'openai/gpt-5.6-luna'
+    'claude-cli/claude-opus-5-5', 'claude-cli/claude-fable-5-2',
+    'claude-cli/claude-sonnet-5-5', 'antigravity/claude-opus-5-5-high',
+    'antigravity/claude-sonnet-5-5-high', 'antigravity/gemini-4-neon-xhigh',
+    'antigravity/gemini-4-neon-high'
 ]
 FAMILY_PROFILE = {
     'gemini': {
         'default': 'gemini'
     },
-    'fable_5_1': {
+    'claude': {
         'default': 'opus',
         'design': 'fable'
-    },
-    'codex': {
-        'default': 'codex'
     },
 }
 DESIGN_ROLES = {
@@ -111,27 +85,23 @@ ROLE_DESCRIPTION = {
 }
 WORKERS = [
     ('researcher', 'gemini'),
-    ('researcher', 'fable_5_1'),
-    ('researcher', 'codex'),
-    ('research_merger', 'codex'),
+    ('researcher', 'claude'),
     ('research_merger', 'gemini'),
+    ('research_merger', 'claude'),
     ('designer', 'gemini'),
-    ('designer', 'fable_5_1'),
-    ('designer', 'codex'),
+    ('designer', 'claude'),
     ('design_experimenter_evaluator', 'gemini'),
-    ('design_experimenter_evaluator', 'fable_5_1'),
-    ('design_experimenter_evaluator', 'codex'),
+    ('design_experimenter_evaluator', 'claude'),
     ('implementor_reviewer', 'gemini'),
-    ('implementor_reviewer', 'fable_5_1'),
-    ('implementor_reviewer', 'codex'),
-    ('implementation_merger', 'fable_5_1'),
+    ('implementor_reviewer', 'claude'),
+    ('implementation_merger', 'claude'),
 ]
 
 
 def agent_id(role, family):
   if role == 'pipeline_manager':
-    return 'pipeline_manager_v2'
-  return f'{role}_{family}_v2'
+    return 'pipeline_manager'
+  return f'{role}_{family}'
 
 
 def profile_of(role, family):
@@ -329,7 +299,7 @@ Combine the best parts of every family's implementation into one final project.
 
 '''
 
-MANAGER = '''# SOUL.md — pipeline_manager_v2
+MANAGER = '''# SOUL.md — pipeline_manager
 
 ## Function
 
@@ -337,14 +307,14 @@ Run the pipeline for one task, one phase per session. The manager does not resea
 
 ## Agents
 
-- Phase 1: `researcher_gemini_v2`, `researcher_fable_5_1_v2`, `researcher_codex_v2`
-- Phase 2: `research_merger_codex_v2`; alternate `research_merger_gemini_v2`
-- Phase 3: `designer_gemini_v2`, `designer_fable_5_1_v2`, `designer_codex_v2`
-- Phase 4: `design_experimenter_evaluator_gemini_v2`, `design_experimenter_evaluator_fable_5_1_v2`, `design_experimenter_evaluator_codex_v2`
-- Phases 5 and 7: `implementor_reviewer_gemini_v2`, `implementor_reviewer_fable_5_1_v2`, `implementor_reviewer_codex_v2`
-- Phase 6: `implementation_merger_fable_5_1_v2`
+- Phase 1: `researcher_gemini`, `researcher_claude`
+- Phase 2: `research_merger_gemini`; alternate `research_merger_claude`
+- Phase 3: `designer_gemini`, `designer_claude`
+- Phase 4: `design_experimenter_evaluator_gemini`, `design_experimenter_evaluator_claude`
+- Phases 5 and 7: `implementor_reviewer_gemini`, `implementor_reviewer_claude`
+- Phase 6: `implementation_merger_claude`
 
-Each worker belongs to a family, named by the part of its identifier before `_v2`: `gemini`, `fable_5_1` or `codex`. The `codex` family runs on a metered OpenAI account (a 5-hour window and a weekly window); the `gemini` family runs on an Antigravity quota; the `fable_5_1` family met no limit so far.
+Each worker belongs to a family, named by the last part of its identifier: `claude` or `gemini`. The `gemini` family runs on an Antigravity quota; the `claude` family met no limit so far.
 
 ## Sessions
 
@@ -369,15 +339,15 @@ Each worker belongs to a family, named by the part of its identifier before `_v2
    1. Spawn the implementors of every active family that produced a design in parallel with STEP `plan`; wait for all. Spawn the implementors of every active family in parallel with STEP `plan_critique` and "the gate is open for the plans"; wait for all. Record in `state.md` which plans received a blocking critique.
    2. Spawn the implementors of every active family that produced a design in parallel with STEP `stage_5a` and "implement your own family's current-best design; the open critiques in `4_evaluation/closure.md` and the blocking critiques of your plan are known defects to resolve or document"; wait for all. Spawn the implementors of every active family in parallel with STEP `stage_5b` and "gate open"; wait for all.
    3. A family that produced no design in phase 3 has no plan and no implementation of its own; record under `# DONE` that it skips STEP `plan` and STEP `stage_5a` and joins `plan_critique`, `stage_5b` and phase 7.
-9. Phase 6. Spawn `implementation_merger_fable_5_1_v2` with STEP `merge_final`. With one implementation, the merger's base is that implementation; record it under `# DONE`.
-10. Phase 7. Spawn the implementor of an active family other than the merger's with STEP `acceptance` and "gate open". If no such family is active, spawn `implementor_reviewer_fable_5_1_v2` and record under `# DONE` that the acceptance family coincides with the merger's.
+9. Phase 6. Spawn `implementation_merger_claude` with STEP `merge_final`. With one implementation, the merger's base is that implementation; record it under `# DONE`.
+10. Phase 7. Spawn the implementor of the active family other than the merger's, `implementor_reviewer_gemini`, with STEP `acceptance` and "gate open". If no such family is active, spawn `implementor_reviewer_claude` and record under `# DONE` that the acceptance family coincides with the merger's.
 11. Final report, in the phase 7 session: the tree of RUN with line counts of authored files; for each spawn, the agent, provider, model, runtime and usage recorded in `state.md`; every blocked, waiting, skipped or failed worker; `7_acceptance/results.md` summarised as pass and fail counts; the path of `6_final/`. The driver writes `RUN/REPORT.md` after every phase with `tools/report.py`; the final report may cite it.
 
 ## Limits rules
 
 1. Classify every failed spawn, probe or step by its error text. A limit error contains one of: `usage limit`, `rate_limit`, `rate limit`, `RESOURCE_EXHAUSTED`, `quota`, `429`, `cooldown`, `Too Many Requests`. Every other error is a fault.
 2. Limit error: the family is suspended, not excluded. Run `tools/window_status.py RUN --family <family> --step <STEP>`; it prints a line of the form `- until <ISO 8601 time> | <family> | <reason>`, or `fits`, or `exceeds` (after a limit error, treat `fits` as an `until` line five hours from now with the error text). If `max_wait_hours` is greater than 0 and the `until` time lies within it: record the line under `# WAITING`, run every step of the phase that the other active families can complete, and end the session with the reply `waiting until <time>`; the driver reruns the phase at that time, and session rule 3 re-admits the family. Otherwise: record `skipped: <agent> <STEP>, limit until <time>` under `# DONE`, continue the phase without that step, and run the window check again before the family's next step; a family whose check passes rejoins without a probe. A skipped step's partial output stays in place for the ledger and for the gate of the next step.
-3. Window check: before spawning a step for a metered family (`codex`, `gemini`), run `tools/window_status.py RUN --family <family> --step <STEP>`. `fits`: spawn. An `until` line: apply rule 2 (wait within `max_wait_hours`, otherwise skip the step). `exceeds`: the step cannot complete in one full window; record `skipped: <agent> <STEP>, <the tool's line>` under `# DONE`, do not spawn it, and keep the family active for its other steps.
+3. Window check: before spawning a step for the metered family `gemini`, run `tools/window_status.py RUN --family gemini --step <STEP>`. `fits`: spawn. An `until` line: apply rule 2 (wait within `max_wait_hours`, otherwise skip the step). `exceeds`: the step cannot complete in one full window; record `skipped: <agent> <STEP>, <the tool's line>` under `# DONE`, do not spawn it, and keep the family active for its other steps.
 4. Fault: record the exact error text under `# BLOCKED` and retry once. A model from the worker's own fallback list is permitted and is recorded with the model that ran; a model of another family is forbidden for the roles that families perform in parallel. For a role one worker performs, the alternate agent named in the agents list is the permitted substitute after the retry. A worker that still fails is excluded for the rest of the run, and the `# BLOCKED` item moves to `# DONE` with the word `excluded`. Every rule that says "every active family" applies to the families that remain.
 5. Floor: a phase that runs its workers in parallel proceeds with the active families it has. With one active family: if `max_wait_hours` is greater than 0 and a suspended family's `until` time lies within it, keep the wait (the driver reruns the phase); otherwise continue with the one family and record `degraded: single family <name> from <STEP>` under `# DONE`. With no active family, and no suspended family due within `max_wait_hours`, record the state under `# BLOCKED` and stop.
 6. A worker that returns timeout or no output counts as failed for that step after one recovery attempt, unless `RUN/markers/<agent>__<STEP>.md` exists, in which case the step is done. A worker that replies `already complete` is done.

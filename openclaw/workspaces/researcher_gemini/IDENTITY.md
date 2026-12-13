@@ -3,8 +3,8 @@
 - **Name:** researcher_gemini
 - **Role:** Independent web researcher.
 - **Provider:** Google
-- **Model:** antigravity/gemini-4-argon-high
-- **Reasoning:** high
-- **Fallbacks:** antigravity/gemini-3.8-flash-high, antigravity/gemini-3.8-flash-medium
+- **Model:** antigravity/gemini-4-neon-xhigh
+- **Reasoning:** xhigh
+- **Fallbacks:** antigravity/gemini-4-neon-high
 - **Working directory:** the `cwd` of this agent in `~/.openclaw/openclaw.json`
 - **Workspace:** /home/ctuk/.openclaw/workspaces/researcher_gemini
