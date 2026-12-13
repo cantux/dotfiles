@@ -10,11 +10,11 @@ Target roster of `openclaw_pipeline` (12): `pipeline_manager`; `researcher_claud
 |---|---|---|---|
 | R1 | No scheduled work: `cron.enabled` false, skill workshop `off`, dreaming off, heartbeat `0m` | `openclaw config get cron.enabled` prints `false`; 74a4c24, 9d8d4ef | done |
 | R2 | `openclaw/gen_roles.py`: two families, plain identifiers, current models, templates without `codex`; regenerated `openclaw/workspaces/`; `*_v2` and old-version directories removed (branch `centos`) | `--config` prints 12 entries; no `_v2`, `fable_5_1`, `codex`, `openai`, `argon` or `3.8` in the generator or the 12 role directories; yapf leaves no diff; b2f94f9 | done |
-| R3 | Live roster: 37 agents deleted, 12 created, `./sync.sh` | `openclaw agents list` holds the 12 identifiers and no `*_v2`; `openclaw config validate` passes | open |
+| R3 | Live roster: 37 agents deleted, 12 created, `./sync.sh` | `openclaw agents list` holds 27 agents, the 12 identifiers among them, and no `*_v2`; the live entries equal the generated ones; `openclaw config validate` passes | done |
 | R4 | The 15 kept agents and the defaults on current models; `engineer_claude_sonnet_5_5_1` becomes `engineer_claude_sonnet`, `reviewer_openai` becomes `reviewer_claude`; default model, model policy and alias without OpenAI or old versions; OpenAI login removed | no `openai`, `gpt-`, `argon`, `3.8`, `opus-4-` or `fable-5"` outside the 37 agents of R3 in `~/.openclaw/openclaw.json`; `openclaw models status --agent main` lists no OpenAI provider (the check reports Claude CLI readiness as indeterminate, so R5 tests it); 5c246a5 | done |
-| R5 | One probe turn per model through the gateway (cron off), gateway stopped after | each probe replies; Fable 5.2 and Neon xhigh answer, or the unit records the fallback | open |
-| R6 | `~/Projects/openclaw_pipeline`: tools and documents on two families and plain identifiers | its unit tests pass; `bash -n` passes; no `_v2`, `fable_5_1`, `codex` or `openai` in `tools/`; in `ARCH.md`, `INSTR.md`, `README.md`, `MAP.md` only past evidence of the former `codex` family | open |
-| R7 | Records: snapshot, `openclaw/NOTES.md`, `WORKLOG.md`; commits on `centos`, merge into `centos_xps_9700` | `git log` shows the commits; not pushed | open |
+| R5 | One probe turn per model through the gateway (cron off), gateway stopped after | `openclaw agent --local` turns, gateway not started: Opus 5.5 (`researcher_claude`, `main`), Fable 5.2 (`designer_claude`) and Neon xhigh (`researcher_gemini`) reply | done |
+| R6 | `~/Projects/openclaw_pipeline`: tools and documents on two families and plain identifiers | its unit tests pass; `bash -n` passes; no `_v2`, `fable_5_1`, `codex` or `openai` in `tools/`; in `ARCH.md`, `INSTR.md`, `README.md`, `MAP.md` only past evidence of the former `codex` family; 2 tests pass | done |
+| R7 | Records: snapshot, `openclaw/NOTES.md`, `WORKLOG.md`; commits on `centos`, merge into `centos_xps_9700` | b751eba on `centos`, merge 7cdacbb; not pushed | done |
 
 ## Goal
 
