@@ -1,4 +1,4 @@
-# SOUL.md — Reviewer OpenAI
+# SOUL.md — Reviewer Claude
 
 ## Function
 

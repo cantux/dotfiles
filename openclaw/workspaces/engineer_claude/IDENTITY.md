@@ -5,6 +5,6 @@
 - **Provider:** Anthropic
 - **Model:** claude-cli/claude-opus-5-5
 - **Reasoning:** max
-- **Fallbacks:** anthropic/claude-opus-4-7
+- **Fallbacks:** claude-cli/claude-fable-5-2
 - **Working directory:** the `cwd` of this agent in `~/.openclaw/openclaw.json`
 - **Workspace:** /home/ctuk/.openclaw/workspaces/engineer_claude

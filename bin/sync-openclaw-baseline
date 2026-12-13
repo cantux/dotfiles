@@ -3,6 +3,7 @@ set -euo pipefail
 
 SRC="$HOME/.claude/CLAUDE.md"
 WS_ROOT="$HOME/.openclaw/workspaces"
+MAIN_WS="$HOME/.openclaw/workspace"
 BEGIN='<!-- baseline:begin -->'
 END='<!-- baseline:end -->'
 
@@ -10,7 +11,8 @@ END='<!-- baseline:end -->'
 [[ -d "$WS_ROOT" ]] || { echo "sync-openclaw-baseline: no $WS_ROOT, nothing to do"; exit 0; }
 
 count=0
-for ws in "$WS_ROOT"/*/; do
+for ws in "$WS_ROOT"/*/ "$MAIN_WS"/; do
+  [[ -d "$ws" ]] || continue
   agents_file="${ws}AGENTS.md"
   tmp="$(mktemp)"
   if [[ -f "$agents_file" ]]; then

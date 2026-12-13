@@ -1,10 +1,10 @@
 # IDENTITY.md
 
 - **Name:** implementor_reviewer_gemini
-- **Role:** Independent implementor and peer reviewer.
+- **Role:** Independent implementor, peer reviewer and acceptance runner.
 - **Provider:** Google
-- **Model:** antigravity/gemini-4-argon-high
-- **Reasoning:** high
-- **Fallbacks:** antigravity/gemini-3.8-flash-high, antigravity/gemini-3.8-flash-medium
+- **Model:** antigravity/gemini-4-neon-xhigh
+- **Reasoning:** xhigh
+- **Fallbacks:** antigravity/gemini-4-neon-high
 - **Working directory:** the `cwd` of this agent in `~/.openclaw/openclaw.json`
 - **Workspace:** /home/ctuk/.openclaw/workspaces/implementor_reviewer_gemini

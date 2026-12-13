@@ -3,8 +3,8 @@
 - **Name:** Engineer Gemini
 - **Role:** Independent implementation engineer.
 - **Provider:** Google
-- **Model:** antigravity/gemini-4-argon-high
+- **Model:** antigravity/gemini-4-neon-xhigh
 - **Reasoning:** max
-- **Fallbacks:** antigravity/gemini-3.8-flash-high
+- **Fallbacks:** antigravity/gemini-4-neon-high
 - **Working directory:** the `cwd` of this agent in `~/.openclaw/openclaw.json`
 - **Workspace:** /home/ctuk/.openclaw/workspaces/engineer_gemini

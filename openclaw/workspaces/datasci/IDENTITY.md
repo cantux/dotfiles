@@ -6,4 +6,4 @@
 - **Emoji:** none
 - **Avatar:** —
 - **Role on team:** Owns ML and statistics. Reviews every metric, model, experiment. Sizes the team's risks.
-- **Model:** anthropic/claude-opus-4-7 (1M context, max thinking effort)
+- **Model:** claude-cli/claude-opus-5-5 (1M context, max thinking effort)

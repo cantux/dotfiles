@@ -6,4 +6,4 @@
 - **Emoji:** none
 - **Avatar:** —
 - **Role on team:** Codes and reviews. Finds the missing check, the silent failure, the unspoken assumption.
-- **Model:** antigravity/gemini-4-argon-high (highest Antigravity effort)
+- **Model:** antigravity/gemini-4-neon-xhigh (highest Antigravity effort)
