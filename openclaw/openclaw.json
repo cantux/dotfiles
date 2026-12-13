@@ -88,7 +88,8 @@
         "agentId": "main"
       },
       "heartbeat": {
-        "agentId": "main"
+        "agentId": "main",
+        "every": "0m"
       },
       "compaction": {
         "memoryFlush": {
@@ -1344,6 +1345,13 @@
           "project": "749a726c-e771-4b76-a646-3e0171617650",
           "printTimeout": "4h"
         }
+      },
+      "memory-core": {
+        "config": {
+          "dreaming": {
+            "enabled": false
+          }
+        }
       }
     }
   },
@@ -1442,7 +1450,7 @@
     },
     "workshop": {
       "autonomous": {
-        "mode": "propose"
+        "mode": "off"
       }
     }
   },
@@ -1460,5 +1468,8 @@
     "sessions": {
       "visibility": "all"
     }
+  },
+  "cron": {
+    "enabled": false
   }
 }
