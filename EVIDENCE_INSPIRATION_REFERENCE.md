@@ -537,3 +537,18 @@ workflow described in Andrii Nakryiko, "BPF Portability and CO-RE"
 - Origin of each setting: `git log -S<string> --all`, then `git merge-base --is-ancestor` of each hit against `centos`.
 - Folding cost: `vim -N -u NONE -i NONE --not-a-term -c 'syntax on' -c 'set ft=c'` on a generated header of struct definitions (3,000,034 bytes, 247,275 lines), timed with `/usr/bin/time -p`, once with `foldmethod=manual` and once with `foldmethod=syntax`; `normal! zM` forces the fold computation, and `normal! ggOint x;` makes one edit.
 - Merges: `git merge-tree --write-tree` before each merge; `git diff-tree --cc` after it; `comm` of `git diff --name-only 154a7c6 centos` and `git diff --name-only a9bf6ae <merge>`.
+
+## 2026-12-13 — Vim line-length column guides (80, 120)
+
+### Primary sources
+
+- Google, *Google C++ Style Guide*, "Line Length": "Each line of text in your code should be at most 80 characters long." https://google.github.io/styleguide/cppguide.html#Line_Length
+- Lockheed Martin Corporation, *Joint Strike Fighter Air Vehicle C++ Coding Standards* (Document Number 2RDU00001, Rev C, December 2005), AV Rule 41: "Source lines will be kept to a length of 120 characters or less." https://www.stroustrup.com/JSF-AV-rules.pdf
+- Installed `clang-format --style=Google --dump-config`: `ColumnLimit: 80`.
+- Installed `cpplint --help`: default `--linelength=80`.
+- Installed `~/.vim/plugged/vim-dichromatic/colors/dichromatic.vim`: `Normal ctermbg=232` (`#080808`), `CursorLine ctermbg=236` (`#303030`).
+
+### Method
+
+- Verified `~/.vimrc` equality against `.vimrc` with `cmp -s` after `./sync.sh`.
+- Verified active Vim state with `TERM=xterm-256color vim -N -es -u ~/.vimrc --cmd 'set t_Co=256'` reading `&colorcolumn` and `synIDattr(hlID("ColorColumn"), ...)`.

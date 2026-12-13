@@ -188,8 +188,8 @@ set incsearch
 
 set scrolloff=8
 
-set colorcolumn=80
-highlight ColorColumn ctermbg=0 guibg=lightgrey
+set colorcolumn=80,120
+highlight ColorColumn ctermbg=236 ctermfg=NONE guibg=#303030 guifg=NONE
 
 "----------------------------------------------------------------------------------------------------------------------"
 " Mappings
