@@ -612,3 +612,11 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 ## 2026-12-11 — AppIndicator: tray icons for GNOME Shell
 
 1. New topic `appindicator/`. Steam's window close button hides the Steam client and leaves it running, and GNOME Shell 49.10 here runs no tray host, so the hidden client shows nothing on screen. `appindicator/install.sh` installs the EPEL package `gnome-shell-extension-appindicator` 61-1.el10_2 and enables the extension. Placement: branch `centos_xps_9700`, because the need comes from Steam on this machine. Nothing deploys into `$HOME`, so `sync.sh` is unchanged. Details: `appindicator/WORKLOG.md`.
+
+## 2026-12-13 — Base prompt: credible sources for research
+
+1. Request: the operator's paragraph on credible research sources, appended to the end of the base prompt of every agent. At the operator's choice, two typos are corrected ("has" to "have", "How ever" to "However,"); the rest is verbatim.
+2. Branches: commits 95ed0e1 and dcfa7c3 (2026-12-03) had changed the end of `.claude/CLAUDE.md` on `centos_xps_9700` only, so a change on `centos` conflicted in the merge. At the operator's choice: 1746cbb applies their eight general lines on `centos`, which keeps its own line 52; merge 6ebf34d leaves the file of `centos_xps_9700` unchanged; d3ed142 appends the paragraph on `centos`; merge 522344d.
+3. Settings: `~/.claude/settings.json` held ten keys `modelSettings.<model>.autoCompactWindow` (value 1000000) that Claude Code wrote on 2026-12-03 and the repository lacked, so a sync would have deleted them. At the operator's choice, 8282777 copies them on `centos`; merge a25083f.
+4. `./sync.sh` exited with 0. Checks: `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.gemini/config/rules/GEMINI.md` equal `.claude/CLAUDE.md`; the baseline block of all 51 OpenClaw workspace `AGENTS.md` files equals it too, and since these blocks held the c25b804 version, the OpenClaw agents receive 95ed0e1 and dcfa7c3 for the first time; `~/.claude/settings.json` is unchanged; checksums of the 238 sync targets before and after show no other change of content.
+5. Open: `~/.openclaw/workspace/AGENTS.md` (agent `main`) is untracked and carries no baseline. Not pushed: `centos` is 3 commits and `centos_xps_9700` 16 commits ahead of `origin`.
