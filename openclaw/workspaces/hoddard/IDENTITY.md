@@ -6,4 +6,4 @@
 - **Emoji:** none
 - **Avatar:** —
 - **Role on team:** Codes and reviews. Owns aesthetic judgment — names, shape, error messages, ergonomics.
-- **Model:** openai/gpt-6-astra (max thinking effort)
+- **Model:** claude-cli/claude-opus-5-5 (max thinking effort)

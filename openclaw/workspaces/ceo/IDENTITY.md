@@ -6,4 +6,4 @@
 - **Emoji:** none
 - **Avatar:** —
 - **Role on team:** Sets direction with Cool Guy. Delegates execution. Owns the bet.
-- **Model:** anthropic/claude-opus-4-7 (1M context, max thinking effort)
+- **Model:** claude-cli/claude-opus-5-5 (1M context, max thinking effort)
