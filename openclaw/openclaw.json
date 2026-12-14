@@ -587,6 +587,74 @@
           "allowAgents": [],
           "requireAgentId": true
         }
+      },
+      "pair_manager": {
+        "name": "pair_manager",
+        "description": "Manager of the pair pipeline: carries every turn to a mind and decides after each",
+        "workspace": "/home/ctuk/.openclaw/workspaces/pair_manager",
+        "cwd": "REDACTED",
+        "model": {
+          "primary": "claude-cli/claude-opus-5-5",
+          "fallbacks": [
+            "claude-cli/claude-fable-5-2"
+          ]
+        },
+        "modelPolicy": {
+          "allow": [
+            "claude-cli/claude-opus-5-5",
+            "claude-cli/claude-fable-5-2"
+          ]
+        },
+        "thinkingDefault": "max",
+        "subagents": {
+          "allowAgents": [
+            "pair_claude",
+            "pair_gemini"
+          ],
+          "requireAgentId": true
+        }
+      },
+      "pair_claude": {
+        "name": "pair_claude",
+        "description": "The mind claude of the pair pipeline",
+        "workspace": "/home/ctuk/.openclaw/workspaces/pair_claude",
+        "cwd": "REDACTED",
+        "model": {
+          "primary": "claude-cli/claude-opus-5-5",
+          "fallbacks": [
+            "claude-cli/claude-fable-5-2"
+          ]
+        },
+        "modelPolicy": {
+          "allow": [
+            "claude-cli/claude-opus-5-5",
+            "claude-cli/claude-fable-5-2"
+          ]
+        },
+        "thinkingDefault": "max",
+        "subagents": {
+          "allowAgents": [],
+          "requireAgentId": true
+        }
+      },
+      "pair_gemini": {
+        "name": "pair_gemini",
+        "description": "The mind gemini of the pair pipeline",
+        "workspace": "/home/ctuk/.openclaw/workspaces/pair_gemini",
+        "cwd": "REDACTED",
+        "model": {
+          "primary": "antigravity/gemini-4-neon-xhigh"
+        },
+        "modelPolicy": {
+          "allow": [
+            "antigravity/gemini-4-neon-xhigh"
+          ]
+        },
+        "thinkingDefault": "xhigh",
+        "subagents": {
+          "allowAgents": [],
+          "requireAgentId": true
+        }
       }
     }
   },
