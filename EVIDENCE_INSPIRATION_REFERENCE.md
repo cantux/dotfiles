@@ -585,3 +585,13 @@ workflow described in Andrii Nakryiko, "BPF Portability and CO-RE"
 
 - The New Stack, "Gemini Neon in the Antigravity harness" (https://thenewstack.io/gemini-neon-antigravity-harness/): Neon 46.2 % on FrontierCode 2.0 at its default high reasoning setting.
 - AlphaSignal (https://alphasignal.ai/news/google-s-gemini-4-carbon-scores-40-on-cognition-s-toughest-coding-benchmark): Carbon 40 % on FrontierCode 2.0.
+
+## 2026-12-14 — OpenVPN plugin for NetworkManager
+
+### Primary sources
+
+- nmcli(1) of NetworkManager 1.58.0, `connection import`: "Only VPN configurations are supported at the moment. The configuration is imported by NetworkManager VPN plugins."; "the proper VPN plugin has to be installed so that nmcli could import the data."
+- Proton AG, "How to manually configure OpenVPN for Proton VPN on Linux" (https://protonvpn.com/support/linux-openvpn), no date shown: the Fedora command `sudo dnf -y install NetworkManager-openvpn NetworkManager-openvpn-gnome`; "Log out of your Linux session, then log in again for the changes to take effect."; the steps "Settings" → "Network" → "VPN" → "+" → "Import from file…" → "Authentication" ("Username", "Password") → "Add"; the OpenVPN credentials under "Account" → "OpenVPN username", which "are not your regular Proton Account username and password"; the recommendation of the official app or of WireGuard for manual configuration.
+- GNOME Help, "Connect to a VPN" (`/usr/share/help/C/gnome-help/net-vpn-connect.page`): the VPN connection appears in the system menu of the top bar.
+- `dnf repoquery --requires` and `dnf repoquery -l` on EPEL 10: `NetworkManager-openvpn-gnome` 1:1.12.5-1.el10_2 requires `NetworkManager-openvpn`, `libgtk-4.so.1` and `libnma-gtk4.so.0`, and ships `libnm-gtk4-vpn-plugin-openvpn-editor.so`. `rpm -q --requires gnome-control-center`: `libgtk-4.so.1`, `libnma-gtk4.so.0`.
+- `/proc/<pid>/fdinfo` of the running GNOME Shell 49.10: 13 inotify watches, none on the inode of `/usr/lib/NetworkManager/VPN`.

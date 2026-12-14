@@ -42,6 +42,7 @@ sudo dnf install -y \
   kitty \
   llvm \
   make \
+  NetworkManager-openvpn-gnome \
   nodejs \
   nodejs-npm \
   poppler-utils \

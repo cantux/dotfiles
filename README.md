@@ -184,6 +184,7 @@ via **rustup**.
 | googletest | `gtest-devel` | EPEL |
 | kitty (terminal — distinct Ctrl+Enter) | `kitty` | EPEL |
 | llvm | `llvm` | appstream |
+| OpenVPN for NetworkManager and GNOME Settings | `NetworkManager-openvpn-gnome` | EPEL |
 | node + npm | `nodejs nodejs-npm` | appstream |
 | poppler | `poppler-utils` | appstream |
 | python 3.12 | `python3 python3-devel python3-pip` | baseos/appstream |
