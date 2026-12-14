@@ -36,6 +36,8 @@ sudo dnf install -y \
   cscope \
   ctags \
   curl \
+  grpc-devel \
+  grpc-plugins \
   gtest-devel \
   kitty \
   llvm \
@@ -43,6 +45,8 @@ sudo dnf install -y \
   nodejs \
   nodejs-npm \
   poppler-utils \
+  protobuf-compiler \
+  protobuf-devel \
   python3 \
   python3-devel \
   python3-pip \
@@ -65,6 +69,9 @@ sudo dnf install -y \
 #   universal-ctags    -> ctags (EPEL ships Universal Ctags 6.x as `ctags`)
 #   (Apple `leaks`)    -> valgrind
 #   googletest         -> gtest-devel (for the ~/.vim/templates/gtest.cpp build)
+#   grpc, protobuf     -> grpc-devel grpc-plugins (EPEL, gRPC 1.48 with
+#                         grpc_cpp_plugin), protobuf-devel protobuf-compiler
+#                         (CRB, protobuf 3.19); C++ gRPC builds of the pipelines
 #   (iTerm2 on mac)    -> kitty (EPEL; needed for a distinct Ctrl+Enter via the
 #                         ESC[13;5u map in .config/kitty/kitty.conf)
 
