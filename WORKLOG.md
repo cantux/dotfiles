@@ -691,3 +691,11 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 3. Change: `init.sh` installs `NetworkManager-openvpn-gnome` (EPEL, 1:1.12.5-1.el10_2). It requires `NetworkManager-openvpn`, which requires `openvpn`, and it ships `libnm-gtk4-vpn-plugin-openvpn-editor.so`, the editor that GNOME Settings 47, a GTK 4 program, loads. `README.md` lists the package. Branch `centos_xps_9700`, under the rule for changes of this box; `centos` takes the line if every CentOS machine needs it.
 4. Check: `bash -n init.sh` passes. Not pushed.
 5. Open, for the owner: `sudo dnf install -y NetworkManager-openvpn-gnome` (sudo asks for a password), one logout, the import and the credentials. The running GNOME Shell holds no inotify watch on `/usr/lib/NetworkManager/VPN`, so the logout of the provider's guide stays in the procedure. The profile and its credentials stay out of the repository; NetworkManager stores the profile under `/etc/NetworkManager/system-connections/`. Under the design of `dns/README.md`, DNS stays on DNS over TLS to Cloudflare while the VPN connection runs.
+
+## 2026-12-14 — OpenVPN profile: the missing username
+
+1. Report (owner): the connection asked for a password and failed with the OpenVPN password from the provider's account page.
+2. Finding: the import set `connection-type=password` and `password-flags=1` and wrote no `username`; the password prompt of GNOME Shell asks for no username. The server completed the TLS handshake (`Peer Connection Initiated`) and answered `AUTH: Received control message: AUTH_FAILED`. The import wrote the inline CA certificate and tls-crypt key to `~/.local/share/networkmanagement/certificates/nm-openvpn/`.
+3. Change, outside the repository: `nmcli connection modify` sets `username` and stores the password in the profile (`password-flags=0`), as the profile `wg-US-CA-515-ipv4` stores its private key (`wireguard.private-key-flags` 0).
+4. Check: `nmcli connection up` succeeded in 1.7 s, and OpenVPN logged `Initialization Sequence Completed`. The route to 1.1.1.1 led through `tun0`, name resolution worked, and Cloudflare's trace endpoint reported `loc=DE`. `nmcli connection down` restored the previous state.
+5. OpenVPN 2.7.10 logs `DCO version: N/A`: kernel 6.12.0-292.el10 ships `wireguard.ko` and no `ovpn` module, so OpenVPN's data channel runs in user space.
