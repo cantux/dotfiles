@@ -1,23 +1,20 @@
 {
   "env": {
-    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000"
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000",
+    "CLAUDE_CODE_EFFORT_LEVEL": "max"
   },
   "model": "opus",
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true
   },
-  "effortLevel": "xhigh",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "xhigh",
       "autoCompactWindow": 1000000
     },
     "claude-fable-5-2": {
-      "effortLevel": "xhigh",
       "autoCompactWindow": 1000000
     },
     "claude-fable-5-1": {
-      "effortLevel": "xhigh",
       "autoCompactWindow": 1000000
     },
     "claude-sonnet-5-5": {
