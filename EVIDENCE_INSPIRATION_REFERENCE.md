@@ -569,3 +569,19 @@ workflow described in Andrii Nakryiko, "BPF Portability and CO-RE"
 
 - A private server (`tmux -L <socket> -f /dev/null`) with one client attached through `script(1)`; keys written to the client's terminal; `assume-paste-time 0`, because keys written in one burst count as a paste and skip key bindings; state read through the formats `pane_active`, `pane_in_mode`, `pane_mode`, `scroll_position` and `copy_cursor_line`.
 - Parse check: `tmux -L <socket> -f /dev/null start-server \; source-file -n .tmux.conf` prints nothing; a copy with an invalid flag prints the error, and the exit status is 0 in both cases.
+
+## 2026-12-14 — Maximum reasoning effort in Claude Code
+
+### Primary sources
+
+- Claude Code documentation, model configuration (https://code.claude.com/docs/en/model-config): "max isn't accepted as a level in either key" (`effortLevel` and `modelSettings`); "Unless you set it through the CLAUDE_CODE_EFFORT_LEVEL environment variable, Claude Code applies max to the current session only."; "In your user settings file, Claude Code ignores a top-level effortLevel key for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and newer models."; precedence: `CLAUDE_CODE_EFFORT_LEVEL`, then the level picked in the session, then `--effort`, then a saved level.
+- Settings reference (https://code.claude.com/docs/en/settings-reference): `effortLevel` "Type: string, one of: low, medium, high, xhigh."; `env` "Set environment variables for every session and its subprocesses."
+- Environment variables (https://code.claude.com/docs/en/env-vars): `CLAUDE_CODE_EFFORT_LEVEL` "Values: low, medium, high, xhigh, or max."
+- Subagents (https://code.claude.com/docs/en/sub-agents): a subagent runs at `CLAUDE_CODE_EFFORT_LEVEL` first, before its own or its parent's effort.
+- Installed Claude Code 2.1.346: the validation message "effort must be one of low, medium, high, xhigh, max".
+- Installed agy 1.5.30, `agy models`: the list of models and levels; `agy --help`: `--effort (none|low|medium|high|xhigh|max)` for the current session.
+
+### Secondary sources
+
+- The New Stack, "Gemini Neon in the Antigravity harness" (https://thenewstack.io/gemini-neon-antigravity-harness/): Neon 46.2 % on FrontierCode 2.0 at its default high reasoning setting.
+- AlphaSignal (https://alphasignal.ai/news/google-s-gemini-4-carbon-scores-40-on-cognition-s-toughest-coding-benchmark): Carbon 40 % on FrontierCode 2.0.
