@@ -739,3 +739,10 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 3. NAT-PMP: `natpmpc -a 1 0 udp|tcp 60 -g 10.2.0.1` mapped public port 42802 for UDP and TCP at 08:20:35, and again 42802 at 08:20:40: a renewal keeps the port.
 4. IPv6: the import set `ipv6.method disabled` and routes no IPv6 into the tunnel, so on a network with IPv6 internet access IPv6 traffic bypasses it. A file with an IPv6 tunnel address, as `wg-DE-472.conf` had, routes `::/0` through the tunnel.
 5. The test ended with `nmcli connection down`. `wg-DE-472` stays inactive and unusable.
+
+## 2026-12-15 — wg-DE-772: IPv4 and port forwarding work, IPv6 gets no answer
+
+1. The owner deleted `wg-DE-472` and downloaded `wg-DE-772.conf`: IPv4 endpoint, IPv4 and IPv6 tunnel addresses, NAT-PMP on, Moderate NAT off. `chmod 600`; import as `wg-DE-772`; `connection.autoconnect no`.
+2. The gateway 10.2.0.1 answered first after 6.1 seconds (after 7 attempts in a second run). HTTPS over IPv4 exits with `loc=DE`. NAT-PMP mapped port 60612 for UDP and TCP at 08:25:58, and again at 08:26:04.
+3. IPv6: `ipv6.method manual` with `2a07:b944::2:2/128`; the route to 2606:4700:4700::1111 leads into the tunnel (table 52030). Neither the provider's IPv6 DNS server 2a07:b944::2:1 nor 2606:4700:4700::1111 answered ping or HTTPS. IPv6 traffic therefore stays in the tunnel and fails; it does not bypass the tunnel. firewalld is active.
+4. Open: whether IPv6 fails at the server or on this machine. The same test through `wg-US-CA-515-ipv4` separates the two.
