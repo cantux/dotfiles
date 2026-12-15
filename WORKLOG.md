@@ -731,3 +731,11 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 3. Test 2 on `wg-DE-472`: ICMP to 1.1.1.1, HTTPS over IPv4 and over IPv6, DNS, and NAT-PMP to 10.2.0.1 all timed out; the tunnel received 0 bytes.
 4. Conclusion: the fault lies with the server DE#472 or the key of the new file, not with this machine or its network. The provider's server list API refused the request without an `x-pm-appversion` header; the session sent none.
 5. Each test ended with `nmcli connection down`; the route to 1.1.1.1 leads through `wlp0s20f3` again. `libnatpmp` 20230423-6.el10_0 is installed.
+
+## 2026-12-15 — wg-DE-391: tunnel and port forwarding work
+
+1. The owner downloaded `wg-DE-391.conf`: IPv4 endpoint, IPv4 tunnel address only, NAT-PMP on, Moderate NAT off. `chmod 600`; import as `wg-DE-391`; `connection.autoconnect no`.
+2. Test of about 30 seconds: 5 of 5 pings to 10.2.0.1; HTTPS over IPv4 exits with `loc=DE`; DNS answers while the resolver keeps only Cloudflare over TLS; the tunnel received 4.2 MB.
+3. NAT-PMP: `natpmpc -a 1 0 udp|tcp 60 -g 10.2.0.1` mapped public port 42802 for UDP and TCP at 08:20:35, and again 42802 at 08:20:40: a renewal keeps the port.
+4. IPv6: the import set `ipv6.method disabled` and routes no IPv6 into the tunnel, so on a network with IPv6 internet access IPv6 traffic bypasses it. A file with an IPv6 tunnel address, as `wg-DE-472.conf` had, routes `::/0` through the tunnel.
+5. The test ended with `nmcli connection down`. `wg-DE-472` stays inactive and unusable.
