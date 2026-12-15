@@ -595,3 +595,14 @@ workflow described in Andrii Nakryiko, "BPF Portability and CO-RE"
 - GNOME Help, "Connect to a VPN" (`/usr/share/help/C/gnome-help/net-vpn-connect.page`): the VPN connection appears in the system menu of the top bar.
 - `dnf repoquery --requires` and `dnf repoquery -l` on EPEL 10: `NetworkManager-openvpn-gnome` 1:1.12.5-1.el10_2 requires `NetworkManager-openvpn`, `libgtk-4.so.1` and `libnma-gtk4.so.0`, and ships `libnm-gtk4-vpn-plugin-openvpn-editor.so`. `rpm -q --requires gnome-control-center`: `libgtk-4.so.1`, `libnma-gtk4.so.0`.
 - `/proc/<pid>/fdinfo` of the running GNOME Shell 49.10: 13 inotify watches, none on the inode of `/usr/lib/NetworkManager/VPN`.
+
+## 2026-12-15 — Port forwarding after reconnects; Secure Core
+
+### Primary sources
+
+- Proton AG, "Port forwarding" (https://protonvpn.com/support/port-forwarding): "The port number usually changes when you reconnect to VPN."; "You'll need to update your torrent client whenever this happens."; "You must be connected to a P2P server for port forwarding to work."; "Port forwarding is not compatible with NAT type 2 (moderate NAT)."
+- Proton AG, "How to manually set up port forwarding" (https://protonvpn.com/support/port-forwarding-manual-setup): the loop `natpmpc -a 1 0 udp 60 -g 10.2.0.1 && natpmpc -a 1 0 tcp 60 -g 10.2.0.1` with `sleep 45`; without it "the port will only stay open for 60 seconds"; natpmpc "20230423-xxx (and newer)" fixes a bug of "20150609-xxx".
+- Proton AG, "What is Secure Core?" (https://protonvpn.com/support/secure-core-vpn): servers in "(Iceland, Switzerland, and Sweden)", "wholly owned and provisioned by us", "available on all paid Proton VPN plans"; no statement on P2P, port forwarding or manual configuration files.
+- Proton AG, "P2P (peer-to-peer) servers" (https://protonvpn.com/support/bittorrent-vpn): no statement on Secure Core.
+- Proton AG, "All Proton VPN apps are now open source and audited" (https://protonvpn.com/blog/open-source), published 2020-01-21, updated 2025-12-01: the apps are open source.
+- GitHub organization ProtonVPN (https://github.com/ProtonVPN), 30 of 35 repositories read on 2026-12-15: no repository names Secure Core or server infrastructure.
