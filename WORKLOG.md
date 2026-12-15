@@ -723,3 +723,11 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 3. `nmcli connection import` created the profile `wg-DE-472` (interface `wg-DE-472`); `connection.autoconnect no` follows `wg-US-CA-515-ipv4`; the profile is inactive.
 4. `init.sh` and `README.md` list `libnatpmp` (EPEL 20230423-6.el10_0, the natpmpc version the provider requires). The install waits for the owner (sudo asks for a password).
 5. Open: a measurement of the forwarded port across renewals through `wg-DE-472`; qBittorrent still binds to `wg-US-CA-515`.
+
+## 2026-12-15 — wg-DE-472: no traffic through the tunnel
+
+1. Report (owner): the internet connection stopped while `wg-DE-472` was active. qBittorrent's interface list lacked `wg-DE-472`, because that interface exists only while its tunnel runs.
+2. Test 1, 8 seconds each: `wg-DE-472` answered no ping to 10.2.0.1, received 30 packets and sent 164; `wg-US-CA-515-ipv4` answered 7 of 8 pings and received 11 MB, because qBittorrent, bound to `wg-US-CA-515`, resumed transfers during the test.
+3. Test 2 on `wg-DE-472`: ICMP to 1.1.1.1, HTTPS over IPv4 and over IPv6, DNS, and NAT-PMP to 10.2.0.1 all timed out; the tunnel received 0 bytes.
+4. Conclusion: the fault lies with the server DE#472 or the key of the new file, not with this machine or its network. The provider's server list API refused the request without an `x-pm-appversion` header; the session sent none.
+5. Each test ended with `nmcli connection down`; the route to 1.1.1.1 leads through `wlp0s20f3` again. `libnatpmp` 20230423-6.el10_0 is installed.
