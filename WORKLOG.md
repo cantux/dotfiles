@@ -753,3 +753,10 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 2. The suffix `-ipv4` of `wg-US-CA-515-ipv4` denotes its IPv4 endpoint (`dns/INSTR.md` step 12); that profile carries IPv6 inside the tunnel (`ipv6.method manual`, `2a07:b944::2:2/128`). `wg-DE-772` already matched it: IPv4 endpoint, IPv6 inside.
 3. `nmcli connection modify` renamed `wg-DE-772` to `wg-DE-772-ipv4`. The interface keeps the name `wg-DE-772`, as `wg-US-CA-515-ipv4` keeps `wg-US-CA-515`. `nmcli connection delete` removed `wg-DE-391`; `~/Downloads/wg-DE-391.conf` and its key at the provider remain.
 4. Functions of `wg-DE-772-ipv4`, measured on 2026-12-15: IPv4 traffic; port forwarding with the port kept across renewals, which the provider offers on P2P servers only; IPv6 routed into the tunnel without an answer.
+
+## 2026-12-15 — wg-DE-772: profile with the IPv6 endpoint
+
+1. Request (owner): an IPv6 counterpart of `wg-DE-772-ipv4`, named without the suffix, as `wg-US-CA-515` stands beside `wg-US-CA-515-ipv4`.
+2. `~/Downloads/wg-DE-772-ipv6/wg-DE-772.conf` (directory mode 700, file mode 600) is a copy of `wg-DE-772.conf` with the IPv4 `Endpoint` commented out and the IPv6 `Endpoint` active. A check before the import required one active IPv6 `Endpoint` line and no active IPv4 one.
+3. `nmcli connection import` created `wg-DE-772` (interface `wg-DE-772`, IPv6 endpoint); `connection.autoconnect no`. The import activated the tunnel, and `nmcli connection down` ended it at once.
+4. Untested: the current Wi-Fi network has no IPv6 internet access, so `wg-DE-772` cannot reach its endpoint here, the failure that `dns/README.md` records for `wg-US-CA-515`.
