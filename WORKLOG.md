@@ -767,3 +767,10 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 2. In place: `wg-DE-772-ipv4` connected; `libnatpmp` installed; qBittorrent binds to `wg-DE-772` (`Session\Interface`), and its UPnP / NAT-PMP option is off (`PortForwardingEnabled=false`).
 3. Missing: no process renews the mapping, and qBittorrent listens on 51820 (`Session\Port`) instead of the mapped port, so no incoming connection reaches qBittorrent.
 4. Measurement: the mapping of 08:26:04 (port 60612) lapsed without renewal; a request at 09:20:20 received port 56259. Earlier renewals 5 to 6 seconds apart kept the port.
+
+## 2026-12-15 — Push of centos_xps_9700
+
+1. Request (owner): push `centos_xps_9700`; `centos` stays unpushed.
+2. Checks before the push: a fetch of origin; `centos_xps_9700` 13 commits ahead and 0 behind; no uncommitted change; no active hook. The scan of the 256 added lines found no credential, private key, token, e-mail address, MAC address, LAN address or personal name; IPv4 addresses only 10.2.0.1, 1.1.1.1 and 0.0.0.0/0; 8 home paths, all in e7f2ce9.
+3. `centos` keeps e7f2ce9 unpushed: `openclaw/workspaces/pair_manager/SOUL.md` names the path of another project twice, against the rule of 2026-12-09 for `centos`, `master` and `mac`. `centos_xps_9700` holds the commit through the merge afdd00e, which that rule permits.
+4. Pushed (owner): `centos_xps_9700` up to the commit that adds this entry.
