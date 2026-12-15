@@ -760,3 +760,10 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 2. `~/Downloads/wg-DE-772-ipv6/wg-DE-772.conf` (directory mode 700, file mode 600) is a copy of `wg-DE-772.conf` with the IPv4 `Endpoint` commented out and the IPv6 `Endpoint` active. A check before the import required one active IPv6 `Endpoint` line and no active IPv4 one.
 3. `nmcli connection import` created `wg-DE-772` (interface `wg-DE-772`, IPv6 endpoint); `connection.autoconnect no`. The import activated the tunnel, and `nmcli connection down` ended it at once.
 4. Untested: the current Wi-Fi network has no IPv6 internet access, so `wg-DE-772` cannot reach its endpoint here, the failure that `dns/README.md` records for `wg-US-CA-515`.
+
+## 2026-12-15 — Port forwarding: state of the parts
+
+1. Question (owner): how port forwarding works on this machine.
+2. In place: `wg-DE-772-ipv4` connected; `libnatpmp` installed; qBittorrent binds to `wg-DE-772` (`Session\Interface`), and its UPnP / NAT-PMP option is off (`PortForwardingEnabled=false`).
+3. Missing: no process renews the mapping, and qBittorrent listens on 51820 (`Session\Port`) instead of the mapped port, so no incoming connection reaches qBittorrent.
+4. Measurement: the mapping of 08:26:04 (port 60612) lapsed without renewal; a request at 09:20:20 received port 56259. Earlier renewals 5 to 6 seconds apart kept the port.
