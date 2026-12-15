@@ -746,3 +746,10 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 2. The gateway 10.2.0.1 answered first after 6.1 seconds (after 7 attempts in a second run). HTTPS over IPv4 exits with `loc=DE`. NAT-PMP mapped port 60612 for UDP and TCP at 08:25:58, and again at 08:26:04.
 3. IPv6: `ipv6.method manual` with `2a07:b944::2:2/128`; the route to 2606:4700:4700::1111 leads into the tunnel (table 52030). Neither the provider's IPv6 DNS server 2a07:b944::2:1 nor 2606:4700:4700::1111 answered ping or HTTPS. IPv6 traffic therefore stays in the tunnel and fails; it does not bypass the tunnel. firewalld is active.
 4. Open: whether IPv6 fails at the server or on this machine. The same test through `wg-US-CA-515-ipv4` separates the two.
+
+## 2026-12-15 — wg-DE-772-ipv4 replaces wg-DE-391
+
+1. Request (owner): a DE-772 profile named like `wg-US-CA-515-ipv4`, instead of keeping `wg-DE-391`.
+2. The suffix `-ipv4` of `wg-US-CA-515-ipv4` denotes its IPv4 endpoint (`dns/INSTR.md` step 12); that profile carries IPv6 inside the tunnel (`ipv6.method manual`, `2a07:b944::2:2/128`). `wg-DE-772` already matched it: IPv4 endpoint, IPv6 inside.
+3. `nmcli connection modify` renamed `wg-DE-772` to `wg-DE-772-ipv4`. The interface keeps the name `wg-DE-772`, as `wg-US-CA-515-ipv4` keeps `wg-US-CA-515`. `nmcli connection delete` removed `wg-DE-391`; `~/Downloads/wg-DE-391.conf` and its key at the provider remain.
+4. Functions of `wg-DE-772-ipv4`, measured on 2026-12-15: IPv4 traffic; port forwarding with the port kept across renewals, which the provider offers on P2P servers only; IPv6 routed into the tunnel without an answer.
