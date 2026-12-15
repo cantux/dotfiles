@@ -183,6 +183,7 @@ via **rustup**.
 | ctags (Universal Ctags 6.x) | `ctags` | EPEL |
 | googletest | `gtest-devel` | EPEL |
 | kitty (terminal — distinct Ctrl+Enter) | `kitty` | EPEL |
+| natpmpc (NAT-PMP client for VPN port forwarding) | `libnatpmp` | EPEL |
 | llvm | `llvm` | appstream |
 | OpenVPN for NetworkManager and GNOME Settings | `NetworkManager-openvpn-gnome` | EPEL |
 | node + npm | `nodejs nodejs-npm` | appstream |

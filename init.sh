@@ -40,6 +40,7 @@ sudo dnf install -y \
   grpc-plugins \
   gtest-devel \
   kitty \
+  libnatpmp \
   llvm \
   make \
   NetworkManager-openvpn-gnome \

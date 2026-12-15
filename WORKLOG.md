@@ -715,3 +715,11 @@ The author wants every indentation to use 2 spaces; the gtest skeleton failed `m
 3. State of this machine: `natpmpc` is not installed (EPEL offers `libnatpmp` 20230423, the version the provider requires); qBittorrent listens on the fixed port 51820, binds to `wg-US-CA-515`, has the Web UI disabled, and its logs record no NAT-PMP mapping.
 4. Secure Core routes through a provider-owned server in Iceland, Switzerland or Sweden. No fetched provider page states support for P2P, port forwarding or manual configuration files on Secure Core. The provider publishes the source code of its apps; its GitHub organization shows no server or Secure Core repository.
 5. Open, for the owner: a new Germany file from a P2P server with NAT-PMP on; on request, a renewal service that sets qBittorrent's listening port through its Web API.
+
+## 2026-12-15 — Profile wg-DE-472; libnatpmp in the package set
+
+1. Request (owner): the owner replaced the Germany file by `wg-DE-472.conf`, generated with NAT-PMP on and Moderate NAT off, and asked for libnatpmp.
+2. File check: the active `Endpoint` is IPv4 and the IPv6 `Endpoint` line is commented out; `chmod 600` closed the mode 0644 of the private key.
+3. `nmcli connection import` created the profile `wg-DE-472` (interface `wg-DE-472`); `connection.autoconnect no` follows `wg-US-CA-515-ipv4`; the profile is inactive.
+4. `init.sh` and `README.md` list `libnatpmp` (EPEL 20230423-6.el10_0, the natpmpc version the provider requires). The install waits for the owner (sudo asks for a password).
+5. Open: a measurement of the forwarded port across renewals through `wg-DE-472`; qBittorrent still binds to `wg-US-CA-515`.
